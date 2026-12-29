@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 시리즈</title>
+<meta name="description" content="노란 우비 강아지 몽실이와 함께하는 무료 방탈출 게임 16편. 설치나 가입 없이 브라우저에서 바로 즐겨요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="몽실이 방탈출 시리즈">
+<meta property="og:description" content="노란 우비 강아지 몽실이와 함께하는 무료 방탈출 게임 16편. 설치나 가입 없이 브라우저에서 바로 즐겨요.">
+<meta property="og:url" content="https://mongsil-game.github.io/mongsil/">
+<meta property="og:image" content="https://mongsil-game.github.io/mongsil/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141a38;--ink:#fbf4e6;--mut:#c9c0b4;--card:#1f2850;--yellow:#ffcf3a;--shadow:0 12px 30px #0007}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1000px 520px at 80% -10%,#3b4c9a 0%,transparent 60%),linear-gradient(#12183a,#141a38 40%,#0e1330);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,button,.jua{font-family:Jua,sans-serif;font-weight:400}
+button{font-size:17px;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--yellow);color:#3a2600;cursor:pointer}
+button.ghost{background:#ffffff14;color:var(--ink);border:1px solid #ffffff24}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:18px 16px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:center;background:linear-gradient(135deg,#ffcf3a,#ffb02e);color:#3a2600;border-radius:28px;padding:26px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05}
+.hero p{margin:10px 0 16px;font-size:17px;max-width:46ch}
+.hero .dog{width:100%;max-width:300px;justify-self:center}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#ffffffa8;border-radius:16px;padding:8px 14px;min-width:110px}
+.stat b{display:block;font:400 26px/1.1 Jua}
+.stat span{font-size:13px}
+.bar{height:12px;border-radius:6px;background:#3a260022;overflow:hidden;margin-top:12px;max-width:420px}
+.bar i{display:block;height:100%;background:#3a2600;border-radius:6px;transition:width .4s}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:22px}.hero .dog{max-width:200px;order:-1}}
+.sect{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 12px;flex-wrap:wrap}
+.sect h2{margin:0;font-size:26px}
+.sect p{margin:0;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ep{position:relative;display:flex;flex-direction:column;text-align:start;background:var(--card);border:2px solid #ffffff14;border-radius:22px;padding:0;overflow:hidden;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,border-color .15s;min-height:0}
+.ep:hover{transform:translateY(-3px);border-color:#ffffff40}
+.ep .top{height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:44px}
+.ep .num{font:400 15px Jua;background:#0005;color:#fff;border-radius:999px;padding:2px 10px;align-self:flex-start;margin-top:12px}
+.ep .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ep h3{margin:0;font-size:20px;line-height:1.2}
+.ep .tag{font-size:13px;color:var(--mut);font-family:"Gowun Dodum";line-height:1.4}
+.diff{display:flex;gap:3px;align-items:center;font:13px "Gowun Dodum";color:var(--mut)}
+.diff i{width:10px;height:10px;border-radius:3px;background:#ffffff1c}
+.diff i.on{background:var(--c)}
+.rec{font:400 15px Jua;margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.rec .no{color:var(--mut);font:14px "Gowun Dodum"}
+.stamp{position:absolute;top:58px;right:12px;transform:rotate(-12deg);border:3px solid #ff6b7a;color:#ff6b7a;background:#fff;border-radius:12px;padding:0 8px;font:400 18px Jua}
+.ep.next{border-color:var(--yellow);box-shadow:0 0 0 4px #ffcf3a33,var(--shadow)}
+.ep.next::after{content:"다음 도전!";position:absolute;top:12px;right:12px;background:var(--yellow);color:#3a2600;font:400 14px Jua;border-radius:999px;padding:2px 10px}
+.foot{margin-top:28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:14px}
+/* 플레이 화면 */
+#play{position:fixed;inset:0;background:#0b0f24;display:flex;flex-direction:column;z-index:10}
+#play[hidden]{display:none}
+#play .barT{height:58px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:#141a38;border-bottom:1px solid #ffffff1a}
+#play .barT h2{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#play iframe{flex:1;width:100%;border:0;background:#0b0f24}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--yellow);color:#3a2600;font:400 17px Jua;border-radius:999px;padding:10px 20px;box-shadow:var(--shadow);z-index:30}
+#toast[hidden]{display:none}
+#cfm[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.ep,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>몽실이 방탈출 시리즈</h1>
+      <p>노란 우비 강아지 몽실이와 함께하는 방탈출 열다섯 편과 스페셜 에디션. 1편 아이 방에서 시작해 10편 꿈속 시간의 탑까지 편이 올라갈수록 어려워지고, 11~15편은 직접 둘러보는 3D 특별편이고, 15편까지 모두 끝냈다면 마지막 스페셜에서 숨겨진 이야기를 만나 보세요.</p>
+      <div class="stats">
+        <div class="stat"><b id="sClear">0 / 16</b><span>탈출한 편</span></div>
+        <div class="stat"><b id="sTotal">--:--</b><span>최고 기록 합계</span></div>
+        <div class="stat"><b id="sNext">1편</b><span>다음 도전</span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="sBar" style="width:0"></i></div>
+    </div>
+    <svg class="dog" viewBox="-90 -100 180 190" role="img" aria-label="노란 우비를 입은 몽실이">
+      <ellipse cx="0" cy="78" rx="70" ry="10" fill="#3a260033"/>
+      <path d="M40 40 q34 -6 28 -36" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M-52 74 q-4 -66 52 -70 q56 4 52 70Z" fill="#ffe26b" stroke="#e0a800" stroke-width="3"/>
+      <path d="M-6 6 v66 M-30 30 h12 M-30 50 h12" stroke="#e0a800" stroke-width="3"/>
+      <circle cx="6" cy="-20" r="42" fill="#fff" stroke="#e1d9cf" stroke-width="3"/>
+      <ellipse cx="-26" cy="-40" rx="15" ry="22" fill="#c08a58" transform="rotate(-22 -26 -40)"/>
+      <path d="M-40 -34 q46 -70 92 0 q-4 -50 -46 -54 q-42 4 -46 54Z" fill="#ffcf3a" stroke="#e0a800" stroke-width="3"/>
+      <ellipse cx="-6" cy="-16" rx="14" ry="12" fill="#e2b07e"/>
+      <circle cx="-6" cy="-16" r="6.5" fill="#1a1426"/><circle cx="22" cy="-16" r="6.5" fill="#1a1426"/>
+      <circle cx="-4" cy="-18" r="2.2" fill="#fff"/><circle cx="24" cy="-18" r="2.2" fill="#fff"/>
+      <ellipse cx="8" cy="0" rx="8" ry="6" fill="#ff8fa0"/>
+      <ellipse cx="-20" cy="-2" rx="7" ry="4" fill="#ffb3c0" opacity=".8"/><ellipse cx="36" cy="-2" rx="7" ry="4" fill="#ffb3c0" opacity=".8"/>
+      <g fill="#fff" stroke="#e1d9cf" stroke-width="3"><ellipse cx="-24" cy="76" rx="15" ry="10"/><ellipse cx="24" cy="76" rx="15" ry="10"/></g>
+    </svg>
+  </section>
+
+  <div class="sect"><h2>편 고르기</h2><p>카드를 누르면 바로 시작해요 · 기록은 이 기기의 브라우저에 저장돼요</p></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    <a href="https://blog.naver.com/glogame" target="_blank" rel="noopener" style="color:#ffcf3a;font:400 17px Jua">🐶 몽실이 블로그 놀러 가기</a>
+    <span>기록을 처음부터 다시 쌓고 싶다면</span>
+    <button class="ghost" id="resetB">기록 지우기</button>
+    <span id="cfm" hidden>정말 지울까요? <button id="cfmY" style="margin-inline-start:6px">지우기</button> <button class="ghost" id="cfmN">취소</button></span>
+  </div>
+</div>
+
+<div id="play" hidden>
+  <div class="barT">
+    <button class="ghost" id="back" aria-label="목록으로">◀ 목록</button>
+    <h2 id="pTitle"></h2>
+    <button class="ghost" id="prevB" aria-label="이전 편">‹</button>
+    <button class="ghost" id="nextB" aria-label="다음 편">›</button>
+  </div>
+  <iframe id="frame" title="몽실이 방탈출" allow="fullscreen; clipboard-write"></iframe>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const EPS=[
+ {n:1,t:'아이 방',e:'🧸',c:'#ffcf3a',g:'#5a4a1a',tag:'물건 살펴보기 · 아이템 합치기 · 네 자리 비밀번호',key:'mongsil-escape-best'},
+ {n:2,t:'한밤의 다락방',e:'🕯',c:'#ff9f5a',g:'#4a2a1a',tag:'저울 · 전등 끄기 · 시계 바늘 · 인형 자리 추리',key:'mongsil-escape2-best'},
+ {n:3,t:'할머니의 비밀 집',e:'🏡',c:'#ff8fa0',g:'#4a1f2a',tag:'좌표 암호 · 동물 악보 · 과일 스도쿠',key:'mongsil-escape3-best'},
+ {n:4,t:'우주 정거장',e:'🚀',c:'#6ad0ff',g:'#14304a',tag:'배관 돌리기 · 신호 해독 · 거짓말하는 로봇',key:'mongsil-escape4-best'},
+ {n:5,t:'마법사의 시계탑',e:'🧙',c:'#b58cff',g:'#2c1a4a',tag:'거울 시계 · 네모로직 · 톱니 · 가짜 동전',key:'mongsil-escape5-best'},
+ {n:6,t:'유령 해적선',e:'🏴‍☠️',c:'#7cf0a0',g:'#123a2a',tag:'밀기 암호 · 강 건너기 · 유령 진실·거짓',key:'mongsil-escape6-best'},
+ {n:7,t:'파라오의 피라미드',e:'🏺',c:'#f6c84c',g:'#4a3a12',tag:'상형문자 · 거울 빛 · 미라 추리 · 방정식',key:'mongsil-escape7-best'},
+ {n:8,t:'한겨울 장난감 공방',e:'🎄',c:'#e0485a',g:'#3a1220',tag:'켄켄 · 상자 밀기 · 동화책 암호 · 철로 레버',key:'mongsil8-best'},
+ {n:9,t:'깊은 바다 연구소',e:'🐙',c:'#ff9f7a',g:'#0b3a48',tag:'산호 탑 · 산소 나누기 · 8진법 · 해파리 소나',key:'mongsil9-best'},
+ {n:10,t:'꿈속 시간의 탑',e:'🌙',c:'#8b6cf0',g:'#22184a',tag:'후토시키 · 이진수 · 비즈네르 · 하노이 · 고양이 추리',key:'mongsil10-best'},
+ {n:11,t:'3D 별빛 다락방',e:'🔭',c:'#ffb84a',g:'#3a2a18',tag:'3D 특별편 · 숨은 스티커 · 그림자 조각 · 주사위 전개도 · 망원경',key:'mongsil11-best'},
+ {n:12,t:'한밤의 착시 미술관',e:'🖼',c:'#6a8cff',g:'#141a34',tag:'3D 특별편 · 착시 조형물 · 색 조명 · 회전 큐브 · 거울',key:'mongsil12-best'},
+ {n:13,t:'발명가의 비밀 실험실',e:'🔬',c:'#3fd8b8',g:'#0f2226',tag:'3D 고난도 · 그림자 큐브 · 엑스레이 단면 · 입체 빛 구슬',key:'mongsil13-best'},
+ {n:14,t:'사막의 시간 신전',e:'⏳',c:'#ffb04a',g:'#2a180e',tag:'3D 고난도 · 모래시계 15분 · 천체 시계 계산 · 주사위 굴리기',key:'mongsil14-best'},
+ {n:15,t:'꿈의 끝 큐브 궁전',e:'🧊',c:'#b08aff',g:'#170f2c',tag:'최종편 · 입체 조각 채우기 · 맞물린 고리 · 2×2 색 큐브',key:'mongsil15-best'},
+ {n:16,t:'스페셜: 하루의 스케치북',e:'📖',c:'#ffcf7a',g:'#2e2234',tag:'스페셜 에디션 · 1~15편에 숨은 이야기 · 과일 저울 · 여섯 친구 · 겹친 필름 · 그린 순서',key:'mongsil16-best'}];
+const N=EPS.length;
+const L=ep=>ep.n===16?'스페셜':ep.n+'편';
+const $=id=>document.getElementById(id);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function clears(){let c={};try{c=JSON.parse(get('mongsil-hub-clears')||'{}')}catch(e){}EPS.forEach(ep=>{if(+get(ep.key))c[ep.n]=1});return c}
+function render(){
+  const cl=clears(),done=EPS.filter(ep=>cl[ep.n]).length,next=EPS.find(ep=>!cl[ep.n]);
+  const bests=EPS.map(ep=>+get(ep.key)||0),tot=bests.reduce((a,b)=>a+b,0);
+  $('sClear').textContent=`${done} / ${N}`;$('sTotal').textContent=tot?fmt(tot):'--:--';$('sNext').textContent=next?L(next):'완주!';$('sBar').style.width=done/N*100+'%';
+  $('grid').innerHTML=EPS.map((ep,i)=>{const b=bests[i];return `<button class="ep${next&&next.n===ep.n?' next':''}" data-n="${ep.n}" style="--c:${ep.c}" aria-label="${L(ep)} ${ep.t}${cl[ep.n]?', 탈출함':''}">
+    <div class="top" style="background:linear-gradient(135deg,${ep.c},${ep.g})"><span class="num">${L(ep)}</span><span aria-hidden="true">${ep.e}</span></div>
+    ${cl[ep.n]?'<span class="stamp" aria-hidden="true">탈출!</span>':''}
+    <div class="body"><h3>${ep.t}</h3><div class="tag">${ep.tag}</div>
+    <div class="diff">난이도 ${[...Array(N)].map((_,k)=>`<i class="${k<ep.n?'on':''}"></i>`).join('')}</div>
+    <div class="rec">${b?`<span>🏆 ${fmt(b)}</span>`:cl[ep.n]?'<span>탈출 완료</span>':'<span class="no">아직 도전 전</span>'}<span aria-hidden="true">▶</span></div></div></button>`}).join('');
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)location.hash='ep'+b.dataset.n});
+function route(){
+  const m=/^#ep(\d+)$/.exec(location.hash),n=m?+m[1]:0,ep=EPS.find(x=>x.n===n);
+  if(!ep){$('play').hidden=true;$('frame').removeAttribute('src');document.title='몽실이 방탈출 시리즈';render();return}
+  $('pTitle').textContent=`${L(ep)} · ${ep.t.replace('스페셜: ','')}`;document.title=`몽실이 방탈출 ${L(ep)}`;
+  $('prevB').disabled=n===1;$('nextB').disabled=n===N;
+  const src=`ep/${n}.html`;if($('frame').getAttribute('src')!==src)$('frame').setAttribute('src',src);
+  $('play').hidden=false;$('back').focus();
+}
+addEventListener('hashchange',route);
+$('back').onclick=()=>{location.hash='list'};
+$('prevB').onclick=()=>{const m=/^#ep(\d+)$/.exec(location.hash);if(m&&+m[1]>1)location.hash='ep'+(+m[1]-1)};
+$('nextB').onclick=()=>{const m=/^#ep(\d+)$/.exec(location.hash);if(m&&+m[1]<N)location.hash='ep'+(+m[1]+1)};
+let tT;
+addEventListener('message',e=>{const d=e.data;if(!d||d.mongsil!=='clear'||!EPS.some(x=>x.n===d.ep))return;
+  const c=clears();c[d.ep]=1;set('mongsil-hub-clears',JSON.stringify(c));render();
+  $('toast').textContent=d.ep<N?`${d.ep}편 탈출! 위쪽 › 버튼으로 ${d.ep+1}편에 도전해 보세요`:`${N}편까지 모두 탈출! 시리즈 완주 축하해요`;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,5000)});
+addEventListener('storage',render);
+$('resetB').onclick=()=>{$('cfm').hidden=false;$('resetB').hidden=true;$('cfmN').focus()};
+$('cfmN').onclick=()=>{$('cfm').hidden=true;$('resetB').hidden=false};
+$('cfmY').onclick=()=>{try{EPS.forEach(ep=>localStorage.removeItem(ep.key));localStorage.removeItem('mongsil-hub-clears')}catch(e){}$('cfm').hidden=true;$('resetB').hidden=false;render()};
+route();
+}
+</script>
+</body>
+</html>
