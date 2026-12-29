@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 2: 한밤의 다락방</title>
+<meta name="description" content="몽실이 방탈출 2: 한밤의 다락방. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151a33;--ink:#f3eedf;--gold:#ffcf5a;--rose:#ff7a6b;--panel:#262d52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(28px,5vw,42px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--gold);color:#2a1a00;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #ffcf5a44;background:#2a2f5a}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.2) drop-shadow(0 0 6px #fff8)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#inv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#inv .lbl{font-size:14px;opacity:.8}
+#slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{width:64px;height:64px;padding:4px;border-radius:14px;background:#ffffff14;border:2px solid transparent;min-height:0}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#ffcf5a33}
+.slot svg{width:100%;height:100%}
+.empty{width:64px;height:64px;border-radius:14px;border:2px dashed #ffffff26}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#0a0d1ecc;padding:16px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:20px;width:min(500px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--gold)}
+.card p{margin:0}
+.card svg{width:100%;max-width:400px;height:auto}
+.paper{background:#fff6e2;color:#2e2416;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.paper ol{margin:6px 0 0;padding-inline-start:20px}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px}
+.keys button{padding:0;font-size:24px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 34px Jua,sans-serif;letter-spacing:.3em;background:#0a0d1e;border-radius:10px;padding:6px 18px;min-width:180px;color:#7fffb0}
+.dials{display:flex;gap:12px;align-items:end}
+.dials label{display:flex;flex-direction:column;gap:6px;font-size:22px}
+.dials button{width:72px;height:80px;font-size:38px;border-radius:14px;background:#f4e6c8;color:#5a3a1a;padding:0}
+.grid3{display:grid;grid-template-columns:repeat(3,72px);gap:10px}
+.grid3 button{width:72px;height:72px;border-radius:16px;padding:0;background:#3a4070;font-size:28px;color:#ffffff40}
+.grid3 button.on{background:#ffe27a;color:#7a5a00;box-shadow:0 0 18px #ffe27a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.8}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 2: 한밤의 다락방</h1>
+    <p>이번엔 머리를 써야 해요. 단서끼리 이어 붙여야 풀려요.</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>힌트 벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트 (+60초)</button>
+  </div>
+</header>
+<main>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="한밤의 다락방">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4378"/><stop offset="1" stop-color="#4c5590"/></linearGradient>
+    <radialGradient id="moonlight" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".25"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="350" fill="url(#wall)"/>
+  <path d="M0 0 L120 0 L0 70Z M800 0 L680 0 L800 70Z" fill="#2a2f5a"/>
+  <rect y="336" width="800" height="14" fill="#2a2f5a"/>
+  <rect y="350" width="800" height="150" fill="#6a4a3a"/>
+  <g stroke="#5a3c2e" stroke-width="2"><line x1="0" y1="392" x2="800" y2="392"/><line x1="0" y1="440" x2="800" y2="440"/></g>
+  <ellipse cx="400" cy="420" rx="300" ry="60" fill="url(#moonlight)"/>
+
+  <!-- scale poster -->
+  <g data-o="poster" tabindex="0" aria-label="저울 포스터">
+    <rect x="34" y="52" width="170" height="130" rx="4" fill="#fff6e2" transform="rotate(-2 119 117)"/>
+    <text x="119" y="78" text-anchor="middle" font-family="Jua" font-size="15" fill="#2e2416">균형 잡힌 저울</text>
+    <g stroke="#2e2416" stroke-width="2" fill="none"><path d="M60 120 H100 M80 120 V150 M66 150 H94"/><path d="M130 120 H170 M150 120 V150 M136 150 H164"/></g>
+    <rect x="60" y="104" width="12" height="12" fill="#5aa0ff"/><path d="M88 116 l6 -12 l6 12Z M96 116" fill="#ff7a6b"/>
+    <circle cx="140" cy="110" r="7" fill="#3fbf6a"/><text x="160" y="116" font-family="Jua" font-size="12" fill="#2e2416">…</text>
+    <text x="119" y="172" text-anchor="middle" font-size="11" fill="#6a5a40">눌러서 자세히 보기</text>
+  </g>
+  <!-- schedule -->
+  <g data-o="schedule" tabindex="0" aria-label="하루 시간표">
+    <rect x="226" y="48" width="112" height="140" rx="6" fill="#ffd1dc"/>
+    <rect x="262" y="40" width="40" height="14" rx="3" fill="#c84a7a"/>
+    <text x="282" y="76" text-anchor="middle" font-family="Jua" font-size="14" fill="#5a2038">우리 집 하루</text>
+    <g fill="#5a203888"><rect x="240" y="90" width="84" height="6" rx="3"/><rect x="240" y="106" width="70" height="6" rx="3"/><rect x="240" y="122" width="80" height="6" rx="3"/><rect x="240" y="138" width="64" height="6" rx="3"/><rect x="240" y="154" width="76" height="6" rx="3"/></g>
+  </g>
+  <!-- clock -->
+  <g data-o="clock" tabindex="0" aria-label="큰 벽시계">
+    <rect x="388" y="30" width="24" height="20" fill="#7a4a2a"/>
+    <circle cx="400" cy="110" r="62" fill="#7a4a2a"/>
+    <circle cx="400" cy="110" r="52" fill="#fff8ec"/>
+    <g id="clockHands"></g>
+    <circle cx="400" cy="110" r="4" fill="#ff7a6b"/>
+  </g>
+  <!-- light panel -->
+  <g data-o="panel" tabindex="0" aria-label="전등 스위치 상자">
+    <rect x="500" y="56" width="92" height="96" rx="8" fill="#2a2f5a" stroke="#8a90c0" stroke-width="3"/>
+    <g id="miniLights"></g>
+    <rect x="530" y="140" width="32" height="8" rx="2" fill="#8a90c0"/>
+  </g>
+  <!-- window moon -->
+  <g data-o="window" tabindex="0" aria-label="둥근 창">
+    <circle cx="720" cy="56" r="34" fill="#1a1f40" stroke="#8a90c0" stroke-width="5"/>
+    <circle cx="730" cy="48" r="12" fill="#fff6c8"/>
+    <line x1="686" y1="56" x2="754" y2="56" stroke="#8a90c0" stroke-width="3"/><line x1="720" y1="22" x2="720" y2="90" stroke="#8a90c0" stroke-width="3"/>
+  </g>
+  <!-- door -->
+  <g data-o="door" tabindex="0" aria-label="문">
+    <rect x="636" y="110" width="128" height="236" rx="6" fill="#5a3424"/>
+    <rect x="650" y="124" width="100" height="96" rx="4" fill="#6a402c"/><rect x="650" y="232" width="100" height="100" rx="4" fill="#6a402c"/>
+    <circle cx="746" cy="236" r="7" fill="#ffcf5a"/>
+    <rect x="714" y="252" width="26" height="36" rx="4" fill="#0a0d1e"/>
+    <g fill="#7fffb0"><rect x="718" y="257" width="6" height="5"/><rect x="730" y="257" width="6" height="5"/><rect x="718" y="267" width="6" height="5"/><rect x="730" y="267" width="6" height="5"/><rect x="718" y="277" width="6" height="5"/><rect x="730" y="277" width="6" height="5"/></g>
+    <rect id="doorGlow" x="636" y="110" width="128" height="236" rx="6" fill="#fff6b0" opacity="0"/>
+  </g>
+  <!-- bed with dolls -->
+  <g data-o="bed" tabindex="0" aria-label="침대와 인형들">
+    <rect x="24" y="300" width="230" height="70" rx="10" fill="#8a6ad0"/>
+    <rect x="24" y="250" width="20" height="140" rx="6" fill="#5a3c2e"/><rect x="236" y="290" width="18" height="100" rx="6" fill="#5a3c2e"/>
+    <rect x="48" y="286" width="60" height="26" rx="12" fill="#f3eedf"/>
+    <rect x="44" y="312" width="196" height="16" fill="#a88ae8"/>
+    <!-- bear -->
+    <circle cx="128" cy="294" r="14" fill="#b9824e"/><circle cx="118" cy="282" r="5" fill="#b9824e"/><circle cx="138" cy="282" r="5" fill="#b9824e"/><circle cx="128" cy="298" r="5" fill="#e8c09a"/>
+    <!-- rabbit -->
+    <circle cx="164" cy="296" r="12" fill="#f3eedf"/><rect x="156" y="270" width="5" height="18" rx="3" fill="#f3eedf"/><rect x="166" y="270" width="5" height="18" rx="3" fill="#f3eedf"/>
+    <!-- cat -->
+    <circle cx="196" cy="296" r="12" fill="#ff9a4a"/><path d="M186 290 l2 -12 l8 8Z M206 290 l-2 -12 l-8 8Z" fill="#ff9a4a"/>
+    <!-- penguin -->
+    <ellipse cx="226" cy="294" rx="10" ry="14" fill="#2a2f5a"/><ellipse cx="226" cy="298" rx="6" ry="9" fill="#f3eedf"/>
+  </g>
+  <!-- desk -->
+  <g>
+    <rect x="300" y="262" width="180" height="14" rx="4" fill="#9a6a44"/>
+    <rect x="308" y="276" width="10" height="100" fill="#7a4a2a"/><rect x="462" y="276" width="10" height="100" fill="#7a4a2a"/>
+    <g data-o="drawer" tabindex="0" aria-label="책상 서랍">
+      <rect x="370" y="276" width="92" height="44" fill="#8a5a36"/>
+      <rect x="402" y="292" width="28" height="7" rx="3" fill="#3a2414"/><circle cx="416" cy="309" r="3.5" fill="#1a1008"/>
+    </g>
+    <g data-o="book" tabindex="0" aria-label="책상 위 일기장">
+      <rect x="320" y="246" width="44" height="16" rx="2" fill="#3fbf6a"/><rect x="324" y="246" width="4" height="16" fill="#2a8a4a"/>
+    </g>
+  </g>
+  <!-- wall cabinet -->
+  <g data-o="cabinet" tabindex="0" aria-label="작은 벽장">
+    <rect x="508" y="200" width="96" height="100" rx="6" fill="#7a4a2a"/>
+    <rect id="cabDoor" x="516" y="208" width="80" height="84" rx="4" fill="#9a6a44"/>
+    <circle cx="584" cy="250" r="4" fill="#ffcf5a"/>
+    <path d="M540 236 l8 -14 l-2 10 h8 l-10 16 l2 -12Z" fill="#ffe27a" id="bolt"/>
+  </g>
+  <!-- toy chest -->
+  <g data-o="chest" tabindex="0" aria-label="장난감 상자">
+    <rect x="270" y="388" width="100" height="62" rx="6" fill="#d8604a"/>
+    <rect id="lid" x="264" y="376" width="112" height="18" rx="6" fill="#b04a38"/>
+    <rect x="302" y="394" width="36" height="22" rx="4" fill="#ffcf5a"/>
+    <g font-family="Jua" font-size="12" fill="#5a3a00" text-anchor="middle"><text x="310" y="410">▲</text><text x="320" y="410">■</text><text x="330" y="410">●</text></g>
+  </g>
+  <!-- Mongsil sleepy -->
+  <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(560 430)">
+    <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0004"/>
+    <ellipse cx="0" cy="20" rx="34" ry="24" fill="#fff" stroke="#c8c2d8" stroke-width="2"/>
+    <path d="M-30 6 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#ffc93c"/>
+    <circle cx="6" cy="-14" r="25" fill="#fff" stroke="#c8c2d8" stroke-width="2"/>
+    <ellipse cx="-15" cy="-34" rx="10" ry="14" fill="#b9824e" transform="rotate(-25 -15 -34)"/>
+    <ellipse cx="25" cy="-36" rx="9" ry="12" fill="#fff" stroke="#c8c2d8" stroke-width="2" transform="rotate(20 25 -36)"/>
+    <ellipse cx="-2" cy="-16" rx="10" ry="9" fill="#d9a873"/>
+    <circle cx="-2" cy="-16" r="4.5" fill="#151a33"/><circle cx="16" cy="-16" r="4.5" fill="#151a33"/>
+    <circle cx="-0.5" cy="-17.5" r="1.5" fill="#fff"/><circle cx="17.5" cy="-17.5" r="1.5" fill="#fff"/>
+    <ellipse cx="8" cy="-4" rx="5" ry="3.6" fill="#ff8fa0"/>
+    <path d="M-30 -60 l8 0 l-8 8 h8 M-16 -74 l6 0 l-6 6 h6" stroke="#cfe0ff" stroke-width="2" fill="none" opacity=".7"/>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">방 안을 살펴보세요. 단서는 여러 곳에 흩어져 있어요.</div>
+<div id="inv"><span class="lbl">가방</span><span id="slots"></span></div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">한밤의 다락방</h2>
+    <p id="ovP">몽실이를 따라 다락방에 올라왔는데 문이 잠겼어요. 이번 방은 단서를 서로 이어야 풀려요. 계산과 추리가 필요하니 종이와 펜을 옆에 두면 좋아요. 힌트를 볼 때마다 기록에 60초가 더해져요.</p>
+    <button id="go">도전 시작</button>
+  </div>
+</div>
+</main>
+<footer>팁: 가방 아이템을 누르면 선택돼요. 선택한 채로 방 물건을 누르면 사용하고, 종이 아이템은 누르면 다시 읽을 수 있어요.</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'2편',icon:'🕯',title:'한밤의 다락방'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep2`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const ITEMS={
+  fuse:{n:'퓨즈',svg:'<svg viewBox="0 0 40 40"><rect x="8" y="14" width="24" height="12" rx="3" fill="#cfe0ff" opacity=".7"/><rect x="4" y="15" width="6" height="10" fill="#c0c0c0"/><rect x="30" y="15" width="6" height="10" fill="#c0c0c0"/><path d="M10 20 q5 -6 10 0 t10 0" stroke="#ff7a6b" stroke-width="2" fill="none"/></svg>'},
+  photo:{n:'몽실이 아기 사진',read:1,svg:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" fill="#fff"/><rect x="9" y="9" width="22" height="18" fill="#cfe0ff"/><circle cx="20" cy="19" r="6" fill="#fff" stroke="#bbb"/></svg>'},
+  key:{n:'황동 열쇠',svg:'<svg viewBox="0 0 40 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#ffcf5a" stroke-width="4"/><path d="M20 20H36M30 20v6M34 20v5" stroke="#ffcf5a" stroke-width="4"/></svg>'},
+  card:{n:'자리 쪽지',read:1,svg:'<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="2" fill="#fff6e2"/><g stroke="#8a7a60" stroke-width="2"><line x1="11" y1="13" x2="29" y2="13"/><line x1="11" y1="19" x2="27" y2="19"/><line x1="11" y1="25" x2="29" y2="25"/></g></svg>'}
+};
+let F,inv,sel,t0,timer,penalty,hintLvl,lights,clk,dials,entry;
+const START=[0,1,1,0,0,0,0,0,0];
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};lights=START.slice();clk={h:12,m:0};dials=[0,0,0];
+  $('hp').textContent='+0초';$('tm').textContent='00:00';drawInv();drawClock();drawMini();
+  $('lid').setAttribute('transform','');$('cabDoor').setAttribute('transform','');$('bolt').style.display='';$('doorGlow').setAttribute('opacity',0);
+  msg('방 안을 살펴보세요. 단서는 여러 곳에 흩어져 있어요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function drawInv(){
+  $('slots').innerHTML=[0,1,2,3].map(i=>{const k=inv[i];return k?`<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`:'<span class="empty"></span>'}).join('');
+}
+function give(k){inv.push(k);drawInv()}
+function take(k){inv=inv.filter(i=>i!==k);if(sel===k)sel=null;drawInv()}
+$('slots').addEventListener('click',e=>{
+  const b=e.target.closest('.slot');if(!b)return;const k=b.dataset.i;
+  if(ITEMS[k].read){sel=null;drawInv();k==='photo'?showPhoto():showCard();return}
+  sel=sel===k?null:k;drawInv();msg(sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.');
+});
+
+// modal
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+
+// --- clock ---
+function hands(h,m,cx,cy,R){
+  const ma=m/60*2*Math.PI,ha=((h%12)+m/60)/12*2*Math.PI;
+  return `<line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(ha)*R*.5}" y2="${cy-Math.cos(ha)*R*.5}" stroke="#151a33" stroke-width="${R*.09}" stroke-linecap="round"/>
+  <line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(ma)*R*.8}" y2="${cy-Math.cos(ma)*R*.8}" stroke="#151a33" stroke-width="${R*.05}" stroke-linecap="round"/>`;
+}
+function ticks(cx,cy,R){let s='';for(let i=1;i<=12;i++){const a=i/12*2*Math.PI;s+=`<text x="${cx+Math.sin(a)*R*.78}" y="${cy-Math.cos(a)*R*.78+R*.08}" font-family="Jua" font-size="${R*.2}" text-anchor="middle" fill="#5a3c2e">${i}</text>`}return s}
+function drawClock(){$('clockHands').innerHTML=ticks(400,110,52)+hands(clk.h,clk.m,400,110,52)}
+function clockUI(){
+  if(F.clock){msg('시계 문은 이미 열려 있어요.');return}
+  const render=()=>{$('bigClock').innerHTML=`<circle cx="100" cy="100" r="92" fill="#7a4a2a"/><circle cx="100" cy="100" r="80" fill="#fff8ec"/>${ticks(100,100,80)}${hands(clk.h,clk.m,100,100,80)}<circle cx="100" cy="100" r="5" fill="#ff7a6b"/>`};
+  open(`<h2>큰 벽시계</h2><p>시계 아래에 글씨가 새겨져 있어요.<br><b>“몽실이가 태어난 시각을 가리키면 열린다.”</b></p>
+  <svg id="bigClock" viewBox="0 0 200 200" style="max-width:220px"></svg>
+  <div class="row"><span>시침</span><button class="ghost" data-c="h-">−</button><button class="ghost" data-c="h+">+</button>
+  <span>분침</span><button class="ghost" data-c="m-">−5</button><button class="ghost" data-c="m+">+5</button></div>
+  <button id="setClock">이 시각으로 맞추기</button>`);
+  render();
+  mc.querySelector('.row').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;
+    if(c==='h+')clk.h=clk.h%12+1;if(c==='h-')clk.h=(clk.h+10)%12+1;
+    if(c==='m+')clk.m=(clk.m+5)%60;if(c==='m-')clk.m=(clk.m+55)%60;render();drawClock()});
+  $('setClock').addEventListener('click',()=>{
+    if(clk.h===9&&clk.m===10){F.clock=1;close();give('key');give('card');msg('땡— 땡— 시계 아래 작은 문이 열리고 황동 열쇠와 쪽지가 떨어졌어요!')}
+    else{shake();msg('덜컹… 시계는 그대로예요.')}
+  });
+}
+// --- lights out ---
+function drawMini(){$('miniLights').innerHTML=lights.map((v,i)=>`<circle cx="${520+(i%3)*26}" cy="${76+Math.floor(i/3)*24}" r="9" fill="${F.fuse?(v?'#ffe27a':'#151a33'):'#151a33'}"/>`).join('')}
+function panelUI(){
+  if(!F.fuse){
+    if(sel==='fuse'){F.fuse=1;take('fuse');drawMini();msg('퓨즈를 끼웠더니 스위치 상자에 불이 들어왔어요!')}
+    else{msg('스위치 상자에 빈 퓨즈 자리가 있어요. 전기가 안 들어와요.');return}
+  }
+  if(F.lights){msg('전등이 모두 환하게 켜져 있어요.');return}
+  const render=()=>{$('g3').innerHTML=lights.map((v,i)=>`<button data-l="${i}" class="${v?'on':''}" aria-label="${i+1}번 전등 ${v?'켜짐':'꺼짐'}">●</button>`).join('')};
+  open(`<h2>전등 스위치</h2><p>전등 아홉 개를 <b>모두 켜면</b> 벽장 잠금이 풀린대요.<br>그런데 하나를 누르면 위·아래·왼쪽·오른쪽 전등도 같이 바뀌어요.</p>
+  <div class="grid3" id="g3"></div><div class="row"><button class="ghost" id="lr">처음 상태로</button><span class="small" id="lc">누른 횟수 0</span></div>`);
+  let n=0;render();
+  $('g3').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l,r=Math.floor(i/3),c=i%3;
+    [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr>=0&&rr<3&&cc>=0&&cc<3)lights[rr*3+cc]^=1});
+    n++;$('lc').textContent='누른 횟수 '+n;render();drawMini();
+    if(lights.every(v=>v)){F.lights=1;setTimeout(()=>{close();$('bolt').style.display='none';msg('전등이 모두 켜졌어요! 벽장 쪽에서 철컥 소리가 났어요.')},400)}});
+  $('lr').addEventListener('click',()=>{lights=START.slice();n=0;$('lc').textContent='누른 횟수 0';render();drawMini()});
+}
+// --- chest (scale) ---
+const SH=['▲','■','●'];
+function posterUI(){
+  const pan=(items,x)=>items.map((s,i)=>{const px=x+i*20;return s==='▲'?`<path d="M${px} 0 l8 -16 l8 16Z" fill="#ff7a6b"/>`:s==='■'?`<rect x="${px}" y="-16" width="16" height="16" fill="#5aa0ff"/>`:s==='●'?`<circle cx="${px+8}" cy="-8" r="8" fill="#3fbf6a"/>`:`<text x="${px+8}" y="-2" font-family="Jua" font-size="16" text-anchor="middle" fill="#2e2416">${s}</text>`}).join('');
+  const scale=(L,R,y)=>`<g transform="translate(0 ${y})"><path d="M60 0 H240 M150 0 V30 M120 30 H180" stroke="#2e2416" stroke-width="3"/><path d="M150 -6 l-6 6 h12Z" fill="#2e2416"/>
+    <g transform="translate(${100-L.length*10} -2)">${pan(L,0)}</g><g transform="translate(${200-R.length*10} -2)">${pan(R,0)}</g></g>`;
+  open(`<h2>균형 잡힌 저울</h2><svg viewBox="0 0 300 260" style="background:#fff6e2;border-radius:10px">
+  ${scale(['■'],['▲','▲'],50)}${scale(['●'],['■','▲'],120)}${scale(['●','■'],['15g'],190)}
+  <text x="150" y="250" font-family="Jua" font-size="13" text-anchor="middle" fill="#6a5a40">세 저울 모두 수평이에요</text></svg>
+  <p class="small">장난감 상자 자물쇠에도 ▲ ■ ● 그림이 있었던 것 같은데…</p>`);
+}
+function chestUI(){
+  if(F.chest){msg('상자는 열려 있어요. 장난감 블록이 가득해요.');return}
+  const render=()=>{$('dl').innerHTML=dials.map((d,i)=>`<label>${SH[i]}<button data-d="${i}" aria-label="${SH[i]} 무게">${d}</button></label>`).join('')};
+  open(`<h2>장난감 상자 자물쇠</h2><p>“블록 하나의 무게(g)를 맞혀라.”</p><div class="dials" id="dl"></div><button id="tc">열어 보기</button>`);render();
+  $('dl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dials[+b.dataset.d]=(dials[+b.dataset.d]+1)%10;render()});
+  $('tc').addEventListener('click',()=>{if(dials.join('')==='369'){F.chest=1;close();$('lid').setAttribute('transform','rotate(-26 264 385)');give('fuse');msg('딸깍! 상자 바닥에서 퓨즈를 찾았어요.')}else{shake()}});
+}
+// --- readables ---
+function showPhoto(){open(`<h2>몽실이 아기 사진</h2><svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#fff"/><rect x="10" y="10" width="180" height="100" fill="#cfe0ff"/><circle cx="100" cy="64" r="26" fill="#fff" stroke="#c8c2d8" stroke-width="2"/><ellipse cx="84" cy="44" rx="7" ry="10" fill="#b9824e"/><circle cx="92" cy="64" r="3" fill="#151a33"/><circle cx="108" cy="64" r="3" fill="#151a33"/><ellipse cx="100" cy="74" rx="4" ry="3" fill="#ff8fa0"/></svg>
+<div class="paper">사진 뒷면: <b>“우리 몽실이는 온 가족이 저녁을 다 먹고 나서 꼭 두 시간 반 뒤에 태어났단다.”</b></div>`)}
+function showCard(){open(`<h2>자리 쪽지</h2><div class="paper">네 인형 친구가 소파에 <b>한 줄로</b> 앉았어요. 왼쪽부터 앉은 순서대로 목걸이 숫자를 누르면 문이 열린대요.<ol><li>토끼는 곰의 <b>바로 오른쪽</b>에 앉았다.</li><li>펭귄은 <b>양 끝자리가 아니다.</b></li><li>고양이는 토끼보다 <b>왼쪽</b>에 앉았다.</li></ol></div>`)}
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'window':msg('둥근 창 밖에 보름달이 떠 있어요. 창은 너무 높아서 닿지 않아요.');break;
+    case 'dog':msg(['몽실이: 쿨… 쿨… (잠꼬대) 저울… 맛있어…','몽실이: 하암… 불을 다 켜면 눈부셔서 깰 것 같아요.','몽실이: 멍! 내 생일 사진 봤어요?','몽실이: 킁킁, 인형 친구들 냄새…'][Math.min(3,[F.chest,F.lights,F.clock].filter(Boolean).length)]);break;
+    case 'poster':posterUI();break;
+    case 'schedule':open(`<h2>우리 집 하루</h2><div class="paper"><ul style="margin:0;padding-inline-start:18px;line-height:2">
+      <li>아침 먹기 — 7:30</li><li>몽실이 산책 — 8:15</li><li>점심 먹기 — 12:20</li><li>간식 시간 — 3:40</li><li>저녁 먹기 시작 — 6:00</li><li>저녁 다 먹음 — 6:40</li><li>양치하고 잠자기 — 9:30</li></ul></div>`);break;
+    case 'clock':clockUI();break;
+    case 'panel':panelUI();break;
+    case 'chest':chestUI();break;
+    case 'book':open(`<h2>일기장</h2><div class="paper">“오늘 몽실이 생일 파티를 했다. 몽실이가 태어난 날의 사진은 <b>벽장</b>에 넣어 두었다. 벽장은 아빠가 전기 자물쇠로 잠가 버렸다. 불을 전부 켜야 열린다나…”</div>`);break;
+    case 'cabinet':
+      if(F.cab){msg('벽장은 비어 있어요.');break}
+      if(!F.lights){msg('작은 벽장이 전기 자물쇠로 잠겨 있어요. 번개 표시가 깜빡여요.');break}
+      F.cab=1;$('cabDoor').setAttribute('transform','translate(-60 0)');give('photo');msg('벽장 문이 스르르 열렸어요. 몽실이 아기 사진이 들어 있어요. 가방에서 사진을 눌러 읽어 보세요.');break;
+    case 'drawer':
+      if(F.drawer){msg('서랍 안에는 이제 아무것도 없어요.');break}
+      if(sel==='key'){F.drawer=1;take('key');open(`<h2>서랍 속 목걸이들</h2><div class="paper">인형 목걸이 네 개가 이름표와 함께 들어 있어요.<br><b>곰 3 · 토끼 8 · 고양이 1 · 펭귄 6</b></div>`);msg('서랍에서 인형 목걸이 번호를 찾았어요.')}
+      else msg('서랍이 열쇠로 잠겨 있어요.');break;
+    case 'bed':msg(F.drawer?'곰, 토끼, 고양이, 펭귄 인형이 나란히 있어요. 목걸이 번호는 곰 3, 토끼 8, 고양이 1, 펭귄 6이었어요.':'곰, 토끼, 고양이, 펭귄 인형이 있어요. 모두 목걸이를 잃어버렸나 봐요.');break;
+    case 'door':keypad();break;
+  }
+}
+function keypad(){
+  entry='';
+  open(`<h2>문 비밀번호</h2><div class="screen" id="scr">____</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#ffcf5a;color:#2a1a00">확인</button></div>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry==='1638'){close();win();return}shake();msg('삐빅! 틀렸어요.');entry=''}
+    else if(entry.length<4)entry+=k;$('scr').textContent=entry.padEnd(4,'_')});
+}
+// --- hints ---
+function stage(){if(!F.chest)return 0;if(!F.fuse)return 1;if(!F.lights)return 2;if(!F.cab)return 3;if(!F.clock)return 4;if(!F.drawer)return 5;return 6}
+const HINTS=[
+  ['벽에 붙은 저울 포스터를 잘 보세요. ▲를 기준으로 나머지를 나타내 보세요.','■ = ▲ 두 개, ● = ▲ 세 개예요. 그러면 ● + ■ = ▲ 다섯 개 = 15g이에요.'],
+  ['상자에서 나온 물건을 가방에서 골라 보세요. 전기가 필요한 곳이 있어요.','퓨즈를 선택한 채로 오른쪽 위 스위치 상자를 누르세요.'],
+  ['같은 전등을 두 번 누르면 원래대로 돌아와요. 그러니 각 전등은 누르거나 안 누르거나 둘 중 하나예요.','처음 상태에서 오른쪽 아래 모서리 하나와 왼쪽 가운데 하나를 눌러 보세요.'],
+  ['불이 다 켜졌으니 잠겨 있던 곳을 다시 확인해 보세요.','작은 벽장을 누르고, 가방에 들어온 사진을 눌러 뒷면을 읽어 보세요.'],
+  ['사진 뒷면과 분홍색 시간표를 함께 보세요. “저녁 먹기 시작”이 아니라 “다 먹은” 시각이에요.','6시 40분에서 2시간 30분 뒤는 9시 10분이에요. 시계를 9:10으로 맞추세요.'],
+  ['열쇠는 책상에 쓰여요.','황동 열쇠를 선택하고 책상 서랍을 누르세요.'],
+  ['쪽지를 다시 읽고, 곰과 토끼가 붙어 앉을 수 있는 자리를 하나씩 따져 보세요.','곰·토끼가 1·2번이면 고양이 자리가 없고, 2·3번이면 펭귄 자리가 없어요. 그래서 고양이·펭귄·곰·토끼 순서예요.']
+];
+$('hintBtn').addEventListener('click',()=>{
+  if(!timer)return;const s=stage(),l=hintLvl[s]||0;
+  if(l>=2){msg('힌트(이미 봄): '+HINTS[s][1]);return}
+  hintLvl[s]=l+1;penalty+=60;$('hp').textContent='+'+penalty+'초';tick();
+  msg(`힌트 ${l+1}/2: `+HINTS[s][l]);
+});
+
+const room=$('room');
+room.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+room.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:2},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;$('doorGlow').setAttribute('opacity',.7);
+  let best=null;try{best=+localStorage.getItem('mongsil-escape2-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape2-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0?'천재 탐정':used<=3?'명탐정':used<=7?'꼬마 탐정':'탐정 견습생';
+  $('ovT').textContent='탈출 성공!';
+  $('ovP').textContent=`기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('철컥! 문이 열렸어요. 몽실이가 하품을 하며 따라 나와요.');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

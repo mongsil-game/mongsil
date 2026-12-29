@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 6: 유령 해적선</title>
+<meta name="description" content="몽실이 방탈출 6: 유령 해적선. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1a2e;--ink:#f5ecd8;--gold:#ffc23a;--ghost:#8affc8;--panel:#16304a;--parch:#f1e2bc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.8vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--gold);color:#2a1a00;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nav b{font:400 22px Jua,sans-serif}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #ffc23a44;background:#0a1a2e}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.22) drop-shadow(0 0 6px #fff8)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#050d18d9;padding:12px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:18px;width:min(580px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--gold)}
+.card p{margin:0}
+.card svg{width:100%;max-width:440px;height:auto}
+.paper{background:var(--parch);color:#2e2416;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.mono{font-family:Jua,sans-serif;letter-spacing:.18em;font-size:24px;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 32px Jua,sans-serif;letter-spacing:.3em;background:#050d18;border-radius:10px;padding:4px 18px;min-width:170px;color:var(--gold)}
+.wheel{width:100%;overflow-x:auto}
+.wheel table{border-collapse:collapse;margin:auto;font-family:Jua,sans-serif}
+.wheel td{width:20px;padding:3px 0;text-align:center;font-size:15px}
+.wheel tr:first-child td{color:var(--gold)}
+.wheel tr:last-child td{color:var(--ghost)}
+.banks{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;width:100%;align-items:stretch}
+.bank{background:#2a4a2a;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.bank.ship{background:#5a3a20}
+.bank h3{margin:0;font:400 16px Jua,sans-serif}
+.bank button,.boat button{min-height:44px;font-size:16px;padding:4px 10px}
+.water{background:#1a4a7a;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:6px}
+.boat{background:#a07a4a;border-radius:0 0 30px 30px;padding:6px;width:100%;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:13px}
+.ghosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.ghosts div{background:#8affc81a;border:1px solid #8affc855;border-radius:14px;padding:8px;font-size:14px}
+.ghosts b{display:block;font:400 22px Jua,sans-serif;color:var(--ghost)}
+.tbl{border-collapse:collapse;font:400 26px Jua,sans-serif;margin:auto}
+.tbl td{width:56px;height:52px;border:2px solid #f5ecd855;text-align:center}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:12px;background:#ffffff14;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.85}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 6: 유령 해적선</h1>
+    <p>유령 선장의 보물 상자를 열어야 배에서 내릴 수 있어요.</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트</button>
+  </div>
+</header>
+<main>
+<div class="nav">
+  <button class="ghost" id="goL">◀ <span id="lName"></span></button>
+  <b id="rName">갑판</b>
+  <button class="ghost" id="goR"><span id="rNext"></span> ▶</button>
+</div>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="유령 해적선">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06101f"/><stop offset="1" stop-color="#1a3a5a"/></linearGradient>
+    <pattern id="planks" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="#6a4426"/><rect width="120" height="2" fill="#4a2e18"/><rect x="60" width="2" height="30" fill="#4a2e18"/></pattern>
+    <pattern id="wood" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#4a3020"/><rect width="2" height="60" fill="#3a2416"/></pattern>
+    <g id="skull"><circle r="9" fill="#f5ecd8"/><rect x="-5" y="5" width="10" height="7" rx="2" fill="#f5ecd8"/><circle cx="-3.5" cy="-1" r="2.5" fill="#111"/><circle cx="3.5" cy="-1" r="2.5" fill="#111"/></g>
+  </defs>
+
+  <!-- ===== HOLD ===== -->
+  <g id="r0" style="display:none">
+    <rect width="800" height="500" fill="url(#wood)"/>
+    <rect y="400" width="800" height="100" fill="url(#planks)"/>
+    <g data-o="map" tabindex="0" aria-label="벽에 걸린 보물 지도">
+      <rect x="40" y="50" width="220" height="200" rx="6" fill="#f1e2bc" transform="rotate(178 150 150)"/>
+      <g transform="rotate(180 150 150)"><text x="150" y="80" font-family="Jua" font-size="16" text-anchor="middle" fill="#6a4426">보물 지도</text>
+      <g fill="#c9a070"><rect x="70" y="95" width="160" height="140" fill="none" stroke="#a07a4a" stroke-width="2"/></g>
+      <text x="215" y="110" font-family="Jua" font-size="14" fill="#a04030">N↑</text></g>
+    </g>
+    <g data-o="ghosts" tabindex="0" aria-label="유령 해적 셋">
+      <g opacity=".85">
+        <g transform="translate(360 230)"><path d="M-30 40 v-60 a30 30 0 0 1 60 0 v60 l-10 -10 -10 10 -10 -10 -10 10 -10 -10Z" fill="#8affc8"/><circle cx="-10" cy="-20" r="5" fill="#0a1a2e"/><circle cx="10" cy="-20" r="5" fill="#0a1a2e"/><path d="M-32 -38 h64 l-8 -16 h-48Z" fill="#2a2a2a"/><text x="0" y="-42" font-family="Jua" font-size="13" text-anchor="middle" fill="#ffc23a">3</text><text x="0" y="20" font-family="Jua" font-size="20" text-anchor="middle" fill="#0a1a2e">A</text></g>
+        <g transform="translate(470 210)"><path d="M-30 40 v-60 a30 30 0 0 1 60 0 v60 l-10 -10 -10 10 -10 -10 -10 10 -10 -10Z" fill="#8affc8"/><circle cx="-10" cy="-20" r="5" fill="#0a1a2e"/><circle cx="10" cy="-20" r="5" fill="#0a1a2e"/><path d="M-32 -38 h64 l-8 -16 h-48Z" fill="#2a2a2a"/><text x="0" y="-42" font-family="Jua" font-size="13" text-anchor="middle" fill="#ffc23a">5</text><text x="0" y="20" font-family="Jua" font-size="20" text-anchor="middle" fill="#0a1a2e">B</text></g>
+        <g transform="translate(580 230)"><path d="M-30 40 v-60 a30 30 0 0 1 60 0 v60 l-10 -10 -10 10 -10 -10 -10 10 -10 -10Z" fill="#8affc8"/><circle cx="-10" cy="-20" r="5" fill="#0a1a2e"/><circle cx="10" cy="-20" r="5" fill="#0a1a2e"/><path d="M-32 -38 h64 l-8 -16 h-48Z" fill="#2a2a2a"/><text x="0" y="-42" font-family="Jua" font-size="13" text-anchor="middle" fill="#ffc23a">9</text><text x="0" y="20" font-family="Jua" font-size="20" text-anchor="middle" fill="#0a1a2e">C</text></g>
+      </g>
+    </g>
+    <g data-o="barrels" tabindex="0" aria-label="술통 더미">
+      <g><ellipse cx="660" cy="380" rx="40" ry="14" fill="#5a3620"/><rect x="620" y="300" width="80" height="80" fill="#7a4a2a"/><ellipse cx="660" cy="300" rx="40" ry="14" fill="#8a5a36"/><rect x="620" y="320" width="80" height="6" fill="#3a2416"/><rect x="620" y="356" width="80" height="6" fill="#3a2416"/></g>
+      <g><rect x="710" y="320" width="70" height="72" fill="#7a4a2a"/><ellipse cx="745" cy="320" rx="35" ry="12" fill="#8a5a36"/><use href="#skull" transform="translate(745 356) scale(1.2)"/></g>
+    </g>
+    <g data-o="table" tabindex="0" aria-label="숫자가 새겨진 나무판">
+      <rect x="60" y="300" width="200" height="90" rx="6" fill="#8a5a36"/>
+      <g font-family="Jua" font-size="18" fill="#2e1a0a" text-anchor="middle"><text x="100" y="330">3 4 9</text><text x="200" y="330">5 2 5</text><text x="100" y="368">6 2 6</text><text x="200" y="368">4 3 ?</text></g>
+    </g>
+  </g>
+
+  <!-- ===== DECK ===== -->
+  <g id="r1">
+    <rect width="800" height="300" fill="url(#night)"/>
+    <circle cx="660" cy="80" r="36" fill="#f5f0d0"/><circle cx="672" cy="72" r="34" fill="#06101f" opacity=".0"/>
+    <g fill="#fff"><circle cx="80" cy="40" r="1.5"/><circle cx="220" cy="90" r="1.2"/><circle cx="420" cy="30" r="1.5"/><circle cx="540" cy="120" r="1"/><circle cx="760" cy="160" r="1.2"/></g>
+    <rect y="270" width="800" height="40" fill="#1a3a5a"/>
+    <g data-o="island" tabindex="0" aria-label="작은 섬과 조각배">
+      <rect x="515" y="200" width="190" height="112" rx="16" fill="#ffffff05"/>
+      <path d="M560 285 q60 -36 140 0Z" fill="#c9a070"/><path d="M628 268 q-4 -40 8 -60 M636 212 q-30 -4 -40 14 M636 212 q24 -10 40 6 M636 212 q-10 -20 -30 -18" stroke="#3a7a3a" stroke-width="5" fill="none"/>
+      <path d="M520 296 h50 l-8 12 h-34Z" fill="#a07a4a"/>
+      <g transform="translate(600 266)"><circle r="7" fill="#ff8a3a"/><circle cx="12" cy="0" r="5" fill="#3fbf6a"/><rect x="22" y="-4" width="10" height="8" rx="2" fill="#d8a860"/></g>
+    </g>
+    <rect y="300" width="800" height="200" fill="url(#planks)"/>
+    <rect y="296" width="800" height="12" fill="#3a2416"/>
+    <!-- mast & flag -->
+    <rect x="300" y="20" width="16" height="290" fill="#5a3620"/>
+    <g data-o="flag" tabindex="0" aria-label="해적 깃발">
+      <path d="M316 40 h160 q-20 40 0 80 h-160Z" fill="#141414"/>
+      <use href="#skull" transform="translate(360 64)"/><use href="#skull" transform="translate(400 90)"/><use href="#skull" transform="translate(440 62)"/>
+      <use href="#skull" transform="translate(350 100) scale(.8)"/><use href="#skull" transform="translate(452 104) scale(.8)"/><use href="#skull" transform="translate(400 54) scale(.7)"/>
+    </g>
+    <path d="M200 150 L300 60 V280 Z" fill="#e8dcc0" opacity=".85"/>
+    <g data-o="wheel" tabindex="0" aria-label="키 (배 조종대)">
+      <circle cx="150" cy="370" r="50" fill="none" stroke="#8a5a36" stroke-width="10"/><circle cx="150" cy="370" r="12" fill="#8a5a36"/>
+      <g stroke="#8a5a36" stroke-width="7"><line x1="150" y1="304" x2="150" y2="436"/><line x1="84" y1="370" x2="216" y2="370"/><line x1="104" y1="324" x2="196" y2="416"/><line x1="196" y1="324" x2="104" y2="416"/></g>
+    </g>
+    <g data-o="cannon" tabindex="0" aria-label="대포"><rect x="480" y="380" width="120" height="34" rx="16" fill="#2a2a2a"/><circle cx="510" cy="420" r="18" fill="#5a3620"/><circle cx="570" cy="420" r="18" fill="#5a3620"/></g>
+    <g data-o="parrot" tabindex="0" aria-label="앵무새 횃대" id="parrotPerch">
+      <rect x="690" y="330" width="8" height="70" fill="#5a3620"/><rect x="664" y="326" width="60" height="8" rx="4" fill="#5a3620"/>
+      <g id="parrotBird" style="display:none"><ellipse cx="694" cy="304" rx="14" ry="20" fill="#3fbf6a"/><circle cx="694" cy="282" r="11" fill="#3fbf6a"/><path d="M702 280 l10 4 -10 4Z" fill="#ffc23a"/><circle cx="697" cy="279" r="2.5" fill="#111"/><path d="M686 318 l-6 14 h12Z" fill="#e8483a"/></g>
+    </g>
+    <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(360 440)">
+      <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0006"/>
+      <ellipse cx="0" cy="18" rx="34" ry="24" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <path d="M-30 4 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#e8483a"/>
+      <circle cx="6" cy="-16" r="25" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <path d="M-20 -30 q26 -24 52 0 l-4 6 q-22 -14 -44 0Z" fill="#e8483a"/><circle cx="34" cy="-26" r="5" fill="#e8483a"/>
+      <ellipse cx="-17" cy="-30" rx="9" ry="12" fill="#b9824e" transform="rotate(-25 -17 -30)"/>
+      <ellipse cx="-2" cy="-18" rx="10" ry="9" fill="#d9a873"/>
+      <circle cx="-2" cy="-18" r="4.5" fill="#0a1a2e"/><circle cx="16" cy="-18" r="6" fill="#111"/><line x1="-14" y1="-30" x2="28" y2="-12" stroke="#111" stroke-width="2"/>
+      <ellipse cx="8" cy="-6" rx="5" ry="3.6" fill="#ff8fa0"/>
+    </g>
+  </g>
+
+  <!-- ===== CAPTAIN ===== -->
+  <g id="r2" style="display:none">
+    <rect width="800" height="500" fill="url(#wood)"/><rect y="400" width="800" height="100" fill="url(#planks)"/>
+    <g data-o="window" tabindex="0" aria-label="선장실 창"><rect x="300" y="40" width="200" height="120" rx="10" fill="#0a1a2e" stroke="#c9923e" stroke-width="8"/><line x1="400" y1="40" x2="400" y2="160" stroke="#c9923e" stroke-width="5"/><line x1="300" y1="100" x2="500" y2="100" stroke="#c9923e" stroke-width="5"/><path d="M304 150 q50 -14 96 0 t96 0" stroke="#5a8ab0" stroke-width="3" fill="none"/></g>
+    <rect x="250" y="270" width="300" height="16" rx="4" fill="#8a5a36"/><rect x="266" y="286" width="14" height="110" fill="#5a3620"/><rect x="520" y="286" width="14" height="110" fill="#5a3620"/>
+    <g data-o="log" tabindex="0" aria-label="항해 일지"><rect x="290" y="236" width="90" height="34" rx="3" fill="#f1e2bc"/><rect x="333" y="236" width="4" height="34" fill="#a07a4a"/><g stroke="#8a6a40" stroke-width="2"><line x1="298" y1="248" x2="326" y2="248"/><line x1="298" y1="258" x2="322" y2="258"/><line x1="344" y1="248" x2="372" y2="248"/><line x1="344" y1="258" x2="368" y2="258"/></g></g>
+    <g data-o="cipher" tabindex="0" aria-label="암호 바퀴"><circle cx="460" cy="246" r="26" fill="#c9923e"/><circle cx="460" cy="246" r="17" fill="#f1e2bc"/><text x="460" y="252" font-family="Jua" font-size="14" text-anchor="middle" fill="#6a4426">ABC</text></g>
+    <g data-o="chest" tabindex="0" aria-label="보물 상자">
+      <rect x="590" y="320" width="170" height="80" rx="6" fill="#8a4a20"/><path d="M590 320 q85 -70 170 0Z" fill="#a05a28"/>
+      <g fill="#ffc23a"><rect x="590" y="330" width="170" height="8"/><rect x="664" y="318" width="22" height="36" rx="4"/></g>
+      <rect id="chestGlow" x="590" y="250" width="170" height="150" fill="#ffe27a" opacity="0"/>
+    </g>
+    <g data-o="portrait" tabindex="0" aria-label="유령 선장 초상화"><rect x="60" y="60" width="150" height="190" rx="4" fill="#c9923e"/><rect x="72" y="72" width="126" height="166" fill="#2a3a4a"/><path d="M135 120 a30 30 0 0 1 0 60 a30 30 0 0 1 0 -60Z" fill="#8affc888"/><path d="M100 110 h70 l-10 -20 h-50Z" fill="#111"/><use href="#skull" transform="translate(135 100) scale(.7)"/><rect x="105" y="190" width="60" height="48" fill="#5a2a2a"/></g>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">유령 해적선 갑판이에요.</div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">유령 해적선</h2>
+    <p id="ovP">밤바다 산책을 하던 몽실이가 안개 속 유령 해적선에 올라탔다가 갇혀 버렸어요! 유령 선장의 보물 상자를 열면 배가 항구로 돌아간대요. 이번엔 퍼즐마다 작은 함정이 하나씩 있어요. 힌트는 퍼즐을 골라서 볼 수 있고 한 번에 90초, 보물 상자 비밀번호를 틀리면 30초 벌점이에요.</p>
+    <button id="go">배에 오르기</button>
+  </div>
+</div>
+</main>
+<footer>팁: ◀ ▶ 버튼이나 키보드 ← → 키로 이동해요. 알아낸 숫자는 게임이 기억해 주지 않으니 꼭 적어 두세요!</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'6편',icon:'🏴‍☠️',title:'유령 해적선'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep6`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const ROOMS=['화물칸','갑판','선장실'];
+let F,t0,timer,penalty,hintLvl,room,shift,rc;
+
+// ---------- cipher ----------
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const enc=(s,k)=>s.replace(/[A-Z]/g,ch=>AB[(AB.indexOf(ch)+k)%26]);
+const PLAIN='PARROT MAP GHOST NUMBER',CODE=enc(PLAIN,6);
+function logUI(){open(`<h2>항해 일지</h2><div class="paper"><p style="margin:0 0 6px">마지막 장에 유령 선장의 글씨가 있어요.</p>
+<p style="margin:0">“내 보물 상자의 네 숫자, 그 <b>순서</b>를 여기 적어 둔다. 아무도 못 읽게.”</p>
+<p class="mono" style="margin:10px 0">${CODE}</p><p style="margin:0" class="small">“해골이 나를 지켜보는 한, 아무도 못 읽으리.”</p></div>`)}
+function cipherUI(){
+  const render=()=>{$('wh').innerHTML=`<table><tr>${AB.split('').map(c=>`<td>${c}</td>`).join('')}</tr><tr>${AB.split('').map((c,i)=>`<td>${AB[(i+shift+26)%26]}</td>`).join('')}</tr></table>`;$('sv').textContent=shift};
+  open(`<h2>암호 바퀴</h2><p class="small">안쪽 바퀴를 돌려 글자를 몇 칸씩 밀 수 있어요. 바퀴 테두리에 이렇게 새겨져 있어요.<br><b>“깃발의 해골 수만큼 밀어 숨겼노라.”</b></p>
+  <div class="wheel" id="wh"></div><div class="row"><button class="ghost" id="sm">◀ 한 칸</button><span style="font:400 24px Jua">밀기 <span id="sv"></span></span><button class="ghost" id="sp">한 칸 ▶</button></div>
+  <p class="small">위 줄 글자가 아래 줄 글자로 바뀌어요.</p>`);
+  render();$('sm').addEventListener('click',()=>{shift=(shift+25)%26;render()});$('sp').addEventListener('click',()=>{shift=(shift+1)%26;render()});
+}
+
+// ---------- river crossing ----------
+const ANIM={cat:'고양이',parrot:'앵무새',biscuit:'비스킷'};
+function riverUI(){
+  if(F.river){open(`<h2>조각배</h2><p>모두 무사히 배에 옮겼어요. 앵무새가 갑판 횃대에 앉아 있어요.</p>`);return}
+  rc={cat:0,parrot:0,biscuit:0,boat:0,load:null};// 0 island, 1 ship
+  const ok=(side)=>{const here=k=>rc[k]===side&&rc.load!==k;
+    if(here('cat')&&here('parrot'))return '고양이가 앵무새를 덥석! 앵무새가 놀라 날아가 버렸어요.';
+    if(here('parrot')&&here('biscuit'))return '앵무새가 비스킷을 와작와작 다 먹어 버렸어요.';return ''};
+  const render=()=>{
+    const btn=(k,side)=>rc[k]===side&&rc.load!==k?`<button data-a="${k}" ${rc.boat===side?'':'disabled'}>${ANIM[k]}</button>`:'';
+    $('rv').innerHTML=`<div class="bank"><h3>섬</h3>${Object.keys(ANIM).map(k=>btn(k,0)).join('')}</div>
+    <div class="water"><span class="small">${rc.boat?'배 쪽 →':'← 섬 쪽'}</span><div class="boat">조각배<br>${rc.load?`<button data-u="1">${ANIM[rc.load]} 내리기</button>`:'(빈자리)'}</div><button id="row">노 젓기</button></div>
+    <div class="bank ship"><h3>해적선</h3>${Object.keys(ANIM).map(k=>btn(k,1)).join('')}</div>`};
+  open(`<h2>섬에서 짐 옮기기</h2><div class="paper small">섬에 고양이, 앵무새, 비스킷이 있어요. 조각배에는 몽실이 말고 <b>하나만</b> 더 탈 수 있어요.<br>몽실이가 없으면 <b>고양이는 앵무새를</b> 노리고, <b>앵무새는 비스킷을</b> 먹어 버려요. 셋 다 해적선으로 옮기세요.</div>
+  <div class="banks" id="rv"></div><p class="small">물건을 누르면 배에 태우고, 노를 저으면 건너가요. 건너편에 닿으면 자동으로 내려요.</p><button class="ghost" id="rr">처음부터</button>`);
+  render();
+  $('rv').addEventListener('click',e=>{
+    const a=e.target.dataset.a;
+    if(a&&!rc.load){rc.load=a;render();return}
+    if(a&&rc.load){msg('배에는 하나만 탈 수 있어요.');return}
+    if(e.target.dataset.u){rc.load=null;render();return}
+    if(e.target.id==='row'){
+      const from=rc.boat,err=ok(from);
+      if(err){msg(err+' 처음부터 다시 해요.');shake();rc={cat:0,parrot:0,biscuit:0,boat:0,load:null};render();return}
+      rc.boat=1-rc.boat;if(rc.load){rc[rc.load]=rc.boat;rc.load=null}render();
+      if(rc.cat&&rc.parrot&&rc.biscuit){F.river=1;$('parrotBird').style.display='';setTimeout(()=>{close();msg('모두 해적선에 옮겼어요! 앵무새가 갑판 횃대로 날아가 앉았어요. 말을 걸어 볼까요?')},500)}
+    }});
+  $('rr').addEventListener('click',()=>{rc={cat:0,parrot:0,biscuit:0,boat:0,load:null};render()});
+}
+
+// ---------- map (hung upside down) ----------
+const MAP=[[4,8,1,6,3],[9,2,7,5,0],[3,6,5,8,1],[7,1,2,4,9],[0,5,8,3,6]]; // true north-up; start (2,0) anchor; answer (3,2)=2
+function mapUI(){
+  const cell=(r,c)=>{const x=40+c*48,y=60+r*44;return r===2&&c===0?`<rect x="${x}" y="${y}" width="44" height="40" fill="#e8d4a0"/><text x="${x+22}" y="${y+28}" font-family="Jua" font-size="18" text-anchor="middle" fill="#a04030">닻</text>`:`<rect x="${x}" y="${y}" width="44" height="40" fill="#e8d4a0"/><text x="${x+22}" y="${y+29}" font-family="Jua" font-size="22" text-anchor="middle" fill="#4a2e18">${MAP[r][c]}</text>`};
+  let g='';for(let r=0;r<5;r++)for(let c=0;c<5;c++)g+=cell(r,c);
+  open(`<h2>보물 지도</h2><svg viewBox="0 0 320 320"><g transform="rotate(180 160 160)"><rect width="320" height="320" rx="8" fill="#f1e2bc"/>
+  <text x="160" y="40" font-family="Jua" font-size="20" text-anchor="middle" fill="#6a4426">선장의 보물 지도</text>${g}
+  <g transform="translate(290 290)"><circle r="20" fill="none" stroke="#a04030" stroke-width="2"/><path d="M0 -18 l6 14 h-12Z" fill="#a04030"/><text x="0" y="8" font-family="Jua" font-size="13" text-anchor="middle" fill="#a04030">N</text></g></g></svg>
+  <div class="paper small">지도 뒷면 메모: <b>“닻에서 출발해 북으로 2칸, 동으로 3칸, 남으로 4칸, 서로 1칸, 북으로 1칸. 멈춘 칸의 숫자가 지도의 숫자.”</b></div>
+  <p class="small">지도는 벽에 못 박혀 있어서 돌릴 수 없어요.</p>`);
+}
+// ---------- ghosts ----------
+function ghostUI(){open(`<h2>유령 해적 셋</h2><p class="small">유령들은 <b>늘 참말만 하는 정직한 해적</b>이거나 <b>늘 거짓말만 하는 해적</b>이에요. 몇 명이 정직한지는 몰라요.</p>
+<div class="ghosts"><div><b>A</b>모자 숫자 3<br>“B와 C는 <b>같은 종류</b>야. 둘 다 정직하거나, 둘 다 거짓말쟁이지.”</div>
+<div><b>B</b>모자 숫자 5<br>“우리 셋 중 정직한 해적은 <b>딱 한 명</b>이야.”</div>
+<div><b>C</b>모자 숫자 9<br>“우리 셋 중 정직한 해적은 <b>두 명 이상</b>이야.”</div></div>
+<p class="small">정직한 해적의 모자 숫자가 “유령의 숫자”예요.</p>`)}
+// ---------- table ----------
+function tableUI(){open(`<h2>숫자 나무판</h2><p class="small">각 줄의 세 숫자는 같은 규칙으로 이어져 있대요.</p>
+<table class="tbl"><tr><td>3</td><td>4</td><td>9</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>2</td><td>6</td></tr><tr><td>4</td><td>3</td><td style="color:#ffc23a">?</td></tr></table>
+<p class="small">밑에 “NUMBER”라고 새겨져 있어요.</p>`)}
+// ---------- chest ----------
+function chestUI(){
+  let entry='';
+  open(`<h2>유령 선장의 보물 상자</h2><p class="small">네 자리 숫자. 틀리면 30초 벌점.</p><div class="screen" id="scr">____</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#ffc23a;color:#2a1a00">확인</button></div>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<4)return;if(entry==='7258'){close();win();return}addPen(30);shake();msg('상자가 꿈쩍도 안 해요. 30초 벌점!');entry=''}
+    else if(entry.length<4)entry+=k;$('scr').textContent=entry.padEnd(4,'_')});
+}
+
+// ---------- hints ----------
+const HINTS={
+  '암호':['깃발의 해골을 모두 세어 보세요. 크기가 작은 것도 해골이에요. 숨길 때 밀었으니 풀 때는 반대로 밀어야 해요.','해골은 6개. 암호 바퀴를 6칸 밀면 위 줄이 원래 글자, 아래 줄이 암호 글자예요. 일지는 PARROT MAP GHOST NUMBER, 즉 앵무새·지도·유령·숫자 판 순서예요.'],
+  '강 건너기':['고양이와 비스킷은 같이 있어도 괜찮아요. 문제는 앵무새예요. 한 번 옮긴 것을 다시 데려올 수도 있어요.','앵무새 → 빈 배로 돌아옴 → 고양이 → 앵무새를 다시 섬으로 → 비스킷 → 빈 배로 돌아옴 → 앵무새.'],
+  '앵무새':['강 건너기를 끝내면 갑판 횃대에 앵무새가 생겨요. 말을 걸어 보세요.','앵무새는 7이라고 해요.'],
+  '지도':['지도가 거꾸로 걸려 있어요. N 표시가 어느 쪽을 가리키는지 보세요. 화면 위쪽이 북쪽이 아니에요.','지도를 바로 돌려 생각하면 닻은 왼쪽 가운데 줄이에요. 그대로 따라가면 넷째 줄 셋째 칸, 숫자 2에서 멈춰요.'],
+  '유령':['한 명씩 “정직하다”고 가정해 보고 모순이 생기는지 확인하세요. B와 C의 말은 서로 정반대예요.','B와 C 중 정확히 한 명만 정직해요. 그러면 A의 말은 거짓이라 A는 거짓말쟁이. C가 정직하면 정직한 사람이 C 한 명뿐인데 “두 명 이상”과 모순. 그러니 B만 정직, 숫자 5.'],
+  '숫자 판':['덧셈만으로는 모든 줄이 맞지 않아요. 곱셈을 섞어 보세요.','규칙은 첫째 × (둘째 − 1). 4 × (3 − 1) = 8.']
+};
+function hintUI(){
+  open(`<h2>어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 90초 벌점. 퍼즐마다 두 단계가 있어요.</p>
+  <div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}">${k} <span class="small">(${hintLvl[k]||0}/2)</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;
+    let t;if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(90);t=HINTS[k][l];b.querySelector('span').textContent=`(${l+1}/2)`}
+    $('hout').style.display='';$('hout').textContent=k+': '+t});
+}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+
+// ---------- shell ----------
+function reset(){
+  F={};penalty=0;hintLvl={};room=1;shift=0;
+  $('hp').textContent='+0초';$('tm').textContent='00:00';show();$('parrotBird').style.display='none';$('chestGlow').setAttribute('opacity',0);
+  msg('유령 해적선 갑판이에요. 안개 때문에 어디로도 갈 수 없어요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+function show(){
+  [0,1,2].forEach(i=>$('r'+i).style.display=i===room?'':'none');
+  $('rName').textContent=ROOMS[room];
+  $('goL').style.visibility=room>0?'visible':'hidden';$('goR').style.visibility=room<2?'visible':'hidden';
+  $('lName').textContent=ROOMS[room-1]||'';$('rNext').textContent=ROOMS[room+1]||'';
+}
+function move(d){if(!timer||!modal.hidden)return;const n=room+d;if(n<0||n>2)return;room=n;show();msg(ROOMS[room]+'(으)로 왔어요.')}
+$('goL').addEventListener('click',()=>move(-1));$('goR').addEventListener('click',()=>move(1));
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(modal.hidden&&timer){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'flag':open(`<h2>해적 깃발</h2><svg viewBox="0 0 200 110"><path d="M0 0 h200 q-24 55 0 110 h-200Z" fill="#141414"/>
+      <use href="#skull" transform="translate(54 30) scale(1.6)"/><use href="#skull" transform="translate(104 64) scale(1.6)"/><use href="#skull" transform="translate(154 28) scale(1.6)"/>
+      <use href="#skull" transform="translate(40 80) scale(1.2)"/><use href="#skull" transform="translate(166 84) scale(1.2)"/><use href="#skull" transform="translate(104 18) scale(1)"/></svg><p class="small">바닷바람에 깃발이 펄럭여요.</p>`);break;
+    case 'island':riverUI();break;
+    case 'parrot':msg(F.river?'앵무새: “꽥! 앵무새 숫자는 칠! 칠! 꽥!”':'빈 횃대예요. 원래 앵무새가 앉던 자리 같아요.');break;
+    case 'wheel':msg('키를 돌려 봤지만 안개 속에서 배는 제자리를 맴돌아요.');break;
+    case 'cannon':msg('녹슨 대포예요. 안에 포탄 대신 거미줄이 가득해요.');break;
+    case 'dog':msg(['몽실이: 멍! 깃발에 해골이 잔뜩이에요.','몽실이: 앵무새는 비스킷을 엄청 좋아해요.','몽실이: 지도가 이상해요… 고개를 거꾸로 해 볼까요?','몽실이: 유령 아저씨들 말을 다 믿으면 안 돼요!'][Math.floor(Date.now()/4000)%4]);break;
+    case 'map':mapUI();break;
+    case 'ghosts':ghostUI();break;
+    case 'barrels':msg('술통 하나에 해골이 그려져 있어요. 그런데 이건 깃발이 아니에요.');break;
+    case 'table':tableUI();break;
+    case 'log':logUI();break;
+    case 'cipher':cipherUI();break;
+    case 'chest':chestUI();break;
+    case 'portrait':msg('유령 선장의 초상화예요. 액자 아래에 “나는 순서를 중요하게 여긴다”라고 쓰여 있어요.');break;
+    case 'window':msg('창밖으로 안개 낀 밤바다가 보여요.');break;
+  }
+}
+const roomSvg=$('room');
+roomSvg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+roomSvg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:6},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;$('chestGlow').setAttribute('opacity',.6);
+  let best=null;try{best=+localStorage.getItem('mongsil-escape6-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape6-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0&&penalty===0?'전설의 해적왕':used===0?'일등 항해사':used<=3?'갑판장':'견습 선원';
+  $('ovT').textContent='보물 상자 열림!';
+  $('ovP').textContent=`상자 안 금화가 반짝이자 안개가 걷히고 배가 항구로 돌아왔어요. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('보물 상자가 열렸어요!');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

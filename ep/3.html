@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 3: 할머니의 비밀 집</title>
+<meta name="description" content="몽실이 방탈출 3: 할머니의 비밀 집. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f2a24;--ink:#f6efdc;--gold:#ffcc55;--panel:#2e3d34;--rose:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.8vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--gold);color:#2a1a00;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nav b{font:400 22px Jua,sans-serif}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #ffcc5544}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.18) drop-shadow(0 0 6px #fff8)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#inv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#inv .lbl{font-size:14px;opacity:.8}
+#slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{width:64px;height:64px;padding:4px;border-radius:14px;background:#ffffff14;border:2px solid transparent;min-height:0}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#ffcc5533}
+.slot svg{width:100%;height:100%}
+.empty{width:64px;height:64px;border-radius:14px;border:2px dashed #ffffff26}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#0b120ecc;padding:12px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:18px;width:min(540px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--gold)}
+.card p{margin:0}
+.card svg{width:100%;max-width:420px;height:auto}
+.paper{background:#fff6e2;color:#2e2416;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.paper ol,.paper ul{margin:6px 0 0;padding-inline-start:20px}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 32px Jua,sans-serif;letter-spacing:.3em;background:#0b120e;border-radius:10px;padding:4px 18px;min-width:170px;color:#7fffb0}
+.tiles{display:grid;grid-template-columns:28px repeat(5,52px);gap:4px;font-family:Jua}
+.tiles span{display:grid;place-items:center;height:44px}
+.tiles .t{background:#e8f4f0;color:#24463c;border-radius:6px;font-size:22px}
+.piano{display:flex;gap:4px}
+.piano button{width:46px;height:130px;border-radius:0 0 10px 10px;background:#fffdf6;color:#3a2a1a;padding:0 0 8px;display:flex;align-items:flex-end;justify-content:center;font-size:15px}
+.piano button.hit{background:#ffe08a}
+.sud{display:grid;grid-template-columns:repeat(4,60px);gap:0;border:3px solid #f6efdc;border-radius:8px;overflow:hidden}
+.sud button{width:60px;height:60px;border-radius:0;padding:4px;background:#3c5045;border:1px solid #f6efdc44;position:relative;min-height:0}
+.sud button.g{background:#566e60;cursor:default}
+.sud button:nth-child(4n+2){border-right:3px solid #f6efdc}
+.sud button:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #f6efdc}
+.sud button i{position:absolute;top:1px;left:4px;font:400 14px Jua;color:var(--gold);font-style:normal}
+.sud svg{width:100%;height:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.85}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 3: 할머니의 비밀 집</h1>
+    <p>방 세 개를 오가며 단서를 엮어야 해요. 최고 난이도!</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트 (+90초)</button>
+  </div>
+</header>
+<main>
+<div class="nav">
+  <button class="ghost" id="goL" aria-label="왼쪽 방으로">◀ <span id="lName"></span></button>
+  <b id="rName">거실</b>
+  <button class="ghost" id="goR" aria-label="오른쪽 방으로"><span id="rNext"></span> ▶</button>
+</div>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="방">
+  <defs>
+    <pattern id="wp1" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#d9b98a"/><circle cx="18" cy="18" r="3" fill="#c9a576"/></pattern>
+    <pattern id="wp2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#cfe3d6"/><rect width="40" height="2" fill="#b7d0c0"/><rect width="2" height="40" fill="#b7d0c0"/></pattern>
+    <pattern id="wp3" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#3d5a4a"/><rect width="15" height="30" fill="#ffffff08"/></pattern>
+  </defs>
+
+  <!-- ===== LIVING ROOM ===== -->
+  <g id="r1">
+    <rect width="800" height="350" fill="url(#wp1)"/><rect y="336" width="800" height="14" fill="#8a5a3a"/>
+    <rect y="350" width="800" height="150" fill="#7a4e32"/>
+    <g stroke="#6a422a" stroke-width="2"><line x1="0" y1="400" x2="800" y2="400"/><line x1="0" y1="450" x2="800" y2="450"/></g>
+    <ellipse cx="400" cy="440" rx="260" ry="40" fill="#a8463a"/><ellipse cx="400" cy="440" rx="220" ry="30" fill="none" stroke="#ffcc55" stroke-width="3"/>
+    <!-- front door -->
+    <g data-o="front" tabindex="0" aria-label="현관문">
+      <rect x="330" y="96" width="140" height="244" rx="70 70 0 0" fill="#4a5e3a"/>
+      <path d="M330 166 A70 70 0 0 1 470 166 V340 H330Z" fill="#3a4e2c"/>
+      <rect x="346" y="180" width="108" height="150" rx="4" fill="#4a5e3a"/>
+      <circle cx="446" cy="250" r="7" fill="#ffcc55"/>
+      <rect x="412" y="264" width="26" height="36" rx="4" fill="#0b120e"/>
+      <g fill="#7fffb0"><rect x="416" y="269" width="6" height="5"/><rect x="428" y="269" width="6" height="5"/><rect x="416" y="279" width="6" height="5"/><rect x="428" y="279" width="6" height="5"/><rect x="416" y="289" width="6" height="5"/><rect x="428" y="289" width="6" height="5"/></g>
+      <path d="M352 150 A48 48 0 0 1 448 150Z" fill="#ffe7a8" opacity=".7"/>
+      <rect id="frontGlow" x="330" y="96" width="140" height="244" fill="#fff6b0" opacity="0"/>
+    </g>
+    <!-- clock -->
+    <g data-o="lclock" tabindex="0" aria-label="거실 괘종시계">
+      <rect x="250" y="80" width="56" height="256" rx="8" fill="#6a3c22"/>
+      <circle cx="278" cy="124" r="22" fill="#fff8ec"/>
+      <line x1="278" y1="124" x2="270" y2="114" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="278" y1="124" x2="281" y2="106" stroke="#1f2a24" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="264" y="160" width="28" height="120" rx="4" fill="#4a2a16"/>
+      <line x1="278" y1="164" x2="278" y2="240" stroke="#ffcc55" stroke-width="2"/><circle cx="278" cy="246" r="9" fill="#ffcc55"/>
+    </g>
+    <!-- piano -->
+    <g data-o="piano" tabindex="0" aria-label="피아노">
+      <rect x="40" y="200" width="190" height="140" rx="6" fill="#2a1a12"/>
+      <rect x="40" y="256" width="190" height="24" fill="#f6efdc"/>
+      <g fill="#2a1a12"><rect x="62" y="256" width="8" height="14"/><rect x="88" y="256" width="8" height="14"/><rect x="128" y="256" width="8" height="14"/><rect x="154" y="256" width="8" height="14"/><rect x="180" y="256" width="8" height="14"/></g>
+      <g stroke="#2a1a12" stroke-width="1"><line x1="67" y1="270" x2="67" y2="280"/><line x1="93" y1="270" x2="93" y2="280"/><line x1="119" y1="256" x2="119" y2="280"/><line x1="146" y1="270" x2="146" y2="280"/><line x1="172" y1="270" x2="172" y2="280"/><line x1="198" y1="270" x2="198" y2="280"/></g>
+      <rect x="96" y="214" width="78" height="36" rx="2" fill="#fff6e2"/>
+      <g fill="#8a6a40"><circle cx="110" cy="232" r="5"/><circle cx="126" cy="226" r="5"/><circle cx="142" cy="236" r="5"/><circle cx="158" cy="228" r="5"/></g>
+      <rect id="pianoLid" x="40" y="250" width="190" height="8" fill="#3a2418"/>
+    </g>
+    <!-- sofa -->
+    <g data-o="sofa" tabindex="0" aria-label="소파">
+      <rect x="520" y="270" width="240" height="70" rx="20" fill="#5a7ab0"/>
+      <rect x="532" y="236" width="216" height="60" rx="20" fill="#6a8ac0"/>
+      <rect x="508" y="262" width="32" height="88" rx="14" fill="#4a6aa0"/><rect x="740" y="262" width="32" height="88" rx="14" fill="#4a6aa0"/>
+      <rect x="560" y="256" width="60" height="40" rx="12" fill="#ffcc55" transform="rotate(-8 590 276)"/>
+      <rect x="650" y="256" width="60" height="40" rx="12" fill="#ff9a8a" transform="rotate(6 680 276)"/>
+    </g>
+    <!-- aquarium -->
+    <g data-o="aqua" tabindex="0" aria-label="어항">
+      <rect x="520" y="140" width="130" height="84" rx="6" fill="#7fd0e8" opacity=".85" stroke="#d6f2fa" stroke-width="3"/>
+      <rect x="520" y="140" width="130" height="12" fill="#5ab0cc"/>
+      <path d="M520 214 q30 -10 65 0 t65 0 V224 H520Z" fill="#e8d098"/>
+      <path d="M560 210 q-4 -30 6 -50 M610 212 q6 -24 -2 -44" stroke="#3fae5a" stroke-width="4" fill="none"/>
+      <g><path d="M548 176 l14 -6 v12Z M562 176" fill="#ff4a3a"/><ellipse cx="545" cy="176" rx="9" ry="6" fill="#ff4a3a"/>
+      <ellipse cx="600" cy="190" rx="9" ry="6" fill="#4a8aff"/><ellipse cx="626" cy="166" rx="8" ry="5" fill="#ff9a2a"/></g>
+      <rect x="526" y="224" width="118" height="12" fill="#6a3c22"/>
+    </g>
+    <!-- fireplace frame -->
+    <g data-o="frame" tabindex="0" aria-label="벽 액자">
+      <rect x="140" y="70" width="90" height="70" rx="4" fill="#c9923e"/>
+      <rect x="150" y="80" width="70" height="50" fill="#fff6e2"/>
+      <path d="M160 120 q10 -26 20 -6 q10 -20 20 0 q6 -10 12 6" stroke="#8a6a40" stroke-width="2" fill="none"/>
+    </g>
+    <!-- study door (right) -->
+    <g data-o="studydoor" tabindex="0" aria-label="서재 문">
+      <rect x="690" y="40" width="96" height="190" rx="4" fill="#6a3c22"/>
+      <rect x="700" y="52" width="76" height="80" rx="3" fill="#7a4a2c"/><rect x="700" y="142" width="76" height="80" rx="3" fill="#7a4a2c"/>
+      <circle cx="704" cy="140" r="5" fill="#ffcc55"/>
+      <text x="738" y="96" font-family="Jua" font-size="16" text-anchor="middle" fill="#ffcc55">서재</text>
+      <rect id="lockIcon" x="712" y="148" width="14" height="12" rx="2" fill="#ffcc55"/>
+    </g>
+    <!-- Mongsil -->
+    <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(220 430)">
+      <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0004"/>
+      <ellipse cx="0" cy="20" rx="34" ry="24" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <path d="M-30 6 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#ffc93c"/>
+      <circle cx="6" cy="-14" r="25" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <ellipse cx="-15" cy="-34" rx="10" ry="14" fill="#b9824e" transform="rotate(-25 -15 -34)"/>
+      <ellipse cx="25" cy="-36" rx="9" ry="12" fill="#fff" stroke="#d6cfc6" stroke-width="2" transform="rotate(20 25 -36)"/>
+      <ellipse cx="-2" cy="-16" rx="10" ry="9" fill="#d9a873"/>
+      <circle cx="-2" cy="-16" r="4.5" fill="#1f2a24"/><circle cx="16" cy="-16" r="4.5" fill="#1f2a24"/>
+      <circle cx="-0.5" cy="-17.5" r="1.5" fill="#fff"/><circle cx="17.5" cy="-17.5" r="1.5" fill="#fff"/>
+      <ellipse cx="8" cy="-4" rx="5" ry="3.6" fill="#ff8fa0"/><path d="M2 2 q6 5 12 0" stroke="#1f2a24" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+
+  <!-- ===== KITCHEN ===== -->
+  <g id="r0" style="display:none">
+    <rect width="800" height="350" fill="url(#wp2)"/><rect y="350" width="800" height="150" fill="#d8c8a8"/>
+    <g fill="#c8b898"><rect x="0" y="380" width="80" height="40"/><rect x="160" y="380" width="80" height="40"/><rect x="320" y="380" width="80" height="40"/><rect x="480" y="380" width="80" height="40"/><rect x="640" y="380" width="80" height="40"/><rect x="80" y="440" width="80" height="40"/><rect x="240" y="440" width="80" height="40"/><rect x="400" y="440" width="80" height="40"/><rect x="560" y="440" width="80" height="40"/><rect x="720" y="440" width="80" height="40"/></g>
+    <!-- tile wall -->
+    <g data-o="tiles" tabindex="0" aria-label="글자 타일 벽">
+      <rect x="250" y="40" width="210" height="190" rx="6" fill="#24463c"/>
+      <g id="miniTiles"></g>
+    </g>
+    <!-- counter -->
+    <rect x="200" y="260" width="380" height="90" fill="#e8e0d0"/><rect x="190" y="250" width="400" height="14" rx="4" fill="#8a6a4a"/>
+    <g data-o="sink" tabindex="0" aria-label="싱크대"><rect x="230" y="236" width="90" height="14" rx="4" fill="#b8c8d0"/><path d="M262 236 V212 q0 -10 14 -10 h10 v8" stroke="#8898a0" stroke-width="5" fill="none"/></g>
+    <g data-o="fruit" tabindex="0" aria-label="과일 바구니와 가격표">
+      <path d="M360 250 q60 20 120 0 l-10 -30 h-100Z" fill="#c9923e"/>
+      <circle cx="388" cy="214" r="13" fill="#e8483a"/><path d="M410 220 q16 -28 40 -14 q-20 -4 -36 18Z" fill="#ffd23a"/>
+      <g fill="#8a4ad0"><circle cx="452" cy="216" r="6"/><circle cx="462" cy="216" r="6"/><circle cx="457" cy="226" r="6"/></g>
+      <ellipse cx="424" cy="236" rx="20" ry="12" fill="#3fae5a"/>
+      <g fill="#fff"><rect x="370" y="256" width="24" height="14" rx="2"/><rect x="402" y="256" width="24" height="14" rx="2"/><rect x="434" y="256" width="24" height="14" rx="2"/><rect x="466" y="256" width="24" height="14" rx="2"/></g>
+    </g>
+    <!-- fridge -->
+    <g data-o="fridge" tabindex="0" aria-label="냉장고">
+      <rect x="610" y="70" width="150" height="280" rx="12" fill="#f0f4f6"/>
+      <line x1="610" y1="170" x2="760" y2="170" stroke="#c8d0d4" stroke-width="3"/>
+      <rect x="622" y="110" width="8" height="44" rx="4" fill="#a8b4ba"/><rect x="622" y="190" width="8" height="70" rx="4" fill="#a8b4ba"/>
+      <rect x="700" y="200" width="40" height="52" rx="5" fill="#2a3a34"/>
+      <g fill="#7fffb0"><rect x="708" y="208" width="8" height="6"/><rect x="724" y="208" width="8" height="6"/><rect x="708" y="222" width="8" height="6"/><rect x="724" y="222" width="8" height="6"/><rect x="708" y="236" width="8" height="6"/><rect x="724" y="236" width="8" height="6"/></g>
+      <circle cx="680" cy="110" r="10" fill="#ff7a6b"/><rect x="700" y="96" width="24" height="18" rx="3" fill="#5aa0ff"/>
+    </g>
+    <!-- kitchen clock (stopped) -->
+    <g data-o="kclock" tabindex="0" aria-label="부엌 시계">
+      <circle cx="110" cy="100" r="40" fill="#ff9a8a"/><circle cx="110" cy="100" r="32" fill="#fff8ec"/>
+      <line x1="110" y1="100" x2="122" y2="108" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/>
+      <line x1="110" y1="100" x2="110" y2="124" stroke="#1f2a24" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g data-o="stove" tabindex="0" aria-label="가스레인지">
+      <rect x="40" y="250" width="140" height="100" rx="6" fill="#4a5a54"/><circle cx="80" cy="270" r="14" fill="#2a3430"/><circle cx="140" cy="270" r="14" fill="#2a3430"/>
+      <rect x="66" y="196" width="60" height="44" rx="6" fill="#c84a3a"/><rect x="60" y="192" width="72" height="8" rx="4" fill="#a83a2a"/>
+    </g>
+  </g>
+
+  <!-- ===== STUDY ===== -->
+  <g id="r2" style="display:none">
+    <rect width="800" height="350" fill="url(#wp3)"/><rect y="350" width="800" height="150" fill="#5a3a26"/>
+    <ellipse cx="400" cy="440" rx="240" ry="36" fill="#7a2a3a"/>
+    <!-- bookshelves -->
+    <g data-o="books" tabindex="0" aria-label="책장">
+      <rect x="30" y="40" width="220" height="300" fill="#4a2a18"/>
+      <g id="bookRows"></g>
+    </g>
+    <!-- window -->
+    <g data-o="swindow" tabindex="0" aria-label="서재 창문">
+      <rect x="300" y="40" width="160" height="130" rx="80 80 0 0" fill="#1a2440" stroke="#c9923e" stroke-width="6"/>
+      <circle cx="400" cy="90" r="16" fill="#fff6c8"/><g fill="#fff"><circle cx="330" cy="80" r="1.5"/><circle cx="350" cy="120" r="1.5"/><circle cx="430" cy="140" r="1.5"/></g>
+      <line x1="380" y1="40" x2="380" y2="170" stroke="#c9923e" stroke-width="4"/>
+    </g>
+    <!-- desk & globe -->
+    <rect x="290" y="250" width="220" height="14" rx="4" fill="#8a5a36"/><rect x="300" y="264" width="12" height="86" fill="#6a3c22"/><rect x="488" y="264" width="12" height="86" fill="#6a3c22"/>
+    <g data-o="globe" tabindex="0" aria-label="지구본">
+      <circle cx="350" cy="214" r="26" fill="#4a90d8"/><path d="M336 200 q10 -6 14 6 q-6 10 -14 4Z M356 220 q10 -4 12 8 q-10 4 -12 -8Z" fill="#5ab85a"/>
+      <path d="M322 214 a28 28 0 0 0 56 0" stroke="#c9923e" stroke-width="3" fill="none"/><rect x="344" y="240" width="12" height="10" fill="#c9923e"/>
+    </g>
+    <g data-o="lamp" tabindex="0" aria-label="책상 램프"><path d="M450 250 V200" stroke="#2a3a34" stroke-width="5"/><path d="M430 204 h40 l-8 -22 h-24Z" fill="#3fae5a"/><ellipse cx="450" cy="250" rx="20" ry="4" fill="#2a3a34"/></g>
+    <!-- safe -->
+    <g data-o="safe" tabindex="0" aria-label="금고">
+      <rect x="560" y="160" width="190" height="190" rx="10" fill="#5a6470"/>
+      <rect id="safeDoor" x="572" y="172" width="166" height="166" rx="8" fill="#6a7480"/>
+      <g fill="#8a94a0"><rect x="590" y="190" width="80" height="80" rx="4"/></g>
+      <g stroke="#5a6470" stroke-width="2"><line x1="610" y1="190" x2="610" y2="270"/><line x1="630" y1="190" x2="630" y2="270" stroke-width="4"/><line x1="650" y1="190" x2="650" y2="270"/><line x1="590" y1="210" x2="670" y2="210"/><line x1="590" y1="230" x2="670" y2="230" stroke-width="4"/><line x1="590" y1="250" x2="670" y2="250"/></g>
+      <rect x="690" y="200" width="32" height="46" rx="4" fill="#1a2024"/>
+      <circle cx="706" cy="290" r="18" fill="#c9923e"/><line x1="706" y1="290" x2="706" y2="276" stroke="#5a3a1a" stroke-width="4"/>
+    </g>
+    <g data-o="chair" tabindex="0" aria-label="흔들의자"><path d="M180 350 q60 30 120 0" stroke="#6a3c22" stroke-width="8" fill="none"/><rect x="200" y="300" width="80" height="20" rx="6" fill="#a84a3a"/><rect x="200" y="240" width="16" height="70" rx="6" fill="#6a3c22"/><rect x="264" y="240" width="16" height="70" rx="6" fill="#6a3c22"/><rect x="208" y="244" width="64" height="40" rx="8" fill="#c85a4a"/></g>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">할머니 집 거실이에요. 양옆 방으로 이동할 수 있어요.</div>
+<div id="inv"><span class="lbl">가방</span><span id="slots"></span></div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">할머니의 비밀 집</h2>
+    <p id="ovP">할머니 집에 놀러 온 몽실이. 그런데 할머니가 장난으로 집 안 곳곳에 자물쇠를 걸어 두고 장 보러 가셨어요! 거실, 부엌, 서재를 오가며 단서를 이어 현관문을 열어요. 종이와 펜이 꼭 필요해요. 힌트를 볼 때마다 기록에 90초가 더해져요.</p>
+    <button id="go">도전 시작</button>
+  </div>
+</div>
+</main>
+<footer>팁: 위쪽 ◀ ▶ 버튼으로 방을 옮겨요. 종이 아이템은 가방에서 눌러 다시 읽을 수 있어요. 열린 물건은 다시 눌러서 단서를 다시 볼 수 있어요.</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'3편',icon:'🏡',title:'할머니의 비밀 집'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep3`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const ROOMS=['부엌','거실','서재'];
+const ITEMS={
+  letter:{n:'좌표 쪽지',read:1,svg:'<svg viewBox="0 0 40 40"><path d="M6 8 H34 V30 L28 34 L22 30 L16 34 L10 30 L6 34Z" fill="#fff6e2"/><text x="20" y="24" font-size="10" text-anchor="middle" fill="#2e2416" font-family="Jua">C2</text></svg>'},
+  key:{n:'서재 열쇠',svg:'<svg viewBox="0 0 40 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#ffcc55" stroke-width="4"/><path d="M20 20H36M30 20v6M34 20v5" stroke="#ffcc55" stroke-width="4"/></svg>'},
+  riddle:{n:'현관 비밀번호 쪽지',read:1,svg:'<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="2" fill="#fff6e2"/><text x="20" y="26" font-size="14" text-anchor="middle" fill="#c84a3a" font-family="Jua">?</text></svg>'}
+};
+let F,inv,sel,t0,timer,penalty,hintLvl,room,grid,played;
+// sudoku: A apple, B banana, G grape, W watermelon
+const GIVEN=['A','','','W','','W','A','','B','','','G','','G','B',''];
+const STAR={2:1,7:2,9:3,12:4};
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};room=1;grid=GIVEN.slice();played=[];
+  $('hp').textContent='+0초';$('tm').textContent='00:00';drawInv();show();
+  $('pianoLid').setAttribute('transform','');$('lockIcon').style.display='';$('safeDoor').setAttribute('transform','');$('frontGlow').setAttribute('opacity',0);
+  msg('할머니 집 거실이에요. 양옆 방으로 이동할 수 있어요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function drawInv(){$('slots').innerHTML=[0,1,2,3].map(i=>{const k=inv[i];return k?`<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`:'<span class="empty"></span>'}).join('')}
+function give(k){inv.push(k);drawInv()}
+function take(k){inv=inv.filter(i=>i!==k);if(sel===k)sel=null;drawInv()}
+$('slots').addEventListener('click',e=>{
+  const b=e.target.closest('.slot');if(!b)return;const k=b.dataset.i;
+  if(ITEMS[k].read){sel=null;drawInv();k==='letter'?showLetter():showRiddle();return}
+  sel=sel===k?null:k;drawInv();msg(sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.');
+});
+
+// rooms
+function show(){
+  [0,1,2].forEach(i=>$('r'+i).style.display=i===room?'':'none');
+  $('rName').textContent=ROOMS[room];
+  $('goL').style.visibility=room>0?'visible':'hidden';$('goR').style.visibility=room<2?'visible':'hidden';
+  $('lName').textContent=ROOMS[room-1]||'';$('rNext').textContent=ROOMS[room+1]||'';
+}
+function move(d){
+  if(!timer||!modal.hidden)return;
+  const n=room+d;if(n<0||n>2)return;
+  if(room===1&&n===2&&!F.study){msg('서재 문이 잠겨 있어요. 열쇠 구멍이 보여요.');return}
+  room=n;show();msg(ROOMS[room]+'(으)로 왔어요.');
+}
+$('goL').addEventListener('click',()=>move(-1));$('goR').addEventListener('click',()=>move(1));
+
+// modal
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+function keypad(title,desc,ans,onOk){
+  let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">____</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#ffcc55;color:#2a1a00">확인</button></div>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry===ans){close();onOk();return}shake();msg('삐빅! 틀렸어요.');entry=''}
+    else if(entry.length<4)entry+=k;$('scr').textContent=entry.padEnd(4,'_')});
+}
+
+// tiles (cipher)
+const TILES=[['달','구','별','오','사'],['칠','꽃','육','이','밤'],['삼','영','눈','구','해'],['일','숲','오','비','칠'],['삼','팔','이','강','영']];
+$('miniTiles').innerHTML=TILES.map((r,ri)=>r.map((s,ci)=>`<rect x="${262+ci*39}" y="${52+ri*35}" width="33" height="29" rx="3" fill="#e8f4f0"/><text x="${278.5+ci*39}" y="${73+ri*35}" font-family="Jua" font-size="17" text-anchor="middle" fill="#24463c">${s}</text>`).join('')).join('');
+function tilesUI(){
+  open(`<h2>글자 타일 벽</h2><p class="small">할머니가 직접 붙인 타일이래요. 테두리에 작은 글씨가 새겨져 있어요.</p>
+  <div class="tiles"><span></span>${'ABCDE'.split('').map(c=>`<span>${c}</span>`).join('')}
+  ${TILES.map((r,i)=>`<span>${i+1}</span>`+r.map(s=>`<span class="t">${s}</span>`).join('')).join('')}</div>`);
+}
+function showLetter(){open(`<h2>찢어진 쪽지</h2><div class="paper" style="text-align:center;font-family:Jua;font-size:28px;letter-spacing:.1em">C2 · A4 · E1 · B5</div><p class="small">뒷면: “차가운 곳의 비밀번호는 벽이 알고 있단다.”</p>`)}
+
+// piano
+const NOTES=['도','레','미','파','솔','라','시'],FREQ=[262,294,330,349,392,440,494];
+const TUNE='라솔미솔도';
+let ac=null;function tone(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.15;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
+const SHEET=['강아지','새','고양이','새','개구리'];
+function pianoUI(){
+  const sheet=`<div class="paper" style="text-align:center"><b>악보: 할머니가 좋아하는 노래</b><div class="row" style="margin-top:8px">${SHEET.map(a=>`<span style="background:#ffe7a8;border-radius:999px;padding:4px 12px;font-family:Jua">${a}</span>`).join('<span>→</span>')}</div></div>`;
+  if(F.piano){open(`<h2>피아노</h2>${sheet}<p>뚜껑 안쪽 칸은 이미 비어 있어요.</p>`);return}
+  open(`<h2>피아노</h2>${sheet}<p class="small">음표 대신 동물이 그려져 있어요. 건반을 눌러 연주해 보세요.</p>
+  <div class="piano">${NOTES.map((n,i)=>`<button data-n="${i}" aria-label="${n}">${n}</button>`).join('')}</div><p id="playLog" class="small">연주: </p>`);
+  played=[];
+  mc.querySelector('.piano').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=+b.dataset.n;
+    tone(FREQ[i]);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),150);
+    played.push(NOTES[i]);played=played.slice(-5);$('playLog').textContent='연주: '+played.join(' ');
+    if(played.join('')===TUNE){F.piano=1;setTimeout(()=>{close();$('pianoLid').setAttribute('transform','translate(0 -20)');give('key');msg('♪ 노래가 끝나자 피아노 뚜껑 안쪽에서 딸깍! 작은 칸에서 서재 열쇠가 나왔어요.')},500)}});
+}
+// fridge
+const CHART=[['개구리','도'],['소','레'],['고양이','미'],['오리','파'],['새','솔'],['강아지','라'],['양','시']];
+function fridgeUI(){
+  const inside=`<div class="paper"><b>냉장고 안쪽에 붙은 메모</b><br>할머니의 동물 노래 공부<ul style="columns:2">${CHART.map(([a,n])=>`<li>${a} = ${n}</li>`).join('')}</ul></div>`;
+  if(F.fridge){open(`<h2>냉장고 안</h2>${inside}<p class="small">시원한 식혜도 있네요.</p>`);return}
+  keypad('냉장고 잠금','<p class="small">“냉장고에도 자물쇠가 있다니…” 네 자리 숫자예요.</p>','6148',()=>{F.fridge=1;open(`<h2>냉장고가 열렸어요!</h2>${inside}`);msg('냉장고 안쪽에 동물과 계이름이 적힌 메모가 있어요.')});
+}
+// sudoku safe
+function fruit(k){
+  if(k==='A')return '<svg viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#e8483a"/><path d="M20 10 q4 -6 10 -4 q-4 6 -10 4Z" fill="#3fae5a"/></svg>';
+  if(k==='B')return '<svg viewBox="0 0 40 40"><path d="M8 14 q6 22 28 14 q-4 8 -16 8 q-14 -2 -12 -22Z" fill="#ffd23a"/></svg>';
+  if(k==='G')return '<svg viewBox="0 0 40 40"><g fill="#8a4ad0"><circle cx="14" cy="14" r="6"/><circle cx="26" cy="14" r="6"/><circle cx="20" cy="23" r="6"/><circle cx="14" cy="30" r="5" opacity=".9"/><circle cx="26" cy="30" r="5" opacity=".9"/></g></svg>';
+  if(k==='W')return '<svg viewBox="0 0 40 40"><path d="M5 14 a15 15 0 0 0 30 0Z" fill="#3fae5a"/><path d="M8 14 a12 12 0 0 0 24 0Z" fill="#ff5a6a"/><g fill="#222"><circle cx="15" cy="19" r="1.5"/><circle cx="20" cy="22" r="1.5"/><circle cx="25" cy="19" r="1.5"/></g></svg>';
+  return '';
+}
+const CYCLE=['','A','B','G','W'];
+function safeUI(){
+  if(F.safe){showRiddle();return}
+  const render=()=>{$('sud').innerHTML=grid.map((v,i)=>`<button data-c="${i}" class="${GIVEN[i]?'g':''}" aria-label="${i+1}번 칸">${STAR[i]?`<i>★${STAR[i]}</i>`:''}${fruit(v)}</button>`).join('')};
+  open(`<h2>할머니의 금고</h2><p class="small">금고 문에 과일 퍼즐이 새겨져 있어요. 빈칸을 누르면 과일이 바뀌어요.</p>
+  <div class="paper small" style="text-align:center">가로줄, 세로줄, 굵은 선 2×2 칸마다 네 과일이 한 번씩.<br>별 칸 ★1~★4 과일의 <b>값</b>이 금고 비밀번호란다.</div>
+  <div class="sud" id="sud"></div>
+  <button id="toKeys">비밀번호 입력하기</button>`);
+  render();
+  $('sud').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;if(GIVEN[i])return;grid[i]=CYCLE[(CYCLE.indexOf(grid[i])+1)%5];render()});
+  $('toKeys').addEventListener('click',()=>keypad('금고 비밀번호','<p class="small">★1 ★2 ★3 ★4 순서로 네 자리</p>','2739',()=>{F.safe=1;$('safeDoor').setAttribute('transform','translate(0 0) scale(1 1)');$('safeDoor').setAttribute('fill','#2a3034');give('riddle');showRiddle();msg('금고가 열렸어요! 안에 현관 비밀번호 쪽지가 들어 있어요.')}));
+}
+function showRiddle(){open(`<h2>현관 비밀번호 쪽지</h2><div class="paper">현관 비밀번호는 <b>네 자리</b>, 네 숫자는 모두 달라.<ol>
+<li>첫째 자리: 거실 어항 속 <b>빨간 물고기</b>의 수.</li>
+<li>둘째 자리: 첫째 자리의 두 배.</li>
+<li>셋째 자리: <b>거실</b> 시계가 가리키는 ‘시’에서 둘째 자리를 뺀 수.</li>
+<li>넷째 자리: 네 숫자를 모두 더하면 20.</li></ol><p style="margin:8px 0 0">— 할머니가</p></div>`)}
+function aquaUI(){
+  const fish=(x,y,c,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="${c}"/><path d="M14 0 l12 -9 v18Z" fill="${c}"/><circle cx="-8" cy="-2" r="2.5" fill="#111"/></g>`;
+  const crab=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="14" ry="9" fill="#e8302a"/><circle cx="-16" cy="-8" r="6" fill="#e8302a"/><circle cx="16" cy="-8" r="6" fill="#e8302a"/><g stroke="#e8302a" stroke-width="3"><line x1="-10" y1="6" x2="-16" y2="14"/><line x1="10" y1="6" x2="16" y2="14"/></g><circle cx="-4" cy="-6" r="2" fill="#111"/><circle cx="4" cy="-6" r="2" fill="#111"/></g>`;
+  open(`<h2>어항</h2><svg viewBox="0 0 320 210"><rect width="320" height="210" rx="10" fill="#7fd0e8"/><path d="M0 180 q80 -20 160 0 t160 0 V210 H0Z" fill="#e8d098"/>
+  <path d="M60 182 q-8 -60 10 -110 M250 184 q10 -50 -4 -100 M270 186 q-6 -40 8 -70" stroke="#3fae5a" stroke-width="6" fill="none"/>
+  ${fish(70,50,'#ff3a2a')}${fish(160,40,'#4a8aff',-1)}${fish(230,70,'#ff9a2a')}${fish(120,95,'#ff3a2a',-1)}${fish(200,120,'#4a8aff')}
+  ${fish(60,130,'#ffd23a')}${fish(260,140,'#ff3a2a',-1)}${fish(150,150,'#ff9a2a',-1)}${crab(110,184)}${fish(290,40,'#4a8aff')}
+  <g fill="#ffffff99"><circle cx="40" cy="30" r="4"/><circle cx="46" cy="18" r="3"/><circle cx="300" cy="100" r="3"/></g></svg>
+  <p class="small">물고기들이 뻐끔뻐끔 헤엄쳐요. 바닥에는 게도 한 마리 있어요.</p>`);
+}
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'front':keypad('현관문','<p class="small">할머니 집 현관문. 네 자리 비밀번호예요.</p>','3647',win);break;
+    case 'lclock':open(`<h2>거실 괘종시계</h2><svg viewBox="0 0 200 200" style="max-width:220px"><circle cx="100" cy="100" r="90" fill="#6a3c22"/><circle cx="100" cy="100" r="78" fill="#fff8ec"/>${[...Array(12)].map((_,i)=>{const a=(i+1)/12*6.283;return `<text x="${100+Math.sin(a)*62}" y="${108-Math.cos(a)*62}" font-family="Jua" font-size="18" text-anchor="middle" fill="#5a3a1a">${i+1}</text>`}).join('')}
+      <line x1="100" y1="100" x2="${100+Math.sin((10+5/60)/12*6.283)*40}" y2="${100-Math.cos((10+5/60)/12*6.283)*40}" stroke="#1f2a24" stroke-width="7" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="${100+Math.sin(5/60*6.283)*62}" y2="${100-Math.cos(5/60*6.283)*62}" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#ffcc55"/></svg><p>똑딱똑딱, 추가 흔들려요. 이 시계는 잘 가고 있어요.</p>`);break;
+    case 'piano':pianoUI();break;
+    case 'sofa':
+      if(!F.letter){F.letter=1;give('letter');msg('쿠션을 들춰 보니 찢어진 쪽지가 있어요! 가방에서 눌러 읽어 보세요.')}
+      else msg('푹신한 소파예요. 쿠션 밑엔 이제 아무것도 없어요.');break;
+    case 'aqua':aquaUI();break;
+    case 'frame':open(`<h2>벽 액자</h2><div class="paper" style="text-align:center;font-family:Jua;font-size:20px">“이 집에서 시간이 맞는 곳은<br>거실뿐이란다.”</div><p class="small">할머니 글씨예요.</p>`);break;
+    case 'studydoor':
+      if(F.study){room=2;show();msg('서재로 들어왔어요.');break}
+      if(sel==='key'){F.study=1;take('key');$('lockIcon').style.display='none';msg('철컥! 서재 문이 열렸어요. ▶ 버튼으로 들어갈 수 있어요.')}
+      else msg('서재 문이 잠겨 있어요. 열쇠 구멍이 보여요.');break;
+    case 'dog':msg(['몽실이: 킁킁… 소파에서 할머니 냄새가 나요.','몽실이: 멍! 부엌 벽 글자가 수상해요.','몽실이: 할머니는 노래를 좋아하셨어요. 랄랄라~','몽실이: 서재에 무거운 상자가 있었어요!','몽실이: 어항 친구들 몇 마리였더라…'][stage()]);break;
+    case 'tiles':tilesUI();break;
+    case 'sink':msg('수도꼭지에서 물방울이 똑, 똑 떨어져요.');break;
+    case 'stove':msg('냄비 안에 할머니표 미역국이 식어 있어요. 맛있는 냄새!');break;
+    case 'kclock':msg('부엌 시계는 4시 30분에서 멈춰 있어요. 건전지가 다 됐나 봐요.');break;
+    case 'fruit':open(`<h2>과일 바구니</h2><div class="row">${[['A','사과','3,000원'],['B','바나나','7,000원'],['G','포도','2,000원'],['W','수박','9,000원']].map(([k,n,p])=>`<div style="width:96px"><div style="width:56px;height:56px;margin:auto">${fruit(k)}</div><div class="paper" style="text-align:center;padding:4px"><b>${n}</b><br>${p}</div></div>`).join('')}</div><p class="small">시장 가격표가 그대로 붙어 있어요.</p>`);break;
+    case 'fridge':fridgeUI();break;
+    case 'books':msg('요리책, 동화책, 낡은 앨범… 할머니는 책을 아주 좋아하셨나 봐요.');break;
+    case 'swindow':msg('창밖에 초승달이 떴어요. 할머니가 오시기 전에 나가야 해요!');break;
+    case 'globe':msg('지구본을 돌려 봤어요. 빙글빙글… 특별한 건 없어요.');break;
+    case 'lamp':msg('초록 램프가 책상을 비춰요.');break;
+    case 'chair':msg('흔들의자가 삐걱삐걱 흔들려요. 할머니가 뜨개질하던 자리예요.');break;
+    case 'safe':safeUI();break;
+  }
+}
+// books art
+$('bookRows').innerHTML=[0,1,2,3].map(r=>{let x=40,s='';const cols=['#c84a3a','#3a7ae8','#3fae5a','#ffcc55','#8a4ad0','#e88a3a'];for(let i=0;x<235;i++){const w=10+(i*7+r*3)%12,h=50+(i*13+r*5)%18;s+=`<rect x="${x}" y="${50+r*72+70-h}" width="${w}" height="${h}" fill="${cols[(i+r)%6]}"/>`;x+=w+2}return s+`<rect x="30" y="${50+r*72+70}" width="220" height="6" fill="#6a3c22"/>`}).join('');
+
+// hints
+function stage(){if(!F.fridge)return F.letter?1:0;if(!F.piano)return 2;if(!F.study)return 3;if(!F.safe)return 3;return 4}
+function hintStage(){if(!F.letter)return 0;if(!F.fridge)return 1;if(!F.piano)return 2;if(!F.study)return 3;if(!F.safe)return 4;return 5}
+const HINTS=[
+  ['거실에서 앉을 만한 곳을 살펴보세요.','거실 소파를 누르면 쪽지가 나와요.'],
+  ['쪽지의 C2, A4… 는 좌표 같아요. 부엌 벽에 가로세로로 글자가 놓인 곳이 있어요.','부엌 타일에서 C열 2줄, A열 4줄, E열 1줄, B열 5줄 글자는 육·일·사·팔. 냉장고에 6148을 입력하세요.'],
+  ['피아노 악보는 동물로 쓰여 있어요. 냉장고 안 메모가 동물을 계이름으로 바꿔 줘요.','강아지·새·고양이·새·개구리 = 라·솔·미·솔·도. 피아노로 그대로 치세요.'],
+  ['피아노에서 나온 열쇠는 거실의 잠긴 문에 맞아요.','가방에서 열쇠를 고르고 거실 오른쪽 위 서재 문을 누르세요.'],
+  ['금고 퍼즐은 4×4 스도쿠예요. 이미 채워진 과일부터 따져 보고, 과일 값은 부엌 바구니에 있어요.','별 칸은 ★1 포도, ★2 바나나, ★3 사과, ★4 수박. 값은 2·7·3·9라서 2739예요.'],
+  ['쪽지 조건을 하나씩 채우세요. 빨간 ‘물고기’만 세고, 시계는 ‘거실’ 것만 보세요.','빨간 물고기 3마리(게는 빼요) → 3, 6. 거실 시계는 10시 5분 → 10−6=4. 합이 20이 되려면 7. 그래서 3647.']
+];
+$('hintBtn').addEventListener('click',()=>{
+  if(!timer)return;const s=hintStage(),l=hintLvl[s]||0;
+  if(l>=2){msg('힌트(이미 봄): '+HINTS[s][1]);return}
+  hintLvl[s]=l+1;penalty+=90;$('hp').textContent='+'+penalty+'초';tick();msg(`힌트 ${l+1}/2: `+HINTS[s][l]);
+});
+
+const roomSvg=$('room');
+roomSvg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+roomSvg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+addEventListener('keydown',e=>{if(!modal.hidden||!timer)return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:3},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;$('frontGlow').setAttribute('opacity',.7);
+  let best=null;try{best=+localStorage.getItem('mongsil-escape3-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape3-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0?'전설의 탐정':used<=3?'명탐정':used<=7?'꼬마 탐정':'탐정 견습생';
+  $('ovT').textContent='탈출 성공!';
+  $('ovP').textContent=`현관문이 열리고 마침 할머니가 장바구니를 들고 오셨어요. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('철컥! 현관문이 열렸어요.');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

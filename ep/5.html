@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 5: 마법사의 시계탑</title>
+<meta name="description" content="몽실이 방탈출 5: 마법사의 시계탑. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1f22;--ink:#f4ead6;--cu:#e08a3c;--teal:#5fd4c4;--panel:#1d3236;--parch:#f3e6c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.8vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--cu)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--cu);color:#2a1400;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nav b{font:400 22px Jua,sans-serif}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #e08a3c55;background:#0e1f22}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.22) drop-shadow(0 0 6px #ffd9a088)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#inv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#inv .lbl{font-size:14px;opacity:.8}
+#slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{width:64px;height:64px;padding:4px;border-radius:14px;background:#ffffff14;border:2px solid transparent;min-height:0}
+.slot[aria-pressed=true]{border-color:var(--cu);background:#e08a3c33}
+.slot svg{width:100%;height:100%}
+.empty{width:64px;height:64px;border-radius:14px;border:2px dashed #ffffff26}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#061012d9;padding:12px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:18px;width:min(580px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--cu)}
+.card p{margin:0}
+.card svg{width:100%;max-width:440px;height:auto}
+.paper{background:var(--parch);color:#2e2416;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 32px Jua,sans-serif;letter-spacing:.3em;background:#061012;border-radius:10px;padding:4px 18px;min-width:170px;color:#ffd9a0}
+.ng{display:grid;grid-template-columns:auto repeat(5,48px);gap:3px;align-items:center}
+.ng .cl{font:400 15px Jua,sans-serif;color:var(--teal);text-align:center;line-height:1.1}
+.ng .rl{font:400 15px Jua,sans-serif;color:var(--teal);text-align:end;padding-right:6px;white-space:nowrap}
+.ng button{width:48px;height:48px;border-radius:6px;padding:0;background:var(--parch);color:#a04030;font-size:22px;min-height:0}
+.ng button.f{background:#2e2416}
+.coins{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:100%}
+.coins button{height:56px;border-radius:50%;padding:0;background:#d8b04a;color:#4a3000;font-size:18px;border:3px solid transparent;min-height:0;aspect-ratio:1}
+.coins button.L{border-color:#5fd4c4;background:#e8c870}
+.coins button.R{border-color:#ff7a6b;background:#e8c870}
+.coins button.pick{outline:4px solid #fff}
+.legend{display:flex;gap:14px;font-size:14px;justify-content:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:3px solid}
+.log{font-size:14px;text-align:start;width:100%;background:#061012;border-radius:10px;padding:8px 12px;min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.85}
+.big{font:400 34px Jua,sans-serif;min-width:60px;display:inline-block}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 5: 마법사의 시계탑</h1>
+    <p>최고 난이도. 찍으면 벌점, 확신이 들 때만 답하세요.</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트 (+120초)</button>
+  </div>
+</header>
+<main>
+<div class="nav">
+  <button class="ghost" id="goD">▼ <span id="dName"></span></button>
+  <b id="rName">1층</b>
+  <button class="ghost" id="goU"><span id="uName"></span> ▲</button>
+</div>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="시계탑">
+  <defs>
+    <pattern id="stone" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#24383c"/><rect x="1" y="1" width="78" height="18" rx="3" fill="#2c4246"/><rect x="-39" y="21" width="78" height="18" rx="3" fill="#2a3f43"/><rect x="41" y="21" width="78" height="18" rx="3" fill="#2a3f43"/></pattern>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    <g id="gear"><circle r="30" fill="#b87a3a"/><g fill="#b87a3a">
+      <rect x="-6" y="-38" width="12" height="12"/><rect x="-6" y="26" width="12" height="12"/><rect x="26" y="-6" width="12" height="12"/><rect x="-38" y="-6" width="12" height="12"/>
+      <rect x="-6" y="-38" width="12" height="12" transform="rotate(45)"/><rect x="-6" y="26" width="12" height="12" transform="rotate(45)"/><rect x="26" y="-6" width="12" height="12" transform="rotate(45)"/><rect x="-38" y="-6" width="12" height="12" transform="rotate(45)"/></g>
+      <circle r="10" fill="#6a3c1a"/></g>
+  </defs>
+  <rect width="800" height="500" fill="url(#stone)"/>
+  <rect y="400" width="800" height="100" fill="#3a2a1e"/><g stroke="#2a1e14" stroke-width="2"><line x1="0" y1="440" x2="800" y2="440"/><line x1="0" y1="475" x2="800" y2="475"/></g>
+  <rect y="392" width="800" height="10" fill="#e08a3c"/>
+
+  <!-- ===== F1 HALL ===== -->
+  <g id="f0">
+    <circle cx="400" cy="90" r="120" fill="url(#glow)"/>
+    <path d="M380 20 h40 l-6 30 h-28Z" fill="#e08a3c"/><circle cx="400" cy="60" r="10" fill="#ffd9a0"/>
+    <g data-o="mirror" tabindex="0" aria-label="큰 거울">
+      <ellipse cx="170" cy="200" rx="100" ry="150" fill="#c9923e"/>
+      <ellipse cx="170" cy="200" rx="86" ry="136" fill="#9fc8d0"/>
+      <ellipse cx="150" cy="150" rx="30" ry="60" fill="#ffffff33" transform="rotate(20 150 150)"/>
+      <g id="mirClock"></g>
+    </g>
+    <g data-o="clockback" tabindex="0" aria-label="벽을 보고 있는 시계">
+      <rect x="560" y="110" width="90" height="250" rx="10" fill="#5a3620"/>
+      <rect x="572" y="124" width="66" height="66" rx="33" fill="#4a2a16"/>
+      <g stroke="#3a2010" stroke-width="3"><line x1="580" y1="220" x2="630" y2="220"/><line x1="580" y1="260" x2="630" y2="260"/><line x1="580" y1="300" x2="630" y2="300"/></g>
+      <text x="605" y="162" font-family="Jua" font-size="12" text-anchor="middle" fill="#c9923e">BACK</text>
+    </g>
+    <g data-o="coat" tabindex="0" aria-label="외투 걸이">
+      <rect x="310" y="120" width="8" height="270" fill="#5a3620"/><rect x="290" y="384" width="48" height="8" rx="4" fill="#5a3620"/>
+      <path d="M314 140 q-40 10 -36 80 l10 90 h52 l10 -90 q4 -70 -36 -80Z" fill="#6a2a4a"/>
+      <rect x="300" y="250" width="28" height="22" rx="4" fill="#5a1e3a"/>
+    </g>
+    <g data-o="stairdoor" tabindex="0" aria-label="계단 문">
+      <rect x="680" y="140" width="100" height="252" rx="50 50 0 0" fill="#4a3020"/>
+      <path d="M680 190 a50 50 0 0 1 100 0 V392 H680Z" fill="#5a3a26"/>
+      <g stroke="#3a2416" stroke-width="3"><line x1="710" y1="200" x2="710" y2="392"/><line x1="750" y1="200" x2="750" y2="392"/></g>
+      <rect x="748" y="270" width="24" height="34" rx="4" fill="#061012"/><g fill="#ffd9a0"><rect x="752" y="276" width="6" height="5"/><rect x="762" y="276" width="6" height="5"/><rect x="752" y="286" width="6" height="5"/><rect x="762" y="286" width="6" height="5"/></g>
+      <text x="730" y="176" font-family="Jua" font-size="14" text-anchor="middle" fill="#e08a3c">계단 ▲</text>
+    </g>
+    <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(470 430)">
+      <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0006"/>
+      <ellipse cx="0" cy="18" rx="34" ry="24" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <path d="M-30 4 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#5fd4c4"/>
+      <circle cx="6" cy="-16" r="25" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <ellipse cx="-15" cy="-36" rx="10" ry="14" fill="#b9824e" transform="rotate(-25 -15 -36)"/>
+      <ellipse cx="25" cy="-38" rx="9" ry="12" fill="#fff" stroke="#d6cfc6" stroke-width="2" transform="rotate(20 25 -38)"/>
+      <path d="M-22 -36 L8 -92 L36 -34Z" fill="#3a2a7a"/><circle cx="8" cy="-92" r="6" fill="#ffd23a"/><path d="M-6 -60 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1Z" fill="#ffd23a"/>
+      <ellipse cx="-2" cy="-18" rx="10" ry="9" fill="#d9a873"/>
+      <circle cx="-2" cy="-18" r="4.5" fill="#0e1f22"/><circle cx="16" cy="-18" r="4.5" fill="#0e1f22"/>
+      <circle cx="-0.5" cy="-19.5" r="1.5" fill="#fff"/><circle cx="17.5" cy="-19.5" r="1.5" fill="#fff"/>
+      <ellipse cx="8" cy="-6" rx="5" ry="3.6" fill="#ff8fa0"/>
+    </g>
+  </g>
+
+  <!-- ===== F2 LIBRARY ===== -->
+  <g id="f1" style="display:none">
+    <g data-o="shelves" tabindex="0" aria-label="책장"><rect x="20" y="30" width="250" height="362" fill="#3a2416"/><g id="bk"></g></g>
+    <g data-o="book" tabindex="0" aria-label="마법 책">
+      <rect x="330" y="290" width="260" height="16" rx="4" fill="#6a4426"/><rect x="346" y="306" width="14" height="86" fill="#5a3620"/><rect x="560" y="306" width="14" height="86" fill="#5a3620"/>
+      <path d="M380 288 q50 -20 80 0 q30 -20 80 0 v-60 q-50 -18 -80 0 q-30 -18 -80 0Z" fill="#f3e6c6" stroke="#a07a4a" stroke-width="2"/>
+      <g fill="#2e2416" opacity=".75"><rect x="396" y="240" width="10" height="10"/><rect x="406" y="240" width="10" height="10"/><rect x="416" y="250" width="10" height="10"/><rect x="476" y="240" width="10" height="10"/><rect x="496" y="250" width="10" height="10"/></g>
+      <circle cx="460" cy="214" r="18" fill="url(#glow)"/>
+    </g>
+    <g data-o="candle" tabindex="0" aria-label="촛대"><rect x="610" y="240" width="20" height="50" fill="#f3e6c6"/><path d="M620 222 q-8 10 0 18 q8 -8 0 -18Z" fill="#ffb04a"/><circle cx="620" cy="230" r="40" fill="url(#glow)"/><rect x="600" y="288" width="40" height="6" rx="3" fill="#c9923e"/></g>
+    <g data-o="window2" tabindex="0" aria-label="둥근 창"><circle cx="650" cy="110" r="60" fill="#0a1830" stroke="#5a3620" stroke-width="10"/><circle cx="672" cy="92" r="14" fill="#fff6c8"/><line x1="590" y1="110" x2="710" y2="110" stroke="#5a3620" stroke-width="5"/><line x1="650" y1="50" x2="650" y2="170" stroke="#5a3620" stroke-width="5"/></g>
+  </g>
+
+  <!-- ===== F3 GEARS ===== -->
+  <g id="f2" style="display:none">
+    <use href="#gear" transform="translate(90 90) scale(1.6)" opacity=".5"/><use href="#gear" transform="translate(180 160)" opacity=".5"/><use href="#gear" transform="translate(720 80) scale(1.3)" opacity=".5"/>
+    <g data-o="machine" tabindex="0" aria-label="톱니 기계">
+      <rect x="240" y="60" width="330" height="300" rx="14" fill="#1a2a2c" stroke="#c9923e" stroke-width="5"/>
+      <use href="#gear" transform="translate(310 260) scale(.8)"/>
+      <use id="slotGear" href="#gear" transform="translate(400 250) scale(1.3)" opacity=".2"/>
+      <use href="#gear" transform="translate(400 250) scale(.6)" opacity=".9"/>
+      <use href="#gear" transform="translate(490 170) scale(1.5)"/>
+      <path d="M470 100 q20 -30 40 0 v30 h-40Z" fill="#d8b04a"/>
+      <rect x="296" y="300" width="28" height="44" rx="6" fill="#6a3c1a"/><circle cx="310" cy="344" r="10" fill="#e08a3c"/>
+    </g>
+    <g data-o="rope" tabindex="0" aria-label="종 줄"><line x1="660" y1="0" x2="660" y2="320" stroke="#c9a070" stroke-width="6"/><ellipse cx="660" cy="330" rx="10" ry="16" fill="#a04030"/></g>
+    <g data-o="ladder" tabindex="0" aria-label="천장 문"><rect x="600" y="0" width="160" height="26" fill="#3a2416"/><g id="ladderG" style="display:none" stroke="#a07a4a" stroke-width="6"><rect x="600" y="26" width="160" height="366" fill="#ffffff06" stroke="none"/><line x1="700" y1="26" x2="700" y2="392"/><line x1="750" y1="26" x2="750" y2="392"/><line x1="700" y1="80" x2="750" y2="80"/><line x1="700" y1="150" x2="750" y2="150"/><line x1="700" y1="220" x2="750" y2="220"/><line x1="700" y1="290" x2="750" y2="290"/><line x1="700" y1="360" x2="750" y2="360"/></g></g>
+  </g>
+
+  <!-- ===== F4 TOP ===== -->
+  <g id="f3" style="display:none">
+    <rect width="800" height="160" fill="#0a1830"/><g fill="#fff"><circle cx="60" cy="40" r="1.5"/><circle cx="200" cy="80" r="1.2"/><circle cx="340" cy="30" r="1.5"/><circle cx="520" cy="60" r="1.2"/><circle cx="700" cy="30" r="1.5"/></g>
+    <circle cx="600" cy="70" r="30" fill="#fff6c8"/>
+    <path d="M0 160 L400 120 L800 160Z" fill="#24383c"/>
+    <g data-o="scale" tabindex="0" aria-label="마법사의 저울과 동전">
+      <rect x="120" y="290" width="300" height="16" rx="4" fill="#6a4426"/><rect x="140" y="306" width="14" height="86" fill="#5a3620"/><rect x="386" y="306" width="14" height="86" fill="#5a3620"/>
+      <rect x="264" y="200" width="12" height="90" fill="#c9923e"/><rect x="190" y="196" width="160" height="8" rx="4" fill="#c9923e"/>
+      <path d="M190 204 l-20 40 h40Z M350 204 l-20 40 h40Z" fill="none" stroke="#c9923e" stroke-width="2"/>
+      <ellipse cx="190" cy="246" rx="28" ry="6" fill="#d8b04a"/><ellipse cx="350" cy="246" rx="28" ry="6" fill="#d8b04a"/>
+      <g fill="#e8c870" stroke="#a07a2a"><circle cx="230" cy="284" r="7"/><circle cx="246" cy="284" r="7"/><circle cx="262" cy="284" r="7"/><circle cx="278" cy="284" r="7"/><circle cx="294" cy="284" r="7"/></g>
+    </g>
+    <g data-o="balloon" tabindex="0" aria-label="열기구">
+      <ellipse cx="620" cy="220" rx="90" ry="100" fill="#e05a3a"/><path d="M530 220 q90 -20 180 0 M546 170 q74 -16 148 0 M546 270 q74 -14 148 0" stroke="#ffd23a" stroke-width="6" fill="none"/>
+      <path d="M560 300 L590 350 M680 300 L650 350" stroke="#a07a4a" stroke-width="3"/>
+      <rect x="586" y="346" width="68" height="46" rx="6" fill="#a07a4a"/><circle cx="620" cy="366" r="8" fill="#061012" stroke="#ffd23a" stroke-width="3"/>
+    </g>
+    <g data-o="crystal" tabindex="0" aria-label="수정 구슬"><circle cx="460" cy="260" r="26" fill="#9a7aff88" stroke="#d8c8ff" stroke-width="3"/><rect x="444" y="284" width="32" height="8" rx="3" fill="#c9923e"/></g>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">시계탑 1층이에요.</div>
+<div id="inv"><span class="lbl">가방</span><span id="slots"></span></div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">마법사의 시계탑</h2>
+    <p id="ovP">마법사 모자를 쓰고 신난 몽실이가 시계탑에 들어갔다가 갇혀 버렸어요. 꼭대기 열기구를 타야만 나갈 수 있어요. 이번엔 <b>틀린 비밀번호마다 30초</b>, 찍어서 틀린 답엔 더 큰 벌점이 붙어요. 힌트는 한 번에 120초예요. 종이와 펜은 필수!</p>
+    <button id="go">탑에 들어가기</button>
+  </div>
+</div>
+</main>
+<footer>팁: ▲ ▼ 버튼이나 키보드 ↑ ↓ 키로 층을 옮겨요. 가방 아이템을 고른 채로 물건을 누르면 사용해요.</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'5편',icon:'🧙',title:'마법사의 시계탑'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep5`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const FLOORS=['1층 현관','2층 서고','3층 톱니방','4층 꼭대기'];
+const ITEMS={
+  gear:{n:'황금 톱니',svg:'<svg viewBox="-40 -40 80 80"><use href="#gear" fill="#ffd23a" style="filter:hue-rotate(10deg) brightness(1.4)"/></svg>'},
+  coin:{n:'마법 동전',svg:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#c8b0ff" stroke="#8a6ad0" stroke-width="3"/><path d="M20 10 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1Z" fill="#fff"/></svg>'}
+};
+let F,inv,sel,t0,timer,penalty,hintLvl,fl,ng,cands,weighs,coinsSide,wlog,dirCW,turns;
+
+// ---------- clock drawing ----------
+function clockFace(cx,cy,R,h,m){
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f3e6c6" stroke="#5a3620" stroke-width="${R*.12}"/>`;
+  for(let i=1;i<=12;i++){const a=i/12*2*Math.PI;s+=`<text x="${cx+Math.sin(a)*R*.74}" y="${cy-Math.cos(a)*R*.74+R*.09}" font-family="Jua" font-size="${R*.24}" text-anchor="middle" fill="#3a2416">${i}</text>`}
+  const ha=((h%12)+m/60)/12*2*Math.PI,ma=m/60*2*Math.PI;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(ha)*R*.48}" y2="${cy-Math.cos(ha)*R*.48}" stroke="#1a1008" stroke-width="${R*.1}" stroke-linecap="round"/>`;
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(ma)*R*.78}" y2="${cy-Math.cos(ma)*R*.78}" stroke="#1a1008" stroke-width="${R*.055}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${R*.07}" fill="#e08a3c"/>`;
+  return s;
+}
+// real time 9:25 seen in mirror
+$('mirClock').innerHTML=`<g transform="translate(340 0) scale(-1 1)" opacity=".85">${clockFace(170,170,48,9,25)}</g>`;
+function mirrorUI(){
+  open(`<h2>큰 거울</h2><svg viewBox="0 0 300 300"><ellipse cx="150" cy="150" rx="140" ry="145" fill="#c9923e"/><ellipse cx="150" cy="150" rx="126" ry="131" fill="#9fc8d0"/>
+  <g transform="translate(300 0) scale(-1 1)">${clockFace(150,130,80,9,25)}<text x="150" y="258" font-family="Jua" font-size="20" text-anchor="middle" fill="#2e4a50">이 시계는 정확합니다</text></g></svg>
+  <p class="small">거울 속에 뒤쪽 벽에 걸린 시계가 비쳐요. 진짜 시계는 벽을 보고 돌아서 있어서 앞면을 직접 볼 수 없어요.</p>`);
+}
+
+// ---------- keypad ----------
+function keypad(title,desc,ans,len,onOk){
+  let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${'_'.repeat(len)}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#e08a3c;color:#2a1400">확인</button></div><p class="small">틀리면 30초 벌점</p>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<len)return;if(entry===ans){close();onOk();return}addPen(30);shake();msg('딸깍… 안 열려요. 30초 벌점!');entry=''}
+    else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')});
+}
+
+// ---------- nonogram ----------
+const SOL=['01110','01010','01110','00100','00110'];
+const RC=[[3],[1,1],[3],[1],[2]],CC=[[0],[3],[1,3],[3,1],[0]];
+function bookUI(){
+  if(F.book){msg('마법 책이 펼쳐진 채 은은하게 빛나요. 열쇠 그림이 그려져 있어요.');return}
+  const render=()=>{$('ngg').innerHTML='<span></span>'+CC.map(c=>`<span class="cl">${c.join('<br>')}</span>`).join('')+
+    RC.map((r,ri)=>`<span class="rl">${r.join(' ')}</span>`+[0,1,2,3,4].map(ci=>{const v=ng[ri*5+ci];return `<button data-g="${ri*5+ci}" class="${v===1?'f':''}" aria-label="${ri+1}줄 ${ci+1}칸">${v===2?'×':''}</button>`}).join('')).join('')};
+  open(`<h2>마법 책</h2><div class="paper small">“숫자는 그 줄에 <b>연속으로</b> 칠해진 칸의 수. 숫자가 여럿이면 덩어리 사이에 빈칸이 하나 이상. 그림이 완성되면 주문이 풀린다.”</div>
+  <div class="ng" id="ngg"></div><p class="small">한 번 누르면 칠하기, 두 번은 ×표, 세 번은 지우기</p>
+  <div class="row"><button id="cast">주문 외우기</button><button class="ghost" id="ngc">모두 지우기</button></div>`);
+  render();
+  $('ngg').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const i=+b.dataset.g;ng[i]=(ng[i]+1)%3;render()});
+  $('ngc').addEventListener('click',()=>{ng=Array(25).fill(0);render()});
+  $('cast').addEventListener('click',()=>{
+    if(ng.every((v,i)=>(v===1)===(SOL[Math.floor(i/5)][i%5]==='1'))){F.book=1;close();give('gear');msg('열쇠 그림이 완성되자 책이 번쩍! 책장 사이에서 황금 톱니가 굴러 나왔어요.')}
+    else{shake();msg('주문이 흩어졌어요. 그림이 아직 맞지 않아요.')}});
+}
+
+// ---------- gears ----------
+function machineUI(){
+  if(!F.gearIn){
+    if(sel==='gear'){F.gearIn=1;take('gear');$('slotGear').setAttribute('opacity','1');msg('황금 톱니를 빈 축에 끼웠어요. 이제 기계를 다시 살펴보세요.')}
+    else msg('기계 가운데 축이 비어 있어요. 커다란 톱니가 하나 빠진 것 같아요.');
+    return}
+  if(F.bell){msg('종이 울린 뒤 기계는 조용해요.');return}
+  const render=()=>{$('tn').textContent=turns;$('dir').textContent=dirCW?'시계 방향 ↻':'반시계 방향 ↺'};
+  open(`<h2>톱니 기계</h2>
+  <svg viewBox="0 0 420 230"><rect width="420" height="230" rx="12" fill="#1a2a2c"/>
+   <g font-family="Jua" font-size="15" fill="#f4ead6" text-anchor="middle">
+   <use href="#gear" transform="translate(70 160) scale(.8)"/><text x="70" y="166">A</text><text x="70" y="218">손잡이 12개</text>
+   <use href="#gear" transform="translate(170 140) scale(1.5)" style="opacity:.95"/><text x="170" y="90" fill="#ffd23a">B 36개</text>
+   <use href="#gear" transform="translate(170 140) scale(.55)"/><text x="170" y="146">C</text><text x="170" y="218">C 10개 (B와 한 축)</text>
+   <use href="#gear" transform="translate(300 90) scale(1.4)"/><text x="300" y="96">D</text><text x="300" y="160">D 40개</text>
+   <path d="M360 40 q16 -26 32 0 v20 h-32Z" fill="#d8b04a"/><text x="376" y="80" font-size="13">종</text>
+   <line x1="230" y1="125" x2="260" y2="110" stroke="#5fd4c4" stroke-width="3" stroke-dasharray="4 4"/>
+   </g></svg>
+  <div class="paper small">A는 B와 맞물리고, C는 B와 <b>같은 축</b>에 붙어 함께 돌며, C는 D와 맞물려요. 종은 D에 붙어 있어요.<br><b>“종이 시계 방향으로 정확히 3바퀴 돌 때, 문이 열린다.”</b></div>
+  <div class="row"><span>손잡이 A를</span><button class="ghost" id="dirB"><span id="dir"></span></button></div>
+  <div class="row"><button class="ghost" id="m10">−10</button><button class="ghost" id="m1">−1</button><span class="big" id="tn">0</span><span>바퀴</span><button class="ghost" id="p1">+1</button><button class="ghost" id="p10">+10</button></div>
+  <button id="crank">손잡이 돌리기</button><p class="small">틀리면 기계가 엉켜서 60초 벌점</p>`);
+  render();
+  $('dirB').addEventListener('click',()=>{dirCW=!dirCW;render()});
+  [['m10',-10],['m1',-1],['p1',1],['p10',10]].forEach(([id,d])=>$(id).addEventListener('click',()=>{turns=Math.max(0,Math.min(99,turns+d));render()}));
+  $('crank').addEventListener('click',()=>{
+    if(turns===36&&dirCW){F.bell=1;close();$('ladderG').style.display='';msg('데엥— 데엥— 데엥! 종이 세 번 울리고 천장 문이 열리며 사다리가 내려왔어요.')}
+    else{addPen(60);shake();msg(turns===36?'종은 3바퀴 돌았는데… 거꾸로 돌았어요! 60초 벌점.':'종이 어중간하게 멈췄어요. 60초 벌점!')}});
+}
+
+// ---------- coins (adversarial) ----------
+function resetCoins(){cands=new Set([0,1,2,3,4,5,6,7,8]);weighs=0;coinsSide=Array(9).fill('');wlog=[]}
+function scaleUI(){
+  if(F.coin){msg('저울 위 동전들이 반짝여요. 가짜 동전은 이미 찾았어요.');return}
+  let picked=null;
+  const render=()=>{
+    $('cg').innerHTML=coinsSide.map((s,i)=>`<button data-c="${i}" class="${s}${picked===i?' pick':''}" aria-label="${i+1}번 동전 ${s==='L'?'왼쪽 접시':s==='R'?'오른쪽 접시':'테이블'}">${i+1}</button>`).join('');
+    $('wl').innerHTML=wlog.length?wlog.map((w,i)=>`<div>${i+1}번째: ${w}</div>`).join(''):'아직 저울을 쓰지 않았어요.';
+    $('wb').disabled=weighs>=2;$('wb').textContent=`저울 달기 (남은 ${2-weighs}번)`;
+  };
+  let mode='place';
+  open(`<h2>마법사의 저울</h2><div class="paper small">“동전 9개 중 <b>하나만 가짜</b>이고 진짜보다 <b>조금 가볍다</b>. 저울은 <b>딱 두 번</b>만 쓸 수 있다. 확실히 가려낸 자만 동전을 가져가라.”</div>
+  <div class="legend"><span><i style="border-color:#5fd4c4"></i>왼쪽 접시</span><span><i style="border-color:#ff7a6b"></i>오른쪽 접시</span><span>동전을 누를 때마다 왼쪽 → 오른쪽 → 테이블</span></div>
+  <div class="coins" id="cg"></div>
+  <div class="row"><button id="wb">저울 달기</button><button class="ghost" id="mode">가짜 고르기 모드</button></div>
+  <div class="log" id="wl"></div>
+  <button class="ghost" id="cr">처음부터 다시 (벌점 없음)</button>`);
+  render();
+  $('cg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;
+    if(mode==='pick'){picked=i;render();
+      if(cands.size===1&&cands.has(i)){F.coin=1;close();give('coin');msg(`${i+1}번 동전이 보랏빛으로 변했어요! 진짜 마법 동전이에요.`)}
+      else{addPen(90);resetCoins();mode='place';$('mode').textContent='가짜 고르기 모드';picked=null;render();
+        msg('펑! 동전들이 섞여 버렸어요. 저울 결과로 확실하지 않았거나 틀렸어요. 90초 벌점, 처음부터 다시.')}
+      return}
+    if(weighs>=2){msg('저울은 이미 두 번 썼어요. 가짜 고르기 모드로 골라 보세요.');return}
+    coinsSide[i]=coinsSide[i]===''?'L':coinsSide[i]==='L'?'R':'';render()});
+  $('wb').addEventListener('click',()=>{
+    const L=[],R=[];coinsSide.forEach((s,i)=>{if(s==='L')L.push(i);if(s==='R')R.push(i)});
+    if(!L.length||L.length!==R.length){msg('양쪽 접시에 같은 개수의 동전을 올려야 공정하게 잴 수 있어요.');return}
+    const gL=[...cands].filter(c=>L.includes(c)),gR=[...cands].filter(c=>R.includes(c)),gN=[...cands].filter(c=>!L.includes(c)&&!R.includes(c));
+    const opts=[['L',gL],['R',gR],['N',gN]].filter(o=>o[1].length).sort((a,b)=>b[1].length-a[1].length);
+    const top=opts.filter(o=>o[1].length===opts[0][1].length),pick=top[Math.floor(Math.random()*top.length)];
+    cands=new Set(pick[1]);weighs++;
+    const desc=`왼쪽 [${L.map(i=>i+1).join(', ')}] vs 오른쪽 [${R.map(i=>i+1).join(', ')}] → `+(pick[0]==='L'?'왼쪽이 올라감 (왼쪽이 가벼움)':pick[0]==='R'?'오른쪽이 올라감 (오른쪽이 가벼움)':'평형');
+    wlog.push(desc);coinsSide=Array(9).fill('');render();msg('저울 결과: '+desc);
+  });
+  $('mode').addEventListener('click',()=>{mode=mode==='pick'?'place':'pick';$('mode').textContent=mode==='pick'?'동전 올리기 모드':'가짜 고르기 모드';msg(mode==='pick'?'가짜라고 확신하는 동전을 누르세요. 틀리면 90초 벌점!':'동전을 접시에 올리세요.')});
+  $('cr').addEventListener('click',()=>{resetCoins();mode='place';$('mode').textContent='가짜 고르기 모드';render();msg('동전을 다시 섞었어요.')});
+}
+
+// ---------- shell ----------
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};fl=0;ng=Array(25).fill(0);resetCoins();dirCW=true;turns=0;
+  $('hp').textContent='+0초';$('tm').textContent='00:00';drawInv();show();
+  $('slotGear').setAttribute('opacity','.2');$('ladderG').style.display='none';
+  msg('시계탑 1층이에요. 위로 올라가는 계단 문이 잠겨 있어요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+function drawInv(){$('slots').innerHTML=[0,1,2].map(i=>{const k=inv[i];return k?`<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`:'<span class="empty"></span>'}).join('')}
+function give(k){inv.push(k);drawInv()}
+function take(k){inv=inv.filter(i=>i!==k);if(sel===k)sel=null;drawInv()}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const k=b.dataset.i;sel=sel===k?null:k;drawInv();msg(sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.')});
+function show(){
+  [0,1,2,3].forEach(i=>$('f'+i).style.display=i===fl?'':'none');
+  $('rName').textContent=FLOORS[fl];
+  $('goD').style.visibility=fl>0?'visible':'hidden';$('goU').style.visibility=fl<3?'visible':'hidden';
+  $('dName').textContent=(FLOORS[fl-1]||'').split(' ')[0];$('uName').textContent=(FLOORS[fl+1]||'').split(' ')[0];
+}
+function move(d){
+  if(!timer||!modal.hidden)return;const n=fl+d;if(n<0||n>3)return;
+  if(fl===0&&n===1&&!F.stair){msg('계단 문이 잠겨 있어요.');return}
+  if(fl===2&&n===3&&!F.bell){msg('천장 문이 굳게 닫혀 있어요. 올라갈 방법이 없어요.');return}
+  fl=n;show();msg(FLOORS[fl]+'(으)로 '+(d>0?'올라왔어요.':'내려왔어요.'));
+}
+$('goD').addEventListener('click',()=>move(-1));$('goU').addEventListener('click',()=>move(1));
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(modal.hidden&&timer){if(e.key==='ArrowUp'){e.preventDefault();move(1)}if(e.key==='ArrowDown'){e.preventDefault();move(-1)}}});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+
+$('bk').innerHTML=[0,1,2,3,4].map(r=>{let x=30,s='';const c=['#8a3a3a','#3a5a8a','#3a7a5a','#c9923e','#6a4a8a'];for(let i=0;x<255;i++){const w=10+(i*5+r*7)%12,h=46+(i*11+r*3)%20;s+=`<rect x="${x}" y="${38+r*70+62-h}" width="${w}" height="${h}" fill="${c[(i+r)%5]}"/>`;x+=w+2}return s+`<rect x="20" y="${38+r*70+62}" width="250" height="6" fill="#5a3620"/>`}).join('');
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'mirror':mirrorUI();break;
+    case 'clockback':msg('시계가 벽 쪽을 보고 돌아서 있어요. 뒷면엔 “바늘은 언제나 정확하다”라고 새겨져 있어요. 너무 무거워서 돌릴 수 없어요.');break;
+    case 'coat':open(`<h2>외투 주머니</h2><div class="paper">“계단 문 비밀번호는 <b>지금 이 순간의 시각</b>.<br>네 자리로 적을 것. (예: 7시 5분 → 0705)”<br><br>— 마법사</div><p class="small">아침인지 저녁인지는 상관없대요.</p>`);break;
+    case 'stairdoor':
+      if(F.stair){fl=1;show();msg('2층 서고로 올라왔어요.');break}
+      keypad('계단 문','<p class="small">네 자리 숫자</p>','0925',4,()=>{F.stair=1;msg('철컥! 계단 문이 열렸어요. ▲ 버튼으로 올라가요.')});break;
+    case 'dog':msg(['몽실이: 거울 속 나는 왼쪽 귀가 갈색이에요… 어? 원래는 오른쪽인데?','몽실이: 책에서 마법 냄새가 나요. 킁킁.','몽실이: 톱니가 크면 천천히, 작으면 빨리 돈대요!','몽실이: 동전을 세 무더기로 나누면…? 멍!','몽실이: 열기구 타고 집에 가요!'][stage()]);break;
+    case 'shelves':msg('먼지 쌓인 마법책이 빼곡해요. “톱니의 비밀”, “거울 나라”, “가벼운 동전 이야기”… 제목이 수상해요.');break;
+    case 'book':bookUI();break;
+    case 'candle':msg('촛불이 흔들려요. 따뜻한 빛이 책 위를 비춰요.');break;
+    case 'window2':msg('창밖으로 달빛이 쏟아져요. 탑이 꽤 높아요.');break;
+    case 'machine':machineUI();break;
+    case 'rope':msg(F.bell?'종 줄이 아직 흔들리고 있어요.':'종 줄을 당겨 봤지만 종이 꿈쩍도 안 해요. 톱니 기계로만 움직이나 봐요.');break;
+    case 'ladder':if(F.bell){fl=3;show();msg('사다리를 타고 꼭대기로 올라왔어요!')}else msg('천장 문이 닫혀 있어요.');break;
+    case 'scale':scaleUI();break;
+    case 'crystal':msg('수정 구슬 속에 글씨가 떠올라요: “운에 맡기지 마라.”');break;
+    case 'balloon':
+      if(sel==='coin'){take('coin');win();break}
+      msg(F.coin?'열기구 바구니에 동전 구멍이 있어요. 가방에서 마법 동전을 골라 보세요.':'열기구 바구니에 동전 모양 구멍이 있어요. 특별한 동전이 필요해요.');break;
+  }
+}
+function stage(){if(!F.stair)return 0;if(!F.book)return 1;if(!F.bell)return 2;if(!F.coin)return 3;return 4}
+const HINTS=[
+  ['외투 주머니 쪽지를 읽고 거울을 보세요. 거울 속 시계는 왼쪽과 오른쪽이 바뀌어 있어요. 숫자 위치까지 뒤집혀 있다는 걸 잊지 마세요.','거울 속 바늘은 2시 35분처럼 보이지만, 좌우를 되돌리면 9시 25분이에요. 0925.'],
+  ['맨 왼쪽과 맨 오른쪽 세로줄은 0이라 모두 비어요. 가운데 세로줄의 1, 3을 먼저 생각해 보세요.','완성 그림은 열쇠 모양이에요. 위 세 줄은 둘째~넷째 칸으로 고리를 만들고(가운데 줄 가운데만 빔), 넷째 줄은 셋째 칸, 다섯째 줄은 셋째·넷째 칸이에요.'],
+  ['서고 마법 책에서 나온 황금 톱니를 기계에 끼우세요. 맞물린 톱니는 톱니 수에 반비례해서 돌고, 맞물릴 때마다 방향이 바뀌어요. 같은 축은 같이 돌아요.','A 한 바퀴에 B는 1/3바퀴, C도 1/3바퀴, D는 그 1/4이라 1/12바퀴예요. 3바퀴는 36번. 방향은 A→B 반대, C는 B와 같음, D는 다시 반대이므로 A와 같은 시계 방향.'],
+  ['9개를 3개씩 세 무더기로 나누세요. 두 무더기를 저울에 올리면 어느 무더기에 가짜가 있는지 알 수 있어요.','1~3번 vs 4~6번을 달아요. 가벼운 쪽(평형이면 7~9번) 세 개 중 두 개를 하나씩 달면, 가벼운 쪽이나 평형일 땐 남은 하나가 가짜예요.'],
+  ['마법 동전을 어디에 넣을지 꼭대기 층을 둘러보세요.','가방에서 마법 동전을 고르고 열기구 바구니를 누르세요.']
+];
+$('hintBtn').addEventListener('click',()=>{
+  if(!timer)return;const s=stage(),l=hintLvl[s]||0;
+  if(l>=2){msg('힌트(이미 봄): '+HINTS[s][1]);return}
+  hintLvl[s]=l+1;addPen(120);msg(`힌트 ${l+1}/2: `+HINTS[s][l]);
+});
+const roomSvg=$('room');
+roomSvg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+roomSvg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:5},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;
+  let best=null;try{best=+localStorage.getItem('mongsil-escape5-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape5-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0&&penalty===0?'대마법사':used===0?'마법 탐정':used<=3?'견습 마법사':'마법 학교 신입생';
+  $('ovT').textContent='탈출 성공!';
+  $('ovP').textContent=`동전을 넣자 열기구에 불이 붙고, 몽실이와 함께 달빛 속으로 날아올랐어요. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('열기구가 두둥실 떠올라요!');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

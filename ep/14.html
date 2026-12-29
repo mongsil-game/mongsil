@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 14: 사막의 시간 신전</title>
+<meta name="description" content="몽실이 방탈출 14: 사막의 시간 신전. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#121a33;--night2:#1b2547;--ink:#fbf4e6;--mut:#c9c0b4;
+  --amber:#ffbf5a;--berry:#e0485a;--pine:#2f8f5b;--snow:#ffffff;--gold:#f6c84c;--panel:#1f2a4f;--panel2:#2a3762;--paper:#fff6e3;--paperInk:#4a3424;
+  --r:18px;--shadow:0 10px 30px #0008;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bgimg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,sans-serif;font-weight:400}
+.app{max-width:1180px;margin:auto;padding:14px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--berry),#b92c45);display:grid;place-items:center;font:400 26px Jua;box-shadow:var(--shadow)}
+h1{margin:0;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+h1 small{display:block;font:15px "Gowun Dodum";color:var(--mut);margin-top:3px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:4px 12px;text-align:center;font-size:12px;color:var(--mut)}
+.chip b{display:block;font:400 21px/1.1 Jua;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.pen b{color:#ff9aa5}
+button{font:400 17px Jua,sans-serif;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--amber);color:var(--onAmber);cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button.ghost{background:#ffffff16;color:var(--ink);border:1px solid #ffffff22}
+button.red{background:var(--berry);color:#fff}
+button.green{background:var(--pine);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff10;color:var(--ink);border:1px solid #ffffff1a;border-radius:14px;padding:6px 10px;font-size:16px}
+.tab[aria-current=true]{background:var(--amber);color:var(--onAmber);border-color:transparent;box-shadow:0 6px 18px #0004}
+.tab .lock{font-size:13px;opacity:.85}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #ffffff1f;background:#0d1328}
+#room{display:block;width:100%;height:auto}
+#room [data-o]{cursor:pointer;transition:filter .15s}
+#room [data-o]:hover{filter:brightness(1.15) drop-shadow(0 0 8px #ffe2a8aa)}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--fxc);opacity:.8;animation:var(--fxa,fall) linear infinite}
+@keyframes rise{to{transform:translate3d(var(--dx,20px),-540px,0)}}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),540px,0)}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.bubble{position:absolute;max-width:300px;background:var(--paper);color:var(--paperInk);border-radius:16px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow);pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:28px;border:10px solid transparent;border-top-color:var(--paper);border-bottom:0}
+.bubble[hidden]{display:none}
+#msg{margin-top:10px;background:var(--panel);border:1px solid #ffffff14;border-radius:16px;padding:12px 16px;min-height:52px;display:flex;gap:10px;align-items:flex-start}
+#msg .ic{font-size:20px;line-height:1.3}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid #ffffff14;border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--amber);display:flex;justify-content:space-between;align-items:center}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:8px}
+.slot{aspect-ratio:1;min-height:0;padding:6px;border-radius:14px;background:#ffffff10;border:2px solid transparent;display:grid;place-items:center}
+.slot svg{width:100%;height:100%}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#f6c84c26;box-shadow:0 0 0 3px #f6c84c33}
+.slot.empty{border:2px dashed #ffffff1f;background:transparent;cursor:default}
+.itemname{font-size:13px;color:var(--mut);margin-top:6px;min-height:20px}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.prog li{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.prog li .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:12px}
+.prog li.done{color:var(--ink)}
+.prog li.done .dot{background:var(--pine);color:#fff}
+textarea{width:100%;min-height:120px;resize:vertical;background:var(--field);color:var(--ink);border:1px solid #ffffff22;border-radius:12px;padding:10px;font:15px/1.5 "Gowun Dodum",sans-serif}
+#modal,#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060a18cc;backdrop-filter:blur(3px);padding:14px;z-index:20}
+#modal[hidden],#ov[hidden]{display:none}
+.mcard{background:var(--mcard);border:1px solid #ffffff22;border-radius:22px;padding:20px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:var(--shadow);animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.mcard h2{margin:0;font-size:26px;color:var(--amber)}
+.mcard p{margin:0}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:14px;padding:14px 18px;text-align:start;width:100%;box-shadow:inset 0 0 0 2px #e9d8b8}
+.paper ol{margin:6px 0 0;padding-inline-start:22px}
+.small{font-size:14px;color:var(--mut)}
+.paper .small,.paper.small{color:#6b5440}
+body:not(.kbd) #room [data-o]:focus{outline:none}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff18;color:var(--ink);border-radius:16px}
+.screen{font:400 34px Jua;letter-spacing:.35em;background:var(--field);border-radius:12px;padding:4px 20px;min-width:190px;color:var(--amber);box-shadow:inset 0 0 0 2px #ffffff1a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.kk{display:grid;grid-template-columns:repeat(4,64px);gap:0;background:#f3dfb8;border-radius:12px;padding:6px}
+.kk button{width:64px;height:64px;min-height:0;border-radius:0;background:#fff3dc;color:#4a3424;font-size:26px;position:relative;padding:0;border:1px solid #e1c79a}
+.kk button .lab{position:absolute;top:2px;left:4px;font:13px Jua;color:#b2462f}
+.kk button .star{position:absolute;bottom:1px;right:4px;font-size:13px;color:#d79a12}
+.soko{display:grid;gap:2px;background:#3d2c22;padding:6px;border-radius:12px;touch-action:none}
+.soko div{width:clamp(28px,calc((100vw - 130px) / 8),44px);height:clamp(28px,calc((100vw - 130px) / 8),44px);border-radius:6px;display:grid;place-items:center;font-size:28px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.pad button{padding:0;font-size:22px;border-radius:14px;background:#ffffff18;color:var(--ink)}
+.levers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.lever{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lever button{width:64px;height:96px;border-radius:18px;background:#2a3762;color:var(--ink);font-size:30px;padding:0;border:2px solid #ffffff22}
+.lever button[aria-pressed=true]{background:#5a3a18;border-color:var(--amber)}
+.stalls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.stalls button{height:110px;border-radius:16px 16px 8px 8px;background:#6b4426;color:#fff3dc;font-size:26px;border:3px solid #8a5a33}
+.tree svg{max-width:340px}
+.blink{animation:bl 1.1s steps(2,end) infinite}
+@keyframes bl{50%{opacity:.08}}
+.logic{width:100%;overflow-x:auto}
+.logic table{border-collapse:collapse;margin:auto;font-size:13px}
+.logic th,.logic td{border:1px solid #ffffff2a;padding:0;min-width:34px;height:32px}
+.logic th{padding:2px 6px;font-weight:400;color:var(--mut)}
+.logic td button{width:100%;height:32px;min-height:0;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:16px}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:14px;background:#ffffff12;color:var(--ink);display:flex;justify-content:space-between}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.mong{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.eye{animation:blinkEye 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blinkEye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+footer{color:var(--mut);font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.fx,.mong,.eye,.glow,.blink{animation:none!important}.fx{display:none}.mcard,.fade{animation:none}}
+
+:root{--amber:#ffc04a;--onAmber:#2a1700;--gold:#ffd98a;--panel:#3a2418;--panel2:#4a3020;--field:#22140c;--mcard:linear-gradient(#4a3020,#3a2418);
+  --bgimg:radial-gradient(1100px 600px at 70% -10%,#8a4a24 0%,transparent 60%),linear-gradient(#2a180e,#22140c 45%,#160c06)}
+.stage{aspect-ratio:16/10;touch-action:none;cursor:grab;background:#160c06}
+.stage.hov{cursor:pointer}.stage:active{cursor:grabbing}
+#cv{display:block;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;font:400 20px Jua;color:var(--gold);text-align:center;padding:20px}
+.ctrl{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.ctrl[hidden],#ui[hidden]{display:none}
+.ctrl button{padding:0;min-height:46px;border-radius:14px;background:#0008;color:#fff;border:1px solid #ffffff33;font-size:20px}
+.hintline{position:absolute;left:12px;top:10px;background:#0009;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;pointer-events:none}
+#ui{position:absolute;inset:auto 8px 8px 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:center;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui .bx{background:#000b;border:1px solid #ffffff2a;border-radius:14px;padding:6px 10px;color:#fff;font-size:13px;text-align:center}
+#ui .bx b{display:block;font:400 15px Jua;color:var(--gold);margin-bottom:3px}
+#ui button{min-height:42px;border-radius:12px;background:#ffffff1a;color:#fff;border:1px solid #ffffff3a;font-size:14px;padding:0 10px}
+#ui button:disabled{opacity:.4}
+#ui .out{background:var(--amber);color:var(--onAmber)}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.ctrl{grid-template-columns:repeat(3,38px);gap:4px}.ctrl button{min-height:38px;font-size:15px}#ui{gap:5px}#ui button{font-size:12px;padding:0 7px;min-height:36px}#ui .bx{padding:4px 6px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="badge" aria-hidden="true" style="background:linear-gradient(135deg,#ffc04a,#d8603a);color:#2a1700">14</div>
+    <h1>몽실이 방탈출 14: 사막의 시간 신전<small>3D 특별편 4 · 시간과 회전을 계산해야 풀리는 편</small></h1>
+  </div>
+  <div class="hud">
+    <div class="chip">시간<b id="tm">00:00</b></div>
+    <div class="chip pen">벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">💡 힌트</button>
+  </div>
+</header>
+
+<div class="layout">
+<section class="stagewrap">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="3D 사막 신전. 끌어서 둘러보고 장치를 눌러 살펴봐요"></canvas>
+    <div class="load" id="load">신전 횃불을 켜는 중…</div>
+    <div class="hintline" id="hl">화면을 끌어서 둘러보세요</div>
+    <div id="ui" hidden></div>
+    <div class="ctrl" id="ctrl">
+      <span></span><button data-d="up" aria-label="위 보기">▲</button><span></span>
+      <button data-d="left" aria-label="왼쪽 보기">◀</button><button data-d="down" aria-label="아래 보기">▼</button><button data-d="right" aria-label="오른쪽 보기">▶</button>
+    </div>
+  </div>
+  <div id="msg" aria-live="polite"><span class="ic">🏜</span><span id="msgT">사막 신전에 갇혔어요!</span></div>
+</section>
+
+<aside>
+  <div class="card">
+    <h3>⭐ 진행도 <span class="small" id="progN">0/4</span></h3>
+    <ul class="prog" id="prog"></ul>
+  </div>
+  <div class="card">
+    <h3>📝 메모장</h3>
+    <textarea id="memo" aria-label="메모장" placeholder="계산은 여기에! 알아낸 규칙을 적어 두세요."></textarea>
+  </div>
+</aside>
+</div>
+<footer>조작: 화면 끌기 또는 방향키로 둘러보기 · 장치를 누르면 가까이 다가가요 · Esc로 돌아가기</footer>
+</div>
+
+<div id="modal" hidden><div class="mcard" id="mc" role="dialog" aria-modal="true"></div></div>
+<div id="ov">
+  <div class="mcard">
+    <h2 id="ovT">사막의 시간 신전</h2>
+    <p id="ovP">모래바람을 피해 들어온 고대 신전. 몽실이가 들어서자 돌문이 쿵 내려앉았어요! 신전의 장치들은 모두 <b>시간</b>과 <b>회전</b>으로 움직여요. 눈대중으로는 안 되고, 머릿속으로 정확히 계산해야 해요.</p>
+    <div class="paper small" style="text-align:start">고난도 편 · 힌트 한 번 <b>240초</b> · 장치를 잘못 움직이면 <b>90초</b> 벌점</div>
+    <button id="go">신전 둘러보기 🏜</button>
+  </div>
+</div>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'14편',icon:'⏳',title:'사막의 시간 신전'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep14`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='mongsil14',HINT=240,WRONG=90;
+let F,t0,timer,penalty,hintLvl;
+function msg(t,ic){$('msgT').textContent=t;$('msg').querySelector('.ic').textContent=ic||'🏜'}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+const modal=$('modal'),mc=$('mc');
+function open(html,noClose){mc.innerHTML=html+(noClose?'':'<button class="ghost" data-close>닫기</button>');modal.hidden=false;const f=mc.querySelector('button');f&&f.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+function numpad(title,desc,max,onEnter){let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">_</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:var(--amber);color:var(--onAmber)">확인</button></div>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='c')entry='';else if(k==='ok'){if(!entry)return;close();onEnter(+entry);return}else if(entry.length<max)entry=(entry+k).replace(/^0+/,'');$('scr').textContent=entry||'_'})}
+
+const STEPS=[['hour','정확히 15분 재기'],['orrery','천체 시계 맞추기'],['die','주사위 굴리기'],['door','신전 탈출']];
+function drawProg(){const d=STEPS.filter(([k])=>F[k+'Done']).length;$('progN').textContent=d+'/'+STEPS.length;$('prog').innerHTML=STEPS.map(([k,t],i)=>`<li class="${F[k+'Done']?'done':''}"><span class="dot">${F[k+'Done']?'✓':i+1}</span>${F[k+'Done']?t:'???'}</li>`).join('')}
+function done(k){F[k+'Done']=1;drawProg()}
+const HINTS={
+ '모래시계':['기다리기는 모래시계 하나가 다 떨어질 때까지만 할 수 있어요. 한쪽이 다 떨어진 순간, 다른 쪽에 남은 모래는 몇 분어치일까요? 반쯤 떨어진 모래시계를 뒤집으면 어떻게 될까요?','기다리기(7분) → 7분 뒤집기 → 기다리기(11분) → 7분 다시 뒤집기(4분어치가 위로) → 기다리기(15분) → 징 치기.'],
+ '천체 시계':['손잡이를 하나씩 돌리며 별마다 몇 칸씩 움직이는지 세어 보세요. 달은 5칸 고리, 별은 7칸, 혜성은 9칸이에요. 세 별이 각각 금빛 선에 오는 바퀴 수는 5, 7, 9의 배수만큼 반복돼요.','처음 자리에서 166바퀴. 하나씩 몇 번 돌렸다면 그만큼 뺀 수를 넣으세요.'],
+ '주사위':['주사위는 굴릴 때마다 위의 눈이 바뀌어요. 마주 보는 면의 합은 늘 7이에요. 금빛 칸 바로 아래 칸에서 북쪽으로 굴러 들어가야 해요. 그때 남쪽 면이 6이어야 하지요.','한 가지 정답(화면 기준 위 = 북): 오 위 위 오 위 왼 아래 아래 아래 오 오 위 오 위 위 위.']};
+function hintUI(){open(`<h2>💡 어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 ${HINT}초 벌점 · 두 번째는 거의 정답</p><div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}"><span>${k}</span><span class="small">${hintLvl[k]||0}/2</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;let t;if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(HINT);t=HINTS[k][l];b.lastElementChild.textContent=`${l+1}/2`}$('hout').style.display='';$('hout').textContent=k+': '+t})}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+try{$('memo').value=localStorage.getItem(KEY+'-memo')||''}catch(e){}
+$('memo').addEventListener('input',()=>{try{localStorage.setItem(KEY+'-memo',$('memo').value)}catch(e){}});
+
+/* 퍼즐 데이터 */
+const OR={n:[5,7,9],rate:[1,3,2],start:[4,6,1],single:10};
+const DIE={blk:[[0,3],[1,3],[2,0],[2,3],[3,0],[3,2]],start:[4,0],goal:[0,4]};
+
+/* ========== 3D ========== */
+if(!window.THREE){$('load').textContent='3D 그래픽을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 보세요.';throw new Error('no three')}
+const stage=$('stage'),cv=$('cv');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('load').textContent='이 기기에서는 3D 화면을 켤 수 없어요.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x160c06);
+const cam=new THREE.PerspectiveCamera(66,16/10,0.05,100);
+const EYE=new THREE.Vector3(0,1.55,0.6);let yaw=Math.PI,pitch=-0.12;
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+const clickables=[],F3={};
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
+function plane(w,h,mat,x,y,z,ry=0,parent=scene){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+function tex(draw,w=256,h=256){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function tablet(text,sub){return new THREE.MeshStandardMaterial({map:tex((g,W,H)=>{g.fillStyle='#d8b880';g.fillRect(0,0,W,H);g.strokeStyle='#8a6030';g.lineWidth=8;g.strokeRect(6,6,W-12,H-12);g.fillStyle='#4a2a10';g.font='30px Jua';g.textAlign='center';g.fillText(text,W/2,56);if(sub){g.font='18px Gowun Dodum';g.fillText(sub,W/2,100)}},256,140)})}
+function tag(o,id,lab){o.userData.o=id;o.userData.label=lab;clickables.push(o);return o}
+const gold=M(0xffc04a,{metalness:.7,roughness:.3});
+
+function build(){
+  const sand=M(0xc8985a),stone=M(0xb08050);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({roughness:.9,map:tex((g,w,h)=>{g.fillStyle='#b88a52';g.fillRect(0,0,w,h);g.strokeStyle='#8a6038';g.lineWidth=3;for(let y=0;y<4;y++)for(let x=0;x<4;x++)g.strokeRect(x*64+(y%2)*32,y*64,64,64)})}));fl.material.map.wrapS=fl.material.map.wrapT=THREE.RepeatWrapping;fl.material.map.repeat.set(2,2);fl.rotation.x=-Math.PI/2;scene.add(fl);
+  const ce=new THREE.Mesh(new THREE.PlaneGeometry(8,8),M(0x5a3a22));ce.rotation.x=Math.PI/2;ce.position.y=4.2;scene.add(ce);
+  const wm=new THREE.MeshStandardMaterial({roughness:.95,map:tex((g,w,h)=>{g.fillStyle='#c89a62';g.fillRect(0,0,w,h);g.strokeStyle='#9a6e40';g.lineWidth=3;for(let y=0;y<8;y++)for(let x=0;x<4;x++)g.strokeRect(x*64+(y%2)*32,y*32,64,32)})});wm.map.wrapS=wm.map.wrapT=THREE.RepeatWrapping;wm.map.repeat.set(3,2);
+  plane(8,4.2,wm,0,2.1,-4,0);plane(8,4.2,wm,-4,2.1,0,Math.PI/2);plane(8,4.2,wm,4,2.1,0,-Math.PI/2);plane(8,4.2,wm,0,2.1,4,Math.PI);
+  [[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6]].forEach(([x,z])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.25,.3,4.2,16),stone);p.position.set(x,2.1,z);scene.add(p)});
+  scene.add(new THREE.HemisphereLight(0xffe0b0,0x4a2a18,0.55));
+  F3.torches=[];[[-3.9,2.4,-1.8],[3.9,2.4,-1.8],[-3.9,2.4,2],[3.9,2.4,2]].forEach(([x,y,z])=>{const l=new THREE.PointLight(0xff9a40,0.7,9,1.6);l.position.set(x*0.95,y+.2,z);scene.add(l);F3.torches.push(l);box(.1,.4,.1,M(0x4a2a10),x,y-.1,z);const f=new THREE.Mesh(new THREE.ConeGeometry(.09,.25,10),new THREE.MeshBasicMaterial({color:0xffb040}));f.position.set(x*0.99,y+.22,z);scene.add(f)});
+  const sky=new THREE.PointLight(0xffd8a0,0.5,12,1.5);sky.position.set(0,3.8,0);scene.add(sky);
+
+  // ① 모래시계 제단 (왼쪽)
+  const hg=new THREE.Group();hg.position.set(-3.0,0,-0.4);scene.add(hg);F3.hg=hg;
+  box(1.3,.9,.8,stone,0,.45,0,hg);box(1.4,.06,.9,gold,0,.92,0,hg);
+  const glassM=new THREE.MeshStandardMaterial({color:0xdff4ff,transparent:true,opacity:.28,roughness:.05,depthWrite:false});const sandM=M(0xf0c060,{roughness:.9});
+  F3.glasses=[];[[-0.3,7],[0.3,11]].forEach(([x,cap],i)=>{const g=new THREE.Group();g.position.set(x,1.3,0);hg.add(g);
+    const h=cap===7?.5:.62;box(.34,.04,.34,M(0x6a4020),0,h/2+.02,0,g);box(.34,.04,.34,M(0x6a4020),0,-h/2-.02,0,g);[[-.15,-.15],[.15,-.15],[-.15,.15],[.15,.15]].forEach(([a,b])=>box(.025,h,.025,M(0x6a4020),a,0,b,g));
+    const top=new THREE.Mesh(new THREE.ConeGeometry(.13,h/2,20,1,true),glassM);top.position.y=h/4;top.rotation.x=Math.PI;g.add(top);const bot=new THREE.Mesh(new THREE.ConeGeometry(.13,h/2,20,1,true),glassM);bot.position.y=-h/4;g.add(bot);
+    const sT=new THREE.Mesh(new THREE.ConeGeometry(.12,h/2*.95,20),sandM);sT.rotation.x=Math.PI;g.add(sT);const sB=new THREE.Mesh(new THREE.ConeGeometry(.12,h/2*.95,20),sandM);g.add(sB);
+    const lb=plane(.24,.12,new THREE.MeshBasicMaterial({map:tex((q,W,H)=>{q.fillStyle='#4a2a10';q.fillRect(0,0,W,H);q.fillStyle='#ffd98a';q.font='70px Jua';q.textAlign='center';q.fillText(cap+'분',W/2,92)},256,128)}),0,-h/2-.12,.2,0,g);
+    F3.glasses.push({g,h,cap,sT,sB})});
+  const gong=new THREE.Group();gong.position.set(-3.2,0,0.85);scene.add(gong);[-.4,.4].forEach(x=>box(.06,1.5,.06,M(0x4a2a10),x,.75,0,gong));box(.86,.06,.06,M(0x4a2a10),0,1.5,0,gong);
+  const disk=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.03,32),gold);disk.rotation.x=Math.PI/2;disk.position.y=1.05;gong.add(disk);F3.gongD=disk;
+  const t1=plane(.5,.28,tablet('모래시계 제단','석판을 읽어 보세요'),0,.6,.405,0,hg);
+  tag(hg,'hg','모래시계 제단');tag(gong,'hg','징');
+
+  // ② 천체 시계 (뒤쪽 가운데)
+  const orr=new THREE.Group();orr.position.set(0.2,0,-3.0);scene.add(orr);F3.orr=orr;
+  box(1.9,.7,1.9,stone,0,.35,0,orr);box(2,.05,2,gold,0,.72,0,orr);
+  const sun=new THREE.Mesh(new THREE.SphereGeometry(.14,20,14),new THREE.MeshBasicMaterial({color:0xffd060}));sun.position.y=.95;orr.add(sun);
+  F3.rings=[];const cols=[0xdfe8ff,0x8ad8ff,0xff8a6a],R=[.38,.6,.82];
+  OR.n.forEach((n,i)=>{const g=new THREE.Group();g.position.y=.8+i*.04;orr.add(g);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(R[i],.012,8,64),gold);ring.rotation.x=Math.PI/2;orr.add(ring);ring.position.y=g.position.y;
+    for(let k=0;k<n;k++){const a=k/n*Math.PI*2;const nt=box(.03,.02,.06,k?M(0x6a4020):gold,Math.sin(a)*R[i],g.position.y-.01,Math.cos(a)*R[i],orr);nt.rotation.y=a}
+    const gem=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),M(cols[i],{emissive:cols[i],emissiveIntensity:.35,roughness:.3}));gem.position.set(0,.04,R[i]);g.add(gem);
+    F3.rings.push({g,n})});
+  const line=box(.025,.02,.9,gold,0,.74,.45+.02,orr);
+  const arrow=new THREE.Mesh(new THREE.ConeGeometry(.06,.14,4),gold);arrow.rotation.x=Math.PI/2;arrow.position.set(0,.76,.98);orr.add(arrow);
+  const crank=new THREE.Group();crank.position.set(.98,.45,0);orr.add(crank);F3.crank=crank;box(.06,.06,.06,gold,0,0,0,crank);box(.04,.04,.3,gold,.04,0,.15,crank);box(.04,.16,.04,M(0x6a4020),.04,.08,.3,crank);
+  const lid=new THREE.Mesh(new THREE.SphereGeometry(.95,32,16,0,Math.PI*2,0,Math.PI/2),M(0x8a6038,{side:THREE.DoubleSide}));lid.position.y=.74;orr.add(lid);F3.lid=lid;
+  plane(.6,.32,tablet('천체 시계','석판을 읽어 보세요'),0,.36,.955,0,orr);
+  tag(orr,'orr','천체 시계');
+
+  // ③ 주사위 바닥 (오른쪽)
+  const dp=new THREE.Group();dp.position.set(2.4,0,-0.3);scene.add(dp);F3.dp=dp;const T=.32;F3.T=T;
+  box(T*5+.2,.12,T*5+.2,stone,0,.06,0,dp);
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=(c-2)*T,z=(r-2)*T;const bl=DIE.blk.some(([a,b])=>a===r&&b===c),gl=r===DIE.goal[0]&&c===DIE.goal[1];
+    if(bl){const h=new THREE.Mesh(new THREE.CircleGeometry(T*.4,20),new THREE.MeshBasicMaterial({color:0x140a04}));h.rotation.x=-Math.PI/2;h.position.set(x,.125,z);dp.add(h);const sn=new THREE.Mesh(new THREE.TorusGeometry(T*.25,.02,6,16,Math.PI*1.5),M(0x4a8a3a));sn.rotation.x=-Math.PI/2;sn.position.set(x,.13,z);dp.add(sn)}
+    else box(T*.94,.02,T*.94,gl?gold:M((r+c)%2?0xd8b070:0xc89a60),x,.13,z,dp)}
+  const pips=n=>tex((g,w,h)=>{g.fillStyle='#fff8ea';g.fillRect(0,0,w,h);g.strokeStyle='#c8a070';g.lineWidth=10;g.strokeRect(0,0,w,h);g.fillStyle=n===1?'#d8303a':'#2a1a10';const P={1:[[.5,.5]],2:[[.25,.25],[.75,.75]],3:[[.25,.25],[.5,.5],[.75,.75]],4:[[.25,.25],[.75,.25],[.25,.75],[.75,.75]],5:[[.25,.25],[.75,.25],[.5,.5],[.25,.75],[.75,.75]],6:[[.25,.22],[.75,.22],[.25,.5],[.75,.5],[.25,.78],[.75,.78]]}[n];P.forEach(([a,b])=>{g.beginPath();g.arc(a*w,b*h,n===1?w*.13:w*.09,0,7);g.fill()})},128,128);
+  // 면 순서 +x,-x,+y,-y,+z,-z → 동 3, 서 4, 위 1, 아래 6, 남 2, 북 5
+  const die=new THREE.Mesh(new THREE.BoxGeometry(T*.86,T*.86,T*.86),[3,4,1,6,2,5].map(n=>new THREE.MeshStandardMaterial({map:pips(n),roughness:.5})));dp.add(die);F3.die=die;
+  plane(.5,.28,tablet('주사위 길','석판을 읽어 보세요'),0,.3,T*2.5+.11,0,dp).rotation.x=-0.2;
+  const hit=box(T*5+.2,.5,T*5+.2,new THREE.MeshBasicMaterial({visible:false}),0,.3,0,dp);
+  tag(dp,'dp','주사위 길');
+
+  // 돌문 (앞벽)
+  const door=new THREE.Group();door.position.set(-0.6,0,3.95);scene.add(door);box(1.6,2.8,.1,M(0x9a7040),0,1.4,0,door);box(2,.3,.2,stone,0,2.95,0,door);
+  const dsun=new THREE.Mesh(new THREE.CircleGeometry(.28,24),gold);dsun.position.set(0,1.8,-.06);dsun.rotation.y=Math.PI;door.add(dsun);F3.door=door;F3.doorP=box(1.6,2.8,.1,M(0x8a6034),0,1.4,-.04,door);
+  tag(door,'door','신전 돌문');
+  // 몽실이 (사막 두건)
+  const dog=new THREE.Group();dog.position.set(-1.6,0,2.2);dog.rotation.y=2.4;scene.add(dog);F3.dog=dog;
+  const white=M(0xffffff,{roughness:.6}),coat=M(0xffd23a,{roughness:.55}),brown=M(0xc08a58),blk=M(0x1a1426,{roughness:.3}),pink=M(0xff8fa0);
+  const sph=(r,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);dog.add(m);return m};
+  sph(0.3,coat,0,0.32,0,1,1.05,0.95);sph(0.26,white,0,0.78,0.02);sph(0.11,brown,-0.21,0.88,0,0.6,1.2,0.8).rotation.z=0.5;sph(0.06,white,0.22,0.78,0.06);
+  const hood=new THREE.Mesh(new THREE.SphereGeometry(0.29,24,16,0,Math.PI*2,0,Math.PI*0.45),M(0xf4ecd8));hood.position.set(0,0.8,-0.02);hood.rotation.x=-0.35;dog.add(hood);box(.06,.02,.3,M(0xd8603a),0,.98,0,dog);
+  sph(0.085,M(0xe2b07e),-0.08,0.8,0.21,1,0.9,0.6);sph(0.04,blk,-0.08,0.8,0.255);sph(0.04,blk,0.1,0.8,0.24);sph(0.04,pink,0.01,0.7,0.255,1.2,0.8,0.8);
+  sph(0.09,white,-0.13,0.06,0.18,1.1,0.7,1.3);sph(0.09,white,0.13,0.06,0.18,1.1,0.7,1.3);
+  const tail=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,0.3,10),white);tail.position.set(0,0.4,-0.3);tail.rotation.x=-0.9;dog.add(tail);F3.tail=tail;
+  tag(dog,'dog','몽실이');
+}
+
+/* 카메라·입력 */
+let mode='walk',look=null;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);
+function setCam(){cam.position.copy(EYE);const d=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));cam.lookAt(EYE.clone().add(d))}
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+function pick(ev){const r=cv.getBoundingClientRect();ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,cam);for(const h of ray.intersectObjects(clickables,true)){let o=h.object;while(o&&!o.userData.o)o=o.parent;if(o)return o}return null}
+let drag=null,hovered=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(drag.moved&&mode==='walk'){yaw=drag.yaw-dx*0.005;pitch=Math.max(-1.2,Math.min(1.3,drag.pitch-dy*0.005));$('hl').hidden=true}}
+  else if(mode==='walk'){const o=pick(e);if(o!==hovered){hovered=o;stage.classList.toggle('hov',!!o);$('hl').textContent=o?o.userData.label:'화면을 끌어서 둘러보세요';$('hl').hidden=false}}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved&&timer&&modal.hidden&&mode==='walk'){const o=pick(e);if(o)act(o.userData.o)}drag=null});
+$('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)turn(b.dataset.d)});
+function turn(d){if(mode!=='walk')return;if(d==='left')yaw+=0.35;if(d==='right')yaw-=0.35;if(d==='up')pitch=Math.min(1.3,pitch+0.25);if(d==='down')pitch=Math.max(-1.2,pitch-0.25)}
+const KEYDIR={ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden){close();return}if(mode!=='walk'){leave();return}}
+  if(!modal.hidden||e.target.closest('textarea,input'))return;
+  if(mode==='die'&&KEYDIR[e.key]){e.preventDefault();rollDie(KEYDIR[e.key]);return}
+  const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(m){e.preventDefault();turn(m)}});
+const ui=$('ui');
+function inspect(m,obj,off,yOff=0){mode=m;const c=new THREE.Vector3();obj.getWorldPosition(c);c.y+=yOff;const tall=cam.aspect<1;const o=off.clone().multiplyScalar(tall?1.5:1);const t=c.clone();if(tall)t.y-=0.5;look={p:c.clone().add(o),t};ui.hidden=false;$('ctrl').hidden=true;$('hl').hidden=true}
+function leave(){mode='walk';look=null;ui.hidden=true;$('ctrl').hidden=false}
+ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='out')leave();else if(a==='fA')flip(0);else if(a==='fB')flip(1);else if(a==='wait')waitHG();else if(a==='gong')gong();else if(a==='hgReset'){hgReset();hgUI();msg('모래시계를 처음 상태로 되돌렸어요. 둘 다 막 세운 참이에요.','⏳')}
+  else if(a==='c1')crank1();else if(a==='cN')crankN();
+  else if(a.startsWith('r:'))rollDie(a.slice(2));else if(a==='dieReset'){dieReset();msg('주사위를 출발 칸으로 되돌렸어요.','🎲')}});
+
+/* ① 모래시계 */
+let HG;
+function hgReset(){HG={t:0,top:[7,11]};drawHG()}
+function drawHG(){F3.glasses.forEach((gl,i)=>{const f=HG.top[i]/gl.cap,h=gl.h/2*.95;gl.sT.scale.set(Math.cbrt(f)||0.001,f||0.001,Math.cbrt(f)||0.001);gl.sT.position.y=h/2*f+.005;gl.sT.visible=f>0;const b=1-f;gl.sB.scale.set(Math.cbrt(b)||0.001,b||0.001,Math.cbrt(b)||0.001);gl.sB.position.y=-gl.h/2+h/2*b;gl.sB.visible=b>0})}
+function hgUI(){inspect('hg',F3.hg,new THREE.Vector3(0.9,0.5,1.1),0.9);ui.innerHTML=`<div class="bx"><b>흐른 시간 ${HG.t}분</b>둘 다 처음에 함께 세웠어요</div><button data-a="fA">7분 뒤집기</button><button data-a="fB">11분 뒤집기</button><button data-a="wait">하나가 다 떨어질 때까지 기다리기</button><button data-a="gong">🔔 징 치기</button><button data-a="hgReset">처음부터</button><button class="out" data-a="out">돌아가기</button>`}
+function flip(i){if(F.hourDone)return;HG.top[i]=F3.glasses[i].cap-HG.top[i];F3.flipAnim={g:F3.glasses[i].g,t:0};drawHG();msg(`${F3.glasses[i].cap}분 모래시계를 뒤집었어요.`,'⏳')}
+function waitHG(){if(F.hourDone)return;const run=HG.top.filter(x=>x>0);if(!run.length){msg('두 모래시계 모두 다 떨어졌어요. 하나를 뒤집어야 시간이 흘러요.','⏳');return}const d=Math.min(...run);HG.t+=d;HG.top=HG.top.map(x=>Math.max(0,x-d));drawHG();ui.querySelector('.bx b').textContent=`흐른 시간 ${HG.t}분`;
+  const who=F3.glasses.filter((g,i)=>HG.top[i]===0).map(g=>g.cap+'분').join('과 ');msg(`사르르… ${who} 모래시계가 다 떨어졌어요.`,'⏳')}
+function gong(){if(F.hourDone)return;F3.gongAnim=1;if(HG.t===15){F.hourDone=1;done('hour');F3.lidAnim=1;msg('뎅―! 정확히 15분! 천체 시계의 돌 뚜껑이 스르르 열렸어요.','🔔');setTimeout(leave,1400)}else{addPen(WRONG);msg(`뎅… ${HG.t}분에 친 징 소리는 신전에 맞지 않아요. ${WRONG}초 벌점, 모래시계가 처음으로 돌아가요.`,'🔔');hgReset();hgUI()}}
+
+/* ② 천체 시계 */
+let OS;
+function orReset(){OS={pos:OR.start.slice(),used:0};drawOR()}
+function drawOR(){F3.rings.forEach((r,i)=>{r.target=OS.pos[i]/r.n*Math.PI*2})}
+function orUI(){inspect('orr',F3.orr,new THREE.Vector3(0,1.2,1.25),0.8);const left=OR.single-OS.used;ui.innerHTML=`<div class="bx"><b>한 바퀴씩: ${left}번 남음</b>세 별을 모두 금빛 화살표에 모아요</div><button data-a="c1" ${left?'':'disabled'}>손잡이 한 바퀴</button><button data-a="cN">여러 바퀴 한 번에</button><button class="out" data-a="out">돌아가기</button>`}
+function turnOR(k){OS.pos=OS.pos.map((p,i)=>(p+OR.rate[i]*k)%OR.n[i]);F3.crankSpin=(F3.crankSpin||0)+Math.min(k,12)*Math.PI*2;drawOR()}
+function crank1(){if(F.orreryDone||OS.used>=OR.single)return;OS.used++;turnOR(1);orUI();msg(`끼익, 손잡이를 한 바퀴 돌렸어요. (${OS.used}/${OR.single})`,'⚙️');check(false)}
+function crankN(){if(F.orreryDone)return;numpad('⚙️ 여러 바퀴 한 번에','<p class="small">지금 자리에서 손잡이를 몇 바퀴 더 돌릴까요? 세 별이 모두 화살표에 모이지 않으면 톱니가 엉켜 처음 자리로 돌아가요.</p>',3,n=>{turnOR(n);setTimeout(()=>check(true),900)})}
+function check(big){if(OS.pos.every(p=>p===0)){F.orreryDone=1;done('orrery');msg('철컹! 세 별이 금빛 화살표에 나란히 서자 주사위 길의 봉인이 풀렸어요.','✨');setTimeout(leave,1500);return}
+  if(big){addPen(WRONG);msg(`드르륵… 톱니가 엉켰어요! ${WRONG}초 벌점, 별들이 처음 자리로 돌아갔어요.`,'⚙️');orReset();orUI()}}
+
+/* ③ 주사위 */
+let DS;
+function dieReset(){DS={r:DIE.start[0],c:DIE.start[1],T:1,N:5,E:3,busy:false};F3.die.quaternion.identity();F3.dieQ=new THREE.Quaternion();placeDie(true)}
+function placeDie(now){const T=F3.T;F3.dieTo=new THREE.Vector3((DS.c-2)*T,.14+T*.43,(DS.r-2)*T);if(now){F3.die.position.copy(F3.dieTo)}}
+const ROT={N:[1,0,0,-1],S:[1,0,0,1],E:[0,0,1,-1],W:[0,0,1,1]};
+function rollDie(d){if(!F.orreryDone||F.dieDone||DS.busy)return;const nr=DS.r+(d==='N'?-1:d==='S'?1:0),nc=DS.c+(d==='E'?1:d==='W'?-1:0);
+  if(nr<0||nr>4||nc<0||nc>4){msg('바닥 밖으로는 굴릴 수 없어요.','🎲');return}
+  if(DIE.blk.some(([a,b])=>a===nr&&b===nc)){msg('그쪽은 뱀 구멍이에요! 쉭쉭.','🐍');return}
+  const {T,N,E}=DS;let s;if(d==='N')s={T:7-N,N:T,E};if(d==='S')s={T:N,N:7-T,E};if(d==='E')s={T:7-E,N,E:T};if(d==='W')s={T:E,N,E:7-T};
+  Object.assign(DS,s,{r:nr,c:nc});const [x,y,z,g]=ROT[d];F3.dieQ.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(x,y,z),g*Math.PI/2));placeDie();DS.busy=true;setTimeout(()=>DS.busy=false,260);
+  F.dieMoves=(F.dieMoves||0)+1;const el=ui.querySelector('#dieN');if(el)el.textContent=`위를 보는 눈: ${DS.T} · 굴린 횟수 ${F.dieMoves}`;
+  if(nr===DIE.goal[0]&&nc===DIE.goal[1]){if(DS.T===6){F.dieDone=1;done('die');F3.doorOpen=1;msg('쿠웅… 6이 하늘을 보며 금빛 칸에 닿자 돌문이 올라가기 시작했어요!','🎲');setTimeout(leave,1500)}else msg(`금빛 칸에 닿았지만 위를 보는 눈이 ${DS.T}이에요. 6이어야 해요!`,'🎲')}}
+function dieUI(){inspect('die',F3.dp,new THREE.Vector3(0,1.7,1.25));ui.innerHTML=`<div class="bx"><b id="dieN">위를 보는 눈: ${DS.T} · 굴린 횟수 ${F.dieMoves||0}</b>화면 위쪽이 북쪽 · 방향키도 돼요</div><div class="pad"><span></span><button data-a="r:N" aria-label="북쪽(위)으로">▲</button><span></span><button data-a="r:W" aria-label="서쪽(왼쪽)으로">◀</button><button data-a="r:S" aria-label="남쪽(아래)으로">▼</button><button data-a="r:E" aria-label="동쪽(오른쪽)으로">▶</button></div><button data-a="dieReset">처음부터</button><button class="out" data-a="out">돌아가기</button>`}
+
+const DOGTIPS=['모래시계는 기다리는 시간만 셀 수 있대요. 뒤집는 순간이 중요해요!','천체 시계 별들은 서로 다른 빠르기로 돌아요. 하나씩 세어 봐요.','주사위는 마주 보는 눈을 더하면 늘 7이에요.','계산이 복잡하면 메모장을 써 봐요!'];
+function act(o){
+  switch(o){
+    case 'dog':msg(DOGTIPS[(Math.random()*DOGTIPS.length)|0],'🐶');F3.wag=1.2;break;
+    case 'hg':if(F.hourDone){msg('징은 이미 울렸어요.','🔔');break}
+      if(!F.hgRead){F.hgRead=1;open(`<h2>⏳ 모래시계 제단</h2><div class="paper" style="font-size:16px;text-align:start">“두 모래시계를 함께 세운 순간부터 <b>정확히 15분</b>이 되었을 때 징을 울려라. 시간은 모래시계 하나가 다 떨어질 때까지만 기다릴 수 있으며, 뒤집기는 언제든 할 수 있다.”</div>`);mc.querySelector('[data-close]').addEventListener('click',hgUI,{once:true});break}hgUI();break;
+    case 'orr':if(!F.hourDone){msg('천체 시계가 무거운 돌 뚜껑에 덮여 있어요. 징 소리와 관계가 있대요.','⚙️');break}if(F.orreryDone){msg('세 별이 나란히 서 있어요.','✨');break}
+      if(!F.orRead){F.orRead=1;open(`<h2>⚙️ 천체 시계</h2><div class="paper" style="font-size:16px;text-align:start">“손잡이를 돌리면 달, 별, 혜성이 저마다의 빠르기로 돈다. 셋이 모두 <b>금빛 화살표</b> 앞에 서면 봉인이 풀린다. 낡은 손잡이는 <b>한 바퀴씩 열 번</b>만 돌릴 수 있으니, 그다음은 몇 바퀴인지 정해 <b>한 번에</b> 돌려라.”</div>`);mc.querySelector('[data-close]').addEventListener('click',orUI,{once:true});break}orUI();break;
+    case 'dp':if(!F.orreryDone){msg('주사위 길에 봉인이 걸려 주사위가 꿈쩍도 안 해요.','🎲');break}if(F.dieDone){msg('주사위가 금빛 칸에 올라가 있어요.','🎲');break}
+      if(!F.dieRead){F.dieRead=1;open(`<h2>🎲 주사위 길</h2><div class="paper" style="font-size:16px;text-align:start">“주사위는 <b>1이 하늘을 보며</b> 출발한다. 굴려서만 움직일 수 있고, 뱀 구멍은 밟을 수 없다. <b>6이 하늘을 보게</b> 금빛 칸에 닿으면 문이 열린다.”</div>`);mc.querySelector('[data-close]').addEventListener('click',dieUI,{once:true});break}dieUI();break;
+    case 'door':if(!F.dieDone){msg('거대한 돌문이 꿈쩍도 하지 않아요. 가운데 태양 문양이 희미하게 빛나요.','🚪');break}done('door');win();break;
+  }
+}
+
+/* 렌더 */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(mode==='walk')setCam();else if(look){cam.position.lerp(look.p,Math.min(1,dt*6));cam.lookAt(look.t)}
+  if(F3.rings)F3.rings.forEach(r=>{if(r.target!==undefined){let cur=r.g.rotation.y;r.g.rotation.y+=(r.target-cur)*Math.min(1,dt*6)}});
+  if(F3.crankSpin){const s=Math.min(F3.crankSpin,dt*14);F3.crank.rotation.x+=s;F3.crankSpin-=s}
+  if(F3.dieTo){F3.die.position.lerp(F3.dieTo,Math.min(1,dt*12));F3.die.quaternion.slerp(F3.dieQ,Math.min(1,dt*12))}
+  if(F3.lidAnim&&F3.lid.position.y<2.5){F3.lid.position.y+=dt*1.2;F3.lid.material.opacity=1}if(F3.lid&&F3.lid.position.y>=2.5)F3.lid.visible=false;
+  if(F3.doorOpen&&F3.door.position.y<2.7)F3.door.position.y+=dt*.8;
+  if(F3.gongAnim){F3.gongAnim-=dt*1.5;F3.gongD.rotation.z=Math.sin(now/40)*.08*Math.max(0,F3.gongAnim)}
+  if(F3.torches)F3.torches.forEach((l,i)=>l.intensity=.65+Math.sin(now/90+i*2)*.06);
+  if(F3.dog){F3.dog.position.y=Math.abs(Math.sin(now/600))*0.03;F3.wag=Math.max(0,(F3.wag||0)-dt);F3.tail.rotation.z=Math.sin(now/(F3.wag?60:300))*0.5}
+  renderer.render(scene,cam);requestAnimationFrame(loop)}
+
+function reset(){F={};penalty=0;hintLvl={};$('hp').textContent='+0초';$('tm').textContent='00:00';
+  if(F3.die){hgReset();orReset();F3.rings.forEach(r=>r.g.rotation.y=r.target);dieReset();F3.lid.visible=true;F3.lid.position.y=.74;F3.lidAnim=0;F3.door.position.y=0;F3.doorOpen=0}
+  yaw=Math.PI;pitch=-0.12;if(mode!=='walk')leave();drawProg();msg('돌문이 닫혔어요! 화면을 끌어 둘러보고, 장치를 눌러 가까이 가 보세요.','🏜')}
+function win(){const s=elapsed();clearInterval(timer);timer=null;
+  let best=null;try{best=+localStorage.getItem(KEY+'-best')||null;if(!best||s<best)localStorage.setItem(KEY+'-best',s)}catch(e){}
+  try{parent!==window&&parent.postMessage({mongsil:'clear',ep:14,time:s},'*')}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0),rank=used===0&&penalty===0?'🏆 시간의 지배자':used===0?'🥇 사막의 현자':used<=3?'🥈 꼬마 탐험가':'🥉 신전 방문객';
+  $('ovT').textContent='탈출 성공! 🏜';$('ovP').textContent=`돌문 너머로 노을 진 사막이 펼쳐졌어요. 몽실이는 모래 언덕을 데굴데굴 굴러 내려갔답니다. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함) · 등급 ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('탈출 성공!','🎉')}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+window.__m14={get yaw(){return yaw},set yaw(v){yaw=v},set pitch(v){pitch=v},act,cam,get mode(){return mode},flip,waitHG,gong,crank1,turnOR,check,rollDie,get die(){return DS},get hg(){return HG},get os(){return OS}};
+const fontsReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('30px Jua'),document.fonts.load('22px "Gowun Dodum"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+fontsReady.then(()=>{build();resize();reset();$('load').remove();requestAnimationFrame(loop)});
+}
+</script>
+</body>
+</html>

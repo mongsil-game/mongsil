@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 8: 한겨울 장난감 공방</title>
+<meta name="description" content="몽실이 방탈출 8: 한겨울 장난감 공방. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#121a33;--night2:#1b2547;--ink:#fbf4e6;--mut:#c9c0b4;
+  --amber:#ffbf5a;--berry:#e0485a;--pine:#2f8f5b;--snow:#ffffff;--gold:#f6c84c;--panel:#1f2a4f;--panel2:#2a3762;--paper:#fff6e3;--paperInk:#4a3424;
+  --r:18px;--shadow:0 10px 30px #0008;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#2b3b78 0%,transparent 60%),linear-gradient(#0e1530,#121a33 40%,#0d1328);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,sans-serif;font-weight:400}
+.app{max-width:1180px;margin:auto;padding:14px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--berry),#b92c45);display:grid;place-items:center;font:400 26px Jua;box-shadow:var(--shadow)}
+h1{margin:0;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+h1 small{display:block;font:15px "Gowun Dodum";color:var(--mut);margin-top:3px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:4px 12px;text-align:center;font-size:12px;color:var(--mut)}
+.chip b{display:block;font:400 21px/1.1 Jua;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.pen b{color:#ff9aa5}
+button{font:400 17px Jua,sans-serif;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--amber);color:#3a2300;cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button.ghost{background:#ffffff16;color:var(--ink);border:1px solid #ffffff22}
+button.red{background:var(--berry);color:#fff}
+button.green{background:var(--pine);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff10;color:var(--ink);border:1px solid #ffffff1a;border-radius:14px;padding:6px 10px;font-size:16px}
+.tab[aria-current=true]{background:linear-gradient(#ffbf5a,#f2a33a);color:#3a2300;border-color:transparent;box-shadow:0 6px 18px #ffbf5a33}
+.tab .lock{font-size:13px;opacity:.85}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #ffffff1f;background:#0d1328}
+#room{display:block;width:100%;height:auto}
+#room [data-o]{cursor:pointer;transition:filter .15s}
+#room [data-o]:hover{filter:brightness(1.15) drop-shadow(0 0 8px #ffe2a8aa)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),540px,0)}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.bubble{position:absolute;max-width:300px;background:var(--paper);color:var(--paperInk);border-radius:16px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow);pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:28px;border:10px solid transparent;border-top-color:var(--paper);border-bottom:0}
+.bubble[hidden]{display:none}
+#msg{margin-top:10px;background:var(--panel);border:1px solid #ffffff14;border-radius:16px;padding:12px 16px;min-height:52px;display:flex;gap:10px;align-items:flex-start}
+#msg .ic{font-size:20px;line-height:1.3}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid #ffffff14;border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--amber);display:flex;justify-content:space-between;align-items:center}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:8px}
+.slot{aspect-ratio:1;min-height:0;padding:6px;border-radius:14px;background:#ffffff10;border:2px solid transparent;display:grid;place-items:center}
+.slot svg{width:100%;height:100%}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#f6c84c26;box-shadow:0 0 0 3px #f6c84c33}
+.slot.empty{border:2px dashed #ffffff1f;background:transparent;cursor:default}
+.itemname{font-size:13px;color:var(--mut);margin-top:6px;min-height:20px}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.prog li{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.prog li .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:12px}
+.prog li.done{color:var(--ink)}
+.prog li.done .dot{background:var(--pine);color:#fff}
+textarea{width:100%;min-height:120px;resize:vertical;background:#0f1631;color:var(--ink);border:1px solid #ffffff22;border-radius:12px;padding:10px;font:15px/1.5 "Gowun Dodum",sans-serif}
+#modal,#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060a18cc;backdrop-filter:blur(3px);padding:14px;z-index:20}
+#modal[hidden],#ov[hidden]{display:none}
+.mcard{background:linear-gradient(#24305a,#1d2749);border:1px solid #ffffff22;border-radius:22px;padding:20px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:var(--shadow);animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.mcard h2{margin:0;font-size:26px;color:var(--amber)}
+.mcard p{margin:0}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:14px;padding:14px 18px;text-align:start;width:100%;box-shadow:inset 0 0 0 2px #e9d8b8}
+.paper ol{margin:6px 0 0;padding-inline-start:22px}
+.small{font-size:14px;color:var(--mut)}
+.paper .small,.paper.small{color:#6b5440}
+body:not(.kbd) #room [data-o]:focus{outline:none}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff18;color:var(--ink);border-radius:16px}
+.screen{font:400 34px Jua;letter-spacing:.35em;background:#0b1027;border-radius:12px;padding:4px 20px;min-width:190px;color:var(--amber);box-shadow:inset 0 0 0 2px #ffffff1a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.kk{display:grid;grid-template-columns:repeat(4,64px);gap:0;background:#f3dfb8;border-radius:12px;padding:6px}
+.kk button{width:64px;height:64px;min-height:0;border-radius:0;background:#fff3dc;color:#4a3424;font-size:26px;position:relative;padding:0;border:1px solid #e1c79a}
+.kk button .lab{position:absolute;top:2px;left:4px;font:13px Jua;color:#b2462f}
+.kk button .star{position:absolute;bottom:1px;right:4px;font-size:13px;color:#d79a12}
+.soko{display:grid;gap:2px;background:#3d2c22;padding:6px;border-radius:12px;touch-action:none}
+.soko div{width:clamp(28px,calc((100vw - 130px) / 8),44px);height:clamp(28px,calc((100vw - 130px) / 8),44px);border-radius:6px;display:grid;place-items:center;font-size:28px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.pad button{padding:0;font-size:22px;border-radius:14px;background:#ffffff18;color:var(--ink)}
+.levers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.lever{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lever button{width:64px;height:96px;border-radius:18px;background:#2a3762;color:var(--ink);font-size:30px;padding:0;border:2px solid #ffffff22}
+.lever button[aria-pressed=true]{background:#5a3a18;border-color:var(--amber)}
+.stalls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.stalls button{height:110px;border-radius:16px 16px 8px 8px;background:#6b4426;color:#fff3dc;font-size:26px;border:3px solid #8a5a33}
+.tree svg{max-width:340px}
+.blink{animation:bl 1.1s steps(2,end) infinite}
+@keyframes bl{50%{opacity:.08}}
+.logic{width:100%;overflow-x:auto}
+.logic table{border-collapse:collapse;margin:auto;font-size:13px}
+.logic th,.logic td{border:1px solid #ffffff2a;padding:0;min-width:34px;height:32px}
+.logic th{padding:2px 6px;font-weight:400;color:var(--mut)}
+.logic td button{width:100%;height:32px;min-height:0;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:16px}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:14px;background:#ffffff12;color:var(--ink);display:flex;justify-content:space-between}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.mong{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.eye{animation:blinkEye 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blinkEye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+footer{color:var(--mut);font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.snow,.mong,.eye,.glow,.blink{animation:none!important}.snow{display:none}.mcard,.fade{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="badge" aria-hidden="true">8</div>
+    <h1>몽실이 방탈출 8: 한겨울 장난감 공방<small>시리즈 최고 난이도 · 단서가 사슬처럼 이어져요</small></h1>
+  </div>
+  <div class="hud">
+    <div class="chip">시간<b id="tm">00:00</b></div>
+    <div class="chip pen">벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">💡 힌트</button>
+  </div>
+</header>
+
+<div class="layout">
+<section class="stagewrap">
+  <nav class="tabs" aria-label="방 이동">
+    <button class="tab" data-room="0">🔨 작업실</button>
+    <button class="tab" data-room="1">🎁 포장실</button>
+    <button class="tab" data-room="2">🚂 기차역 <span class="lock" id="lock2">🔒</span></button>
+  </nav>
+  <div class="stage">
+    <svg id="room" viewBox="0 0 800 500" role="img" aria-label="장난감 공방">
+      <defs>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a33"/><stop offset="1" stop-color="#4e3424"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f52"/><stop offset="1" stop-color="#2c2443"/></linearGradient>
+        <linearGradient id="wall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22385a"/><stop offset="1" stop-color="#1a2b47"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset="1" stop-color="#26407a"/></linearGradient>
+        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd58a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
+        <pattern id="planks" width="120" height="40" patternUnits="userSpaceOnUse"><rect width="120" height="40" fill="#5a3c2a"/><path d="M0 39.5H120M60 0V40" stroke="#4a3122" stroke-width="2"/></pattern>
+      </defs>
+      <!-- 공통 바닥 -->
+      <rect width="800" height="500" fill="url(#wall)" id="bgWall"/>
+      <rect y="398" width="800" height="102" fill="url(#planks)"/>
+      <rect y="394" width="800" height="8" fill="#8a5a3b"/>
+
+      <!-- ========== 작업실 ========== -->
+      <g id="r0">
+        <g data-o="window" tabindex="0" aria-label="창문">
+          <rect x="40" y="50" width="170" height="140" rx="16" fill="#6e4a33" filter="url(#soft)"/>
+          <rect x="52" y="62" width="146" height="116" rx="10" fill="url(#sky)"/>
+          <circle cx="166" cy="92" r="16" fill="#fff4cf"/><circle cx="174" cy="86" r="14" fill="#26407a"/>
+          <path d="M52 160 q40 -26 72 -4 q34 -22 74 0 V178 H52Z" fill="#eef3ff"/>
+          <path d="M125 62 V178 M52 120 H198" stroke="#6e4a33" stroke-width="6"/>
+          <g fill="#fff" opacity=".9"><circle cx="70" cy="80" r="2"/><circle cx="96" cy="100" r="1.6"/><circle cx="150" cy="130" r="2"/><circle cx="84" cy="138" r="1.5"/></g>
+        </g>
+        <g data-o="lampA" tabindex="0" aria-label="벽등">
+          <circle cx="300" cy="96" r="80" fill="url(#lamp)" class="glow"/>
+          <path d="M288 70 h24 l8 30 h-40Z" fill="#ffbf5a"/><rect x="296" y="100" width="8" height="12" fill="#6e4a33"/>
+        </g>
+        <g data-o="shelf" tabindex="0" aria-label="책장과 동화책">
+          <rect x="250" y="150" width="180" height="16" rx="4" fill="#7a5238" filter="url(#soft)"/>
+          <rect x="262" y="106" width="20" height="44" rx="3" fill="#e0485a"/><rect x="284" y="112" width="16" height="38" rx="3" fill="#2f8f5b"/><rect x="302" y="102" width="22" height="48" rx="3" fill="#f6c84c"/>
+          <rect x="330" y="116" width="54" height="34" rx="4" fill="#fff6e3" transform="rotate(-6 357 133)"/><text x="357" y="138" text-anchor="middle" font-family="Jua" font-size="11" fill="#4a3424" transform="rotate(-6 357 133)">동화책</text>
+          <circle cx="408" cy="138" r="12" fill="#c9a26b"/><circle cx="403" cy="132" r="4" fill="#c9a26b"/><circle cx="413" cy="132" r="4" fill="#c9a26b"/>
+        </g>
+        <g data-o="tray" tabindex="0" aria-label="쿠키 판">
+          <rect x="230" y="300" width="250" height="20" rx="6" fill="#7a5238" filter="url(#soft)"/>
+          <rect x="250" y="320" width="16" height="78" fill="#5a3c2a"/><rect x="444" y="320" width="16" height="78" fill="#5a3c2a"/>
+          <rect x="280" y="262" width="150" height="40" rx="8" fill="#c8cdd8"/>
+          <g fill="#d99b55"><circle cx="300" cy="282" r="11"/><circle cx="330" cy="282" r="11"/><circle cx="360" cy="282" r="11"/><circle cx="390" cy="282" r="11"/></g>
+          <g fill="#7a4a22"><circle cx="297" cy="279" r="2"/><circle cx="333" cy="285" r="2"/><circle cx="358" cy="279" r="2"/><circle cx="393" cy="284" r="2"/></g>
+          <text x="355" y="256" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd58a">쿠키 판</text>
+        </g>
+        <g data-o="exitDoor" tabindex="0" aria-label="공방 정문">
+          <rect x="540" y="120" width="170" height="276" rx="20" fill="#7d2534" filter="url(#soft)"/>
+          <rect x="552" y="132" width="146" height="264" rx="14" fill="#a3324a"/>
+          <rect x="617" y="132" width="16" height="264" fill="#f6c84c"/><rect x="552" y="246" width="146" height="16" fill="#f6c84c"/>
+          <path d="M625 254 q-40 -40 -14 -46 q14 0 14 30 q0 -30 14 -30 q26 6 -14 46Z" fill="#f6c84c"/>
+          <rect x="664" y="290" width="26" height="36" rx="6" fill="#121a33"/><g fill="#ffbf5a"><rect x="669" y="296" width="6" height="5"/><rect x="679" y="296" width="6" height="5"/><rect x="669" y="306" width="6" height="5"/><rect x="679" y="306" width="6" height="5"/></g>
+          <text x="625" y="116" text-anchor="middle" font-family="Jua" font-size="15" fill="#ffd58a">EXIT</text>
+          <rect id="exitGlow" x="552" y="132" width="146" height="264" rx="14" fill="#fff6c8" opacity="0"/>
+        </g>
+        <g data-o="stationDoor" tabindex="0" aria-label="기차역으로 가는 문">
+          <path d="M730 396 V200 a35 35 0 0 1 70 0 V396Z" fill="#2a4a3a"/>
+          <text x="765" y="250" text-anchor="middle" font-size="26">🚂</text>
+          <rect x="752" y="290" width="26" height="34" rx="6" fill="#121a33"/><g fill="#ffbf5a"><rect x="757" y="296" width="6" height="5"/><rect x="767" y="296" width="6" height="5"/><rect x="757" y="306" width="6" height="5"/><rect x="767" y="306" width="6" height="5"/></g>
+          <rect id="stationOpen" x="730" y="200" width="70" height="196" fill="#0b1027" opacity="0"/>
+        </g>
+      </g>
+
+      <!-- ========== 포장실 ========== -->
+      <g id="r1" style="display:none">
+        <rect width="800" height="394" fill="url(#wall2)"/>
+        <g data-o="tree" tabindex="0" aria-label="크리스마스트리">
+          <rect x="138" y="352" width="34" height="42" fill="#6e4a33"/>
+          <path d="M155 70 L250 352 H60Z" fill="#2f8f5b" filter="url(#soft)"/>
+          <path d="M155 70 L215 250 H95Z" fill="#37a066"/>
+          <path d="M155 52 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f6c84c"/>
+          <g id="treeBulbs"></g>
+        </g>
+        <g data-o="machine" tabindex="0" aria-label="선물 포장 기계">
+          <rect x="320" y="160" width="230" height="236" rx="22" fill="#e0485a" filter="url(#soft)"/>
+          <rect x="342" y="184" width="186" height="110" rx="12" fill="#121a33"/>
+          <g fill="#f6c84c"><rect x="362" y="210" width="34" height="34" rx="4"/><rect x="418" y="210" width="34" height="34" rx="4"/><rect x="474" y="210" width="34" height="34" rx="4"/></g>
+          <g stroke="#e0485a" stroke-width="5"><path d="M379 210 V244 M362 227 H396 M435 210 V244 M418 227 H452 M491 210 V244 M474 227 H508"/></g>
+          <circle cx="370" cy="330" r="16" fill="#2f8f5b"/><circle cx="420" cy="330" r="16" fill="#f6c84c"/><rect x="460" y="316" width="62" height="30" rx="8" fill="#121a33"/>
+          <text x="491" y="336" text-anchor="middle" font-family="Jua" font-size="12" fill="#ffbf5a" id="machineLbl">정지</text>
+          <text x="435" y="150" text-anchor="middle" font-family="Jua" font-size="15" fill="#ffd58a">선물 포장 기계</text>
+        </g>
+        <g data-o="elfMemo" tabindex="0" aria-label="벽에 붙은 요정 메모">
+          <rect x="600" y="80" width="130" height="110" rx="6" fill="#fff6e3" transform="rotate(4 665 135)" filter="url(#soft)"/>
+          <circle cx="665" cy="84" r="6" fill="#e0485a"/>
+          <g stroke="#c8b08a" stroke-width="3" transform="rotate(4 665 135)"><path d="M616 110 h96 M616 130 h80 M616 150 h96 M616 170 h60"/></g>
+        </g>
+        <g data-o="gifts" tabindex="0" aria-label="쌓인 선물 상자">
+          <rect x="600" y="300" width="90" height="94" rx="8" fill="#2f8f5b"/><rect x="638" y="300" width="14" height="94" fill="#f6c84c"/>
+          <rect x="690" y="330" width="70" height="64" rx="8" fill="#5a6fd0"/><rect x="718" y="330" width="14" height="64" fill="#fff6e3"/>
+          <rect x="620" y="250" width="60" height="50" rx="8" fill="#e0485a"/><rect x="644" y="250" width="12" height="50" fill="#fff6e3"/>
+        </g>
+      </g>
+
+      <!-- ========== 기차역 ========== -->
+      <g id="r2" style="display:none">
+        <rect width="800" height="394" fill="#1d3a3a"/>
+        <rect x="0" y="0" width="800" height="70" fill="#163030"/>
+        <g data-o="map" tabindex="0" aria-label="노선도">
+          <rect x="30" y="80" width="360" height="176" rx="14" fill="#0f2222" stroke="#ffbf5a" stroke-width="3" filter="url(#soft)"/>
+          <text x="210" y="104" text-anchor="middle" font-family="Jua" font-size="15" fill="#ffd58a">눈꽃 철도 노선도</text>
+          <g transform="translate(0 -24)"><g stroke="#cfe7e2" stroke-width="4" fill="none" stroke-linecap="round"><path d="M60 200 h40 M100 200 l40 -50 h40 l40 50 M100 200 l40 50 h40 l40 -50 M220 200 l30 -40 h40 l30 40 M220 200 l30 40 h40 l30 -40 M320 200 h40"/></g>
+          <g fill="#eef3ff"><circle cx="100" cy="200" r="10"/><circle cx="220" cy="200" r="10"/><circle cx="320" cy="200" r="10"/></g></g>
+          <text x="210" y="246" text-anchor="middle" font-family="Gowun Dodum" font-size="12" fill="#cfe7e2">갈림길이 눈에 덮여 보이지 않아요</text>
+        </g>
+        <g data-o="levers" tabindex="0" aria-label="레버 판">
+          <rect x="420" y="96" width="170" height="150" rx="14" fill="#3a2a1a" filter="url(#soft)"/>
+          <g id="leverIcons"></g>
+          <text x="505" y="236" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd58a">레버 판</text>
+        </g>
+        <g data-o="clipboard" tabindex="0" aria-label="정비 기록판">
+          <rect x="620" y="86" width="140" height="170" rx="10" fill="#c9a26b" filter="url(#soft)"/>
+          <rect x="632" y="104" width="116" height="140" fill="#fff6e3"/><rect x="668" y="80" width="44" height="16" rx="4" fill="#7a5238"/>
+          <g stroke="#c8b08a" stroke-width="3"><path d="M642 126 h96 M642 146 h80 M642 166 h96 M642 186 h70 M642 206 h90"/></g>
+        </g>
+        <g data-o="train" tabindex="0" aria-label="장난감 기차" transform="translate(0 40)">
+          <rect x="20" y="300" width="400" height="10" fill="#8a8a8a"/><rect x="20" y="318" width="400" height="6" fill="#6a6a6a"/>
+          <g id="trainBody" filter="url(#soft)">
+            <rect x="60" y="250" width="110" height="60" rx="12" fill="#e0485a"/><rect x="150" y="226" width="50" height="84" rx="10" fill="#c23a4c"/>
+            <rect x="160" y="236" width="30" height="24" rx="4" fill="#bfe3ff"/><rect x="74" y="236" width="20" height="18" fill="#3a2a1a"/>
+            <circle cx="90" cy="312" r="14" fill="#2b2b2b"/><circle cx="140" cy="312" r="14" fill="#2b2b2b"/><circle cx="182" cy="312" r="14" fill="#2b2b2b"/>
+            <rect x="210" y="262" width="90" height="48" rx="10" fill="#2f8f5b"/><circle cx="232" cy="312" r="12" fill="#2b2b2b"/><circle cx="278" cy="312" r="12" fill="#2b2b2b"/>
+            <circle cx="116" cy="278" r="9" fill="#f6c84c"/><rect x="113" y="276" width="6" height="12" fill="#3a2a1a" id="keyhole"/>
+          </g>
+        </g>
+        <g data-o="stalls" tabindex="0" aria-label="순록 마구간 다섯 칸">
+          <rect x="450" y="276" width="330" height="120" rx="10" fill="#5a3c2a" filter="url(#soft)"/>
+          <g fill="#3a2a1a"><rect x="462" y="292" width="54" height="100" rx="6"/><rect x="526" y="292" width="54" height="100" rx="6"/><rect x="590" y="292" width="54" height="100" rx="6"/><rect x="654" y="292" width="54" height="100" rx="6"/><rect x="718" y="292" width="54" height="100" rx="6"/></g>
+          <g font-family="Jua" font-size="18" fill="#ffd58a" text-anchor="middle"><text x="489" y="318">1</text><text x="553" y="318">2</text><text x="617" y="318">3</text><text x="681" y="318">4</text><text x="745" y="318">5</text></g>
+          <g fill="#a87b4f"><path d="M480 350 l-6 -14 M498 350 l6 -14 M544 350 l-6 -14 M562 350 l6 -14 M608 350 l-6 -14 M626 350 l6 -14 M672 350 l-6 -14 M690 350 l6 -14 M736 350 l-6 -14 M754 350 l6 -14" stroke="#a87b4f" stroke-width="4"/></g>
+          <text x="615" y="270" text-anchor="middle" font-family="Jua" font-size="14" fill="#ffd58a">순록 마구간</text>
+        </g>
+        <g data-o="poem" tabindex="0" aria-label="역 안내판">
+          <rect x="420" y="20" width="250" height="40" rx="8" fill="#ffbf5a"/>
+          <text x="545" y="46" text-anchor="middle" font-family="Jua" font-size="16" fill="#3a2300">🔔 오늘의 운행 안내</text>
+        </g>
+        <g data-o="logbook" tabindex="0" aria-label="어제 운행 일지">
+          <rect x="30" y="18" width="150" height="44" rx="8" fill="#fff6e3"/>
+          <text x="105" y="46" text-anchor="middle" font-family="Jua" font-size="15" fill="#4a3424">📒 어제 운행 일지</text>
+        </g>
+      </g>
+
+      <!-- 몽실이 -->
+      <defs>
+        <g id="mongsil">
+          <g class="mong">
+            <ellipse cx="0" cy="58" rx="46" ry="8" fill="#0006"/>
+            <path d="M28 30 q22 -4 18 -24" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <ellipse cx="0" cy="34" rx="36" ry="26" fill="#fff" stroke="#e1d9cf" stroke-width="2"/>
+            <circle cx="6" cy="-4" r="28" fill="#fff" stroke="#e1d9cf" stroke-width="2"/>
+            <ellipse cx="-18" cy="-18" rx="11" ry="16" fill="#c08a58" transform="rotate(-22 -18 -18)"/>
+            <path d="M-22 -22 q28 -40 56 0Z" fill="#e0485a"/><rect x="-24" y="-24" width="60" height="9" rx="4" fill="#fff6e3"/><circle cx="6" cy="-50" r="7" fill="#fff6e3"/>
+            <ellipse cx="-4" cy="-2" rx="10" ry="9" fill="#e2b07e"/>
+            <g class="eye"><circle cx="-4" cy="-2" r="4.6" fill="#1a1426"/><circle cx="16" cy="-2" r="4.6" fill="#1a1426"/></g>
+            <circle cx="-2.5" cy="-3.5" r="1.6" fill="#fff"/><circle cx="17.5" cy="-3.5" r="1.6" fill="#fff"/>
+            <ellipse cx="7" cy="10" rx="5.5" ry="4" fill="#ff8fa0"/>
+            <ellipse cx="-12" cy="8" rx="5" ry="3" fill="#ffb3c0" opacity=".7"/><ellipse cx="26" cy="8" rx="5" ry="3" fill="#ffb3c0" opacity=".7"/>
+            <path d="M-26 18 q30 14 60 0 l-4 12 q-26 10 -52 0Z" fill="#2f8f5b"/><rect x="18" y="22" width="12" height="26" rx="5" fill="#2f8f5b"/>
+            <g fill="#fff" stroke="#e1d9cf" stroke-width="2"><ellipse cx="-16" cy="56" rx="10" ry="7"/><ellipse cx="16" cy="56" rx="10" ry="7"/></g>
+          </g>
+        </g>
+      </defs>
+      <use id="dogUse" href="#mongsil" x="110" y="330" data-o="dog" tabindex="0" aria-label="몽실이"/>
+    </svg>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" hidden></div>
+  </div>
+  <div id="msg" aria-live="polite"><span class="ic">❄️</span><span id="msgT">공방에 불이 꺼지고 문이 잠겼어요!</span></div>
+</section>
+
+<aside>
+  <div class="card">
+    <h3>🎒 가방 <span class="small" id="selName"></span></h3>
+    <div class="inv" id="inv"></div>
+    <div class="itemname" id="itemHint">아이템을 눌러 고르거나 읽어요.</div>
+  </div>
+  <div class="card">
+    <h3>⭐ 진행도 <span class="small" id="progN">0/6</span></h3>
+    <ul class="prog" id="prog"></ul>
+  </div>
+  <div class="card">
+    <h3>📝 메모장</h3>
+    <textarea id="memo" aria-label="메모장" placeholder="알아낸 숫자와 단서를 적어 두세요."></textarea>
+  </div>
+</aside>
+</div>
+<footer>키보드: ← → 로 방 이동 · 선물 포장기에서는 방향키로 몽실이를 움직여요 · Esc로 창 닫기</footer>
+</div>
+
+<div id="modal" hidden><div class="mcard" id="mc" role="dialog" aria-modal="true"></div></div>
+<div id="ov">
+  <div class="mcard">
+    <h2 id="ovT">한겨울 장난감 공방</h2>
+    <svg viewBox="-60 -70 120 140" width="120" height="140" aria-hidden="true"><use href="#mongsil"/></svg>
+    <p id="ovP">크리스마스 전날 밤, 털모자를 쓴 몽실이가 장난감 공방을 구경하다 그만 갇혀 버렸어요! 공방장 요정은 퍼즐을 좋아해서 모든 문을 단서의 사슬로 잠가 두었대요. 이번 편은 퍼즐 여섯 개가 서로 이어져 있고, 시리즈에서 가장 어려워요.</p>
+    <div class="paper small" style="text-align:start">힌트는 퍼즐마다 두 단계, 한 번에 <b>120초</b> 벌점 · 틀린 비밀번호 <b>30초</b> · 잘못 연 마구간 <b>60초</b> · 기차는 두 번까지 무료, 이후 한 번에 <b>30초</b></div>
+    <button id="go">공방 탐험 시작 ❄️</button>
+  </div>
+</div>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'8편',icon:'🎄',title:'한겨울 장난감 공방'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep8`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ROOMS=['작업실','포장실','기차역'];
+let F,inv,sel,t0,timer,penalty,hintLvl,room,levers,runs,soko,kk,grid;
+
+/* ---------------- 공통 ---------------- */
+function msg(t,ic){$('msgT').textContent=t;$('msg').querySelector('.ic').textContent=ic||'❄️'}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+const modal=$('modal'),mc=$('mc');
+function open(html,noClose){mc.innerHTML=html+(noClose?'':'<button class="ghost" data-close>닫기</button>');modal.hidden=false;const f=mc.querySelector('button,[tabindex]');f&&f.focus()}
+function close(){modal.hidden=true;onClose&&onClose();onClose=null}
+let onClose=null;
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+let bubT;
+function say(t){const b=$('bubble');b.textContent=t;b.hidden=false;const pos=room===0?[10,52]:[56,30];b.style.left=pos[0]+'%';b.style.top=pos[1]+'%';clearTimeout(bubT);bubT=setTimeout(()=>b.hidden=true,4200)}
+
+addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('kbd')});addEventListener('pointerdown',()=>document.body.classList.remove('kbd'));
+/* 눈 내리기 */
+(function(){const s=$('snow');let h='';for(let i=0;i<46;i++){const sz=2+Math.random()*5;h+=`<i style="left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.35+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:${-Math.random()*12}s;--dx:${-30+Math.random()*60}px"></i>`}s.innerHTML=h})();
+
+/* ---------------- 아이템 ---------------- */
+const ITEMS={
+  key:{n:'기차 열쇠',read:false,svg:'<svg viewBox="0 0 40 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#f6c84c" stroke-width="4"/><path d="M20 20 H36 M30 20 V27 M35 20 V25" stroke="#f6c84c" stroke-width="4"/></svg>'},
+  note:{n:'요정의 쪽지',read:true,svg:'<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="30" rx="3" fill="#fff6e3" transform="rotate(-6 20 20)"/><path d="M12 14h16M12 20h14M12 26h16" stroke="#c8b08a" stroke-width="2.5" transform="rotate(-6 20 20)"/></svg>'},
+  letter:{n:'순록 편지',read:true,svg:'<svg viewBox="0 0 40 40"><rect x="5" y="10" width="30" height="21" rx="3" fill="#fff6e3"/><path d="M5 11 L20 23 L35 11" fill="none" stroke="#e0485a" stroke-width="2.5"/><circle cx="20" cy="24" r="3.5" fill="#e0485a"/></svg>'},
+  switch:{n:'트리 스위치',read:false,svg:'<svg viewBox="0 0 40 40"><rect x="9" y="6" width="22" height="28" rx="6" fill="#2f8f5b"/><rect x="15" y="11" width="10" height="12" rx="3" fill="#f6c84c"/><path d="M20 34 q0 4 6 4" stroke="#ccc" stroke-width="2" fill="none"/></svg>'}
+};
+function drawInv(){
+  const s=[0,1,2,3].map(i=>{const k=inv[i];if(!k)return '<span class="slot empty" aria-hidden="true"></span>';
+    return `<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`}).join('');
+  $('inv').innerHTML=s;$('selName').textContent=sel?ITEMS[sel].n+' 고름':'';
+}
+function give(k){if(!inv.includes(k))inv.push(k);drawInv()}
+function take(k){inv=inv.filter(x=>x!==k);if(sel===k)sel=null;drawInv()}
+$('inv').addEventListener('click',e=>{const b=e.target.closest('.slot[data-i]');if(!b)return;const k=b.dataset.i;
+  if(ITEMS[k].read){readItem(k);return}
+  sel=sel===k?null:k;drawInv();$('itemHint').textContent=sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.'});
+
+/* ---------------- 진행도 ---------------- */
+const STEPS=[['kk','쿠키 판의 숫자 읽기'],['soko','선물 포장 기계 돌리기'],['cipher','동화책 암호 풀기'],['train','기차를 장난감 가게로'],['reindeer','금방울 순록 찾기'],['tree','트리 전구 세기']];
+function drawProg(){const d=STEPS.filter(([k])=>F[k+'Done']).length;$('progN').textContent=d+'/6';
+  $('prog').innerHTML=STEPS.map(([k,t],i)=>`<li class="${F[k+'Done']?'done':''}"><span class="dot">${F[k+'Done']?'✓':i+1}</span>${F[k+'Done']?t:'???'}</li>`).join('')}
+function done(k){if(!F[k+'Done']){F[k+'Done']=1;drawProg()}}
+
+/* ---------------- 키패드 ---------------- */
+function keypad(title,desc,ans,len,onOk){
+  let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${'_'.repeat(len)}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:var(--amber);color:#3a2300">확인</button></div><p class="small">틀리면 30초 벌점</p>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<len)return;if(entry===ans){close();onOk();return}addPen(30);shake();msg('삐빅! 비밀번호가 틀렸어요. 30초 벌점.','🔒');entry=''}
+    else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')});
+}
+
+/* ---------------- 퍼즐 1: 쿠키 판 (켄켄) ---------------- */
+const KK=[[[[0,0],[0,1]],'−',1],[[[0,2],[0,3],[1,2]],'+',8],[[[1,0],[1,1],[2,0]],'×',12],[[[1,3],[2,3]],'÷',2],[[[2,1],[2,2]],'×',6],[[[3,0],[3,1]],'÷',2],[[[3,2],[3,3]],'−',2]];
+const STARS=[[0,3],[1,1],[2,0],[3,2]];
+const cageOf=(r,c)=>KK.findIndex(([cells])=>cells.some(([a,b])=>a===r&&b===c));
+function kkUI(){
+  const render=()=>{let h='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const ci=cageOf(r,c),cells=KK[ci][0];
+      const first=cells.reduce((m,x)=>x[0]<m[0]||(x[0]===m[0]&&x[1]<m[1])?x:m);
+      const bd=[[-1,0,'Top'],[1,0,'Bottom'],[0,-1,'Left'],[0,1,'Right']].map(([dr,dc,s])=>cageOf(r+dr,c+dc)!==ci?`border-${s.toLowerCase()}:3px solid #7a4a22;`:'').join('');
+      const isStar=STARS.some(([a,b])=>a===r&&b===c);
+      h+=`<button data-c="${r},${c}" style="${bd}" aria-label="${r+1}행 ${c+1}열 ${kk[r][c]||'빈칸'}">${first[0]===r&&first[1]===c?`<span class="lab">${KK[ci][2]}${KK[ci][1]}</span>`:''}${kk[r][c]||''}${isStar?'<span class="star">★</span>':''}</button>`}
+    $('kkg').innerHTML=h};
+  open(`<h2>🍪 쿠키 판</h2><div class="paper small">“가로줄과 세로줄마다 1, 2, 3, 4가 한 번씩. 굵은 선으로 묶인 칸의 숫자들은 왼쪽 위에 적힌 대로 계산돼요. (예: <b>8+</b> → 더하면 8, <b>2÷</b> → 큰 수를 작은 수로 나누면 2)<br><b>★ 칸의 숫자를 위에서 아래로</b> 읽으면 기차역 문이 열린답니다.” — 공방장</div>
+  <div class="kk" id="kkg"></div><p class="small">칸을 누를 때마다 1→2→3→4→빈칸. 메모용이라 정답 확인은 안 해 줘요.</p>`);
+  render();$('kkg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [r,c]=b.dataset.c.split(',').map(Number);kk[r][c]=(kk[r][c]+1)%5;render();const f=$('kkg').querySelector(`[data-c="${r},${c}"]`);f&&f.focus()});
+}
+
+/* ---------------- 퍼즐 2: 선물 포장 기계 (소코반) ---------------- */
+const LEVEL=["########","#..#...#","#.$..$.#","#..##..#","#o.@$.o#","#..o...#","########"];
+function sokoReset(){const s={w:new Set(),g:new Set(),b:new Set(),p:null,hist:[],moves:0};
+  LEVEL.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=r+','+c;if(ch==='#')s.w.add(k);if('$*'.includes(ch))s.b.add(k);if('o*+'.includes(ch))s.g.add(k);if('@+'.includes(ch))s.p=[r,c]}));soko=s}
+function sokoMove(dr,dc){const s=soko;const [r,c]=s.p,n=[r+dr,c+dc],nk=n.join(',');if(s.w.has(nk))return;
+  if(s.b.has(nk)){const b2=[n[0]+dr,n[1]+dc].join(',');if(s.w.has(b2)||s.b.has(b2))return;s.hist.push({p:s.p,b:new Set(s.b)});s.b.delete(nk);s.b.add(b2)}else s.hist.push({p:s.p,b:new Set(s.b)});
+  s.p=n;s.moves++;sokoDraw();if([...s.b].every(k=>s.g.has(k)))sokoWin()}
+function sokoDraw(){const g=$('sk');if(!g)return;let h='';LEVEL.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=r+','+c;let bg='#5a4232',t='';
+    if(soko.w.has(k)){bg='#2a1d16'}else if(soko.g.has(k)){bg='#6d4f3b';t='<span style="font-size:18px;opacity:.8">🎀</span>'}
+    if(soko.b.has(k)){t=soko.g.has(k)?'🎁':'📦';bg=soko.g.has(k)?'#2f8f5b':bg}
+    if(soko.p[0]===r&&soko.p[1]===c)t='🐶';h+=`<div style="background:${bg}">${t}</div>`}));
+  g.style.gridTemplateColumns=`repeat(${LEVEL[0].length},auto)`;g.innerHTML=h;$('skm').textContent=`움직인 횟수 ${soko.moves}`}
+function sokoUI(){
+  if(F.sokoDone){msg('포장 기계가 기분 좋게 윙윙 돌아가고 있어요.','🎁');return}
+  open(`<h2>🎁 선물 포장 기계</h2><p class="small">몽실이(🐶)로 상자(📦)를 밀어 리본 자리(🎀) 세 곳에 모두 올리면 기계가 돌아가요. 상자는 <b>밀 수만 있고 당길 수 없어요.</b> 구석에 박히면 되돌리기!</p>
+  <div class="soko" id="sk"></div><p class="small" id="skm"></p>
+  <div class="row"><div class="pad"><span></span><button data-d="u" aria-label="위">▲</button><span></span><button data-d="l" aria-label="왼쪽">◀</button><button data-d="d" aria-label="아래">▼</button><button data-d="r" aria-label="오른쪽">▶</button></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><button class="ghost" id="skU">↶ 한 칸 되돌리기</button><button class="ghost" id="skR">처음부터</button></div></div>`);
+  sokoDraw();
+  mc.querySelector('.pad').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;sokoMove(...{u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]}[d])});
+  $('skU').addEventListener('click',()=>{const h=soko.hist.pop();if(h){soko.p=h.p;soko.b=h.b;soko.moves++;sokoDraw()}});
+  $('skR').addEventListener('click',()=>{sokoReset();sokoDraw()});
+}
+addEventListener('keydown',e=>{if(!modal.hidden&&$('sk')){const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(m){e.preventDefault();sokoMove(...m)}}});
+function sokoWin(){F.sokoDone=1;done('soko');$('machineLbl').textContent='완료!';setTimeout(()=>{close();give('key');give('note');msg('딩동! 포장 기계에서 기차 열쇠와 접힌 쪽지가 툭 떨어졌어요.','🎁')},700)}
+
+/* ---------------- 퍼즐 3: 동화책 암호 ---------------- */
+const STORY=['옛날 옛적 꽁꽁 언 마을에 눈사람이 살았어요.','눈사람은 매일 밤 트리에서 빛나는 별을 바라봤지요.','어느 날 바람이 불어 별 하나가 꺼진 채 떨어졌어요.','눈사람은 떨어진 전구를 주워 들고 길을 나섰어요.','골목마다 줄마다 반짝이는 불빛이 가득했어요.','꼭대기 위부터 아래까지 요정들이 노래했지요.','요정이 말했어요. 하나 둘 셋, 천천히 세어라!','그날 밤 마을은 다시 환하게 빛났답니다.'];
+function storyUI(){open(`<h2>📖 동화책 「눈사람의 별」</h2><div class="paper" style="font-size:17px;line-height:1.9">${STORY.map(s=>`<div>${s}</div>`).join('')}</div><p class="small">책 맨 뒤에 연필 자국: “쪽지의 숫자는 <b>줄-낱말</b>이야.”</p>`)}
+function readItem(k){
+  if(k==='note'){open(`<h2>📝 요정의 쪽지</h2><div class="paper" style="font:400 26px Jua;text-align:center;letter-spacing:.06em">2-4 · 3-7 · 4-3<br>5-2 · 6-2 · 7-7</div><p class="small">숫자가 두 개씩 짝지어 적혀 있어요. 뒷면: “이걸 읽으면 마지막 문을 여는 법을 알게 될 거야.”</p>
+    <div class="row"><button class="ghost" id="decB">해독한 문장 확인하기</button></div><div id="decR"></div>`);
+    $('decB').addEventListener('click',()=>{$('decR').innerHTML=`<p class="small" style="margin-bottom:6px">여섯 낱말을 순서대로 적어 보세요(띄어쓰기로 구분).</p><div class="row"><input id="decI" style="font:16px 'Gowun Dodum';min-height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0f1631;color:var(--ink);padding:6px 10px;width:min(380px,100%)" aria-label="해독한 문장"><button id="decOk">확인</button></div><p id="decM" class="small"></p>`;
+      $('decOk').addEventListener('click',()=>{const v=$('decI').value.replace(/[!.,?]/g,'').trim().split(/\s+/).join(' ');
+        if(v==='트리에서 꺼진 전구를 줄마다 위부터 세어라'){done('cipher');$('decM').innerHTML='✨ 맞아요! <b>“트리에서 꺼진 전구를 줄마다 위부터 세어라”</b>';msg('암호 해독 성공! 트리 전구를 세면 되는군요.','📖')}
+        else{$('decM').textContent='음… 뭔가 달라요. 줄과 낱말 순서를 다시 세어 보세요. (벌점 없음)'}})})}
+  if(k==='letter')reindeerUI();
+}
+
+/* ---------------- 퍼즐 4: 기차 레버 ---------------- */
+const G={J1:[['눈사람 마을','J2'],['얼음 호수','J2']],J2:[['과자 공장','J3'],['우체국','J4']],J3:[['종탑','J4'],['얼음 호수','J4']],J4:[['장난감 가게',null],['창고',null]]};
+const LEV=[['J1','J2'],['J2','J3'],['J3','J4'],['J1','J3','J4']];
+const INIT={J1:1,J2:0,J3:0,J4:1};
+const GOAL=['눈사람 마을','과자 공장','종탑','장난감 가게'];
+function junctions(){const st={...INIT};levers.forEach((on,i)=>{if(on)LEV[i].forEach(j=>st[j]^=1)});return st}
+function route(st){let j='J1';const seq=[];while(j){const [n,nx]=G[j][st[j]];seq.push(n);j=nx}return seq}
+function drawLeverIcons(){$('leverIcons').innerHTML=levers.map((on,i)=>`<g transform="translate(${440+i*38} 120)"><rect x="0" y="0" width="26" height="70" rx="8" fill="#1a1208"/><line x1="13" y1="35" x2="${on?13:13}" y2="${on?60:10}" stroke="#ffbf5a" stroke-width="6" stroke-linecap="round"/><circle cx="13" cy="${on?62:8}" r="8" fill="${on?'#e0485a':'#2f8f5b'}"/><text x="13" y="86" text-anchor="middle" font-family="Jua" font-size="12" fill="#ffd58a">${i+1}</text></g>`).join('')}
+function leversUI(){
+  if(F.trainDone){msg('기차는 이미 장난감 가게에 도착했어요.','🚂');return}
+  const render=()=>{$('lv').innerHTML=levers.map((on,i)=>`<div class="lever"><button data-l="${i}" aria-pressed="${on}" aria-label="${i+1}번 레버 ${on?'내림':'올림'}">${on?'⬇️':'⬆️'}</button><span class="small">${i+1}번</span></div>`).join('');drawLeverIcons()};
+  open(`<h2>🎚 레버 판</h2><p class="small">레버를 한 번 당길 때마다 연결된 갈림길들의 방향이 <b>바뀌어요</b>(두 번 당기면 원래대로). 갈림길은 눈에 덮여 보이지 않아요.</p>
+  <div class="levers" id="lv"></div>
+  <p class="small">${F.keyIn?'열쇠가 꽂혀 있어요. 출발할 수 있어요!':'기차에 열쇠를 꽂아야 출발할 수 있어요.'} · 무료 운행 ${Math.max(0,2-runs)}번 남음</p>
+  <div class="row"><button class="green" id="runB" ${F.keyIn?'':'disabled'}>🚂 출발!</button></div><div id="runR" style="width:100%"></div>`);
+  render();
+  $('lv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l;levers[i]=!levers[i];render();const f=$('lv').querySelector(`[data-l="${i}"]`);f&&f.focus()});
+  $('runB').addEventListener('click',()=>{runs++;if(runs>2)addPen(30);const seq=route(junctions());const ok=seq.join()===GOAL.join();
+    $('runR').innerHTML=`<div class="paper" style="text-align:center;margin-top:6px">🚂 출발 → ${seq.map(s=>`<b>${s}</b>`).join(' → ')}</div>`;
+    if(ok){F.trainDone=1;done('train');$('runB').disabled=true;setTimeout(()=>{close();give('letter');msg('뿌우~! 기차가 장난감 가게에 도착해서 순록 편지를 싣고 돌아왔어요.','🚂')},1400)}
+    else{msg(seq.includes('얼음 호수')?'으악, 얼음 호수로 가 버렸어요! 기차가 미끄러져 역으로 돌아왔어요.':'안내와 다른 길로 갔어요. 기차가 역으로 돌아왔어요.','🚂');$('runR').insertAdjacentHTML('beforeend',`<p class="small" style="margin-top:6px">${runs>2?'30초 벌점이 붙었어요.':''}</p>`)}});
+}
+function clipboardUI(){open(`<h2>📋 정비 기록판</h2><div class="paper"><b>레버 연결 상태</b><ol><li>1번 레버 → 갈림길 ①, ②</li><li>2번 레버 → 갈림길 ②, ③</li><li>3번 레버 → 갈림길 ③, ④</li><li>4번 레버 → 갈림길 ①, ③, ④</li></ol><p class="small" style="margin-top:8px">※ 어제 운행 뒤로 아무도 갈림길을 건드리지 않았음. 모든 레버는 지금 올림 상태.</p></div>
+  <svg viewBox="0 0 600 190" style="max-width:600px" role="img" aria-label="갈림길 연결도"><g stroke="#cfe7e2" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M10 80 H40"/><path d="M40 80 L70 45 H170 L200 80"/><path d="M40 80 L70 115 H170 L200 80"/>
+  <path d="M200 80 L230 45 H330 L360 80"/><path d="M200 80 L220 165 H480 L500 80" stroke-dasharray="7 6"/>
+  <path d="M360 80 L380 45 H480 L500 80"/><path d="M360 80 L380 125 H480 L500 80"/>
+  <path d="M500 80 L530 45 H590"/><path d="M500 80 L530 115 H590"/></g>
+  <g font-family="Jua" font-size="13" text-anchor="middle" fill="#ffd58a">${[40,200,360,500].map((x,i)=>`<circle cx="${x}" cy="80" r="13" fill="#2a3762" stroke="#ffd58a"/><text x="${x}" y="85">${'①②③④'[i]}</text>`).join('')}</g>
+  <g font-family="Gowun Dodum" font-size="12" fill="#eef3ff" text-anchor="middle"><text x="120" y="38">A 눈사람 마을</text><text x="120" y="132">B 얼음 호수</text><text x="280" y="38">A 과자 공장</text><text x="350" y="182">B 우체국 (③을 건너뛰고 ④로)</text><text x="430" y="38">A 종탑</text><text x="430" y="142">B 얼음 호수</text><text x="560" y="38">A 장난감 가게</text><text x="560" y="132">B 창고</text></g></svg>
+  <p class="small">갈림길마다 A 또는 B 한쪽으로만 갈 수 있어요.</p></div>`)}
+function poemUI(){open(`<h2>🔔 오늘의 운행 안내</h2><div class="paper" style="font-size:17px;line-height:1.9">눈사람 마을에 들러 인사하고,<br>달콤한 과자 공장과 종탑을 지나,<br>장난감 가게에서 선물을 받아 오세요.<br><b>얼음 호수는 절대 금지!</b></div>`)}
+function logbookUI(){open(`<h2>📒 어제 운행 일지</h2><div class="paper" style="font-size:17px">12월 23일 마지막 운행<br><b>얼음 호수 → 과자 공장 → 종탑 → 창고</b><br><span class="small">운행 후 모든 레버를 올림 상태로 정리함.</span></div>`)}
+function trainClick(){
+  if(F.trainDone){msg('기차가 쉬고 있어요. 수고했어 칙칙폭폭!','🚂');return}
+  if(!F.keyIn){if(sel==='key'){F.keyIn=1;take('key');$('keyhole').setAttribute('fill','#f6c84c');msg('찰칵! 기차에 열쇠를 꽂았어요. 레버 판에서 출발할 수 있어요.','🔑')}else msg('기차 옆구리에 열쇠 구멍이 있어요.','🚂');return}
+  leversUI();
+}
+
+/* ---------------- 퍼즐 5: 순록 추리 ---------------- */
+const RNAMES=['콩이','별이','솜이','눈이','달이'],BELLS=['금','은','빨강','초록','파랑'],SNACKS=['당근','사과','쿠키','이끼','각설탕'];
+const CLUES=['별이는 양 끝 칸 중 하나에 있다.','은방울 순록은 별이 바로 옆 칸에 있다.','쿠키를 좋아하는 순록은 3번 칸에 있다.','콩이는 빨강 방울을 달았고, 쿠키는 싫어한다.','이끼를 좋아하는 순록은 당근을 좋아하는 순록보다 정확히 두 칸 왼쪽에 있다.','솜이는 각설탕을 좋아하고, 금방울 순록보다 오른쪽에 있다.','파랑 방울 순록은 1번 칸에 있다.','달이는 은방울이 아니다.'];
+function reindeerUI(){
+  const cell=(t,r,c)=>{const v=grid[t+r+'_'+c]||0;return `<td><button data-g="${t+r+'_'+c}" aria-label="${RNAMES[r]} ${t==='p'?(c+1)+'번 칸':t==='b'?BELLS[c]+'방울':SNACKS[c]}">${v===1?'○':v===2?'×':''}</button></td>`};
+  const render=()=>{$('rg').innerHTML=`<table><tr><th></th>${[1,2,3,4,5].map(i=>`<th>${i}칸</th>`).join('')}<th style="border:0"></th>${BELLS.map(b=>`<th>${b}</th>`).join('')}<th style="border:0"></th>${SNACKS.map(s=>`<th>${s}</th>`).join('')}</tr>${RNAMES.map((n,r)=>`<tr><th>${n}</th>${[0,1,2,3,4].map(c=>cell('p',r,c)).join('')}<td style="border:0"></td>${[0,1,2,3,4].map(c=>cell('b',r,c)).join('')}<td style="border:0"></td>${[0,1,2,3,4].map(c=>cell('s',r,c)).join('')}</tr>`).join('')}</table>`};
+  open(`<h2>✉️ 순록 편지</h2><div class="paper">“다섯 순록 콩이·별이·솜이·눈이·달이가 1~5번 칸에 한 마리씩 있어요(왼쪽부터 1번). 모두 다른 색 방울을 달고, 좋아하는 간식도 모두 달라요.”<ol>${CLUES.map(c=>`<li>${c}</li>`).join('')}</ol><p style="margin:8px 0 0"><b>금방울 순록</b>의 칸에 트리 스위치를 숨겨 두었어요. 다른 칸을 열면 순록이 놀라서 뒷발질해요!</p></div>
+  <div class="logic" id="rg"></div><p class="small">메모용 표 · 칸을 누르면 ○ → × → 빈칸</p>`);
+  render();$('rg').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;grid[k]=((grid[k]||0)+1)%3;render();const f=$('rg').querySelector(`[data-g="${k}"]`);f&&f.focus()});
+}
+function stallsUI(){
+  if(F.reindeerDone){msg('3번 칸의 달이가 고개를 끄덕여요.','🦌');return}
+  open(`<h2>🦌 순록 마구간</h2><p class="small">어느 칸을 열어 볼까요? 잘못 열면 뒷발질에 <b>60초 벌점</b>!</p><div class="stalls">${[1,2,3,4,5].map(n=>`<button data-s="${n}">${n}</button>`).join('')}</div>`);
+  mc.querySelector('.stalls').addEventListener('click',e=>{const n=e.target.dataset.s;if(!n)return;
+    if(n==='3'){F.reindeerDone=1;done('reindeer');close();give('switch');msg('3번 칸의 순록 달이가 금방울을 딸랑! 건초 속에서 트리 스위치를 찾았어요.','🦌')}
+    else{addPen(60);close();msg(`뻥! ${n}번 칸 순록이 깜짝 놀라 뒷발질했어요. 60초 벌점.`,'🦌')}});
+}
+
+/* ---------------- 퍼즐 6: 트리 전구 ---------------- */
+// 0=꺼짐 1=켜짐 2=깜빡임
+const BULBS=[[1,0,2],[1,2,1,1,2],[0,1,0,2,1,0,1],[1,2,0,1,1,2,0,1,2]];
+const BCOL=['#ff5a6e','#ffd05a','#6ad0ff','#7cf0a0','#ff9ad5'];
+function bulbSvg(scale,ox,oy,lit){let s='',k=0;BULBS.forEach((row,ri)=>{const y=oy+(ri+1)*62*scale,w=(40+ri*48)*scale;row.forEach((b,i)=>{const x=ox-w/2+(row.length===1?w/2:i*w/(row.length-1));const col=BCOL[k++%5];
+    const on=lit&&b!==0;s+=`<circle cx="${x}" cy="${y}" r="${7*scale}" fill="${on?col:'#3b3b46'}" ${on&&b===2?'class="blink"':''} stroke="#0004"/>${on?`<circle cx="${x}" cy="${y}" r="${12*scale}" fill="${col}" opacity=".25" ${b===2?'class="blink"':''}/>`:''}`})});return s}
+function drawTree(){$('treeBulbs').innerHTML=bulbSvg(1,155,90,!!F.treeOn)}
+function treeClick(){
+  if(!F.treeOn){if(sel==='switch'){F.treeOn=1;take('switch');drawTree();msg('딸깍! 트리에 불이 들어왔어요. 그런데 몇 개는 안 켜졌네요…','🎄')}else msg('트리 전구가 모두 꺼져 있어요. 스위치가 없어진 것 같아요.','🎄');return}
+  open(`<h2>🎄 크리스마스트리</h2><div class="tree"><svg viewBox="0 0 320 330"><path d="M160 20 L300 310 H20Z" fill="#2f8f5b"/><path d="M160 4 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2Z" fill="#f6c84c"/>${bulbSvg(1.15,160,10,true)}</svg></div><p class="small">전구가 줄지어 반짝여요. 가만히 지켜보세요.</p>`);
+}
+function elfMemoUI(){open(`<h2>📌 요정 메모</h2><div class="paper" style="font-size:17px">“트리 전구 중에 <b>깜빡깜빡하는 녀석들</b>은 고장 난 게 아니야. 잠깐 숨 고르는 중이니까 걱정 마!”<br><span class="small">— 꼬마 요정 토리</span></div>`)}
+
+/* ---------------- 힌트 ---------------- */
+const HINTS={
+ '쿠키 판':['두 칸 묶음부터 보세요. 2÷는 (1,2) 또는 (2,4). 12×인 세 칸 묶음은 1·3·4 또는 2·2·3인데, 같은 줄에 같은 숫자는 못 와요.','완성된 판: 1줄 2 1 4 3 / 2줄 3 4 1 2 / 3줄 1 3 2 4 / 4줄 4 2 3 1. ★ 칸은 3, 4, 1, 3 → 기차역 문은 3413.'],
+ '선물 포장 기계':['오른쪽 아래 리본 자리에는 가운데 줄 오른쪽 상자를, 왼쪽 리본 자리에는 왼쪽 위 상자를 내려 보내요. 상자가 벽에 붙으면 그 벽을 따라서만 움직일 수 있어요.','몽실이 이동 순서(소문자는 걷기, 대문자는 밀기): l u l u u r D D D l d R u u u r r R u r D D l d L L L'],
+ '동화책 암호':['쪽지의 “2-4”는 2번째 줄의 4번째 낱말(띄어쓰기 기준)이에요.','낱말: 트리에서 / 꺼진 / 전구를 / 줄마다 / 위부터 / 세어라 → “트리에서 꺼진 전구를 줄마다 위부터 세어라”.'],
+ '기차 노선':['먼저 어제 운행 일지로 지금 갈림길 상태를 알아내세요: ①은 B(얼음 호수), ②는 A, ③은 A, ④는 B. 안내대로 가려면 모두 A여야 해요.','①과 ④만 바꾸면 돼요. 1·2·3번 레버를 한 번씩 당기면 ②와 ③은 두 번 바뀌어 제자리, ①과 ④만 바뀌어요. (4번은 그대로)'],
+ '순록 추리':['파랑이 1번 칸이니 별이는 1번 또는 5번. 쿠키는 3번 칸, 그리고 “이끼는 당근보다 두 칸 왼쪽”을 함께 따져 보세요. 솜이는 각설탕이라 쿠키(3번)가 아니에요.','1 별이(파랑·사과) 2 눈이(은·이끼) 3 달이(금·쿠키) 4 콩이(빨강·당근) 5 솜이(초록·각설탕) → 3번 칸.'],
+ '트리 전구':['동화책 암호가 방법을 알려 줘요. 트리 스위치는 순록 마구간에서 나와요. 깜빡이는 전구는 꺼진 게 아니에요!','위에서부터 꺼진 전구: 1줄 1개, 2줄 0개, 3줄 3개, 4줄 2개 → 정문 비밀번호 1032.']
+};
+function hintUI(){
+  open(`<h2>💡 어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 120초 벌점 · 퍼즐마다 두 단계(두 번째는 거의 정답)</p>
+  <div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}"><span>${k}</span><span class="small">${hintLvl[k]||0}/2</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;let t;
+    if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(120);t=HINTS[k][l];b.lastElementChild.textContent=`${l+1}/2`}$('hout').style.display='';$('hout').textContent=k+': '+t});
+}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+
+/* ---------------- 방 이동 ---------------- */
+function show(){
+  [0,1,2].forEach(i=>$('r'+i).style.display=i===room?'':'none');
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',+t.dataset.room===room));
+  $('lock2').textContent=F.station?'':'🔒';
+  const d=$('dogUse');const pos=[[110,330],[560,320],[380,348]][room];d.setAttribute('x',pos[0]);d.setAttribute('y',pos[1]);
+  $('room').classList.remove('fade');void $('room').offsetWidth;$('room').classList.add('fade');
+}
+function go(n){if(!timer||!modal.hidden||n<0||n>2||n===room)return;if(n===2&&!F.station){msg('기차역 문이 잠겨 있어요. 작업실 오른쪽 문을 살펴보세요.','🔒');return}room=n;show();msg(ROOMS[room]+'(으)로 왔어요.','👣')}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.room)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden){close();return}if(modal.hidden&&timer&&!e.target.closest('textarea,input')){if(e.key==='ArrowLeft')go(room-1);if(e.key==='ArrowRight')go(room+1)}});
+
+/* ---------------- 물건 ---------------- */
+const DOG=[['킁킁… 쿠키 냄새! 쿠키 판에 숫자가 숨어 있을 것 같아요.','책장의 동화책, 그냥 동화책일까요?'],['저 상자들, 밀면 움직일까요? 영차!','트리가 깜깜해요. 반짝이면 예쁠 텐데…'],['어제 기차가 어디로 갔는지 알면 도움이 될 것 같아요.','순록들이 방울을 딸랑딸랑. 금방울은 어디 있을까?']];
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'window':msg('창밖에 함박눈이 펑펑. 저 멀리 마을 트리가 반짝여요.','🌙');break;
+    case 'lampA':msg('따뜻한 벽등이에요. 공방장은 늦게까지 일했나 봐요.','💡');break;
+    case 'shelf':storyUI();break;
+    case 'tray':kkUI();break;
+    case 'stationDoor':if(F.station){go(2);break}keypad('🚂 기차역 문','<p class="small">문에 작은 쿠키 그림과 함께 네 자리 자물쇠가 달려 있어요.</p>','3413',4,()=>{F.station=1;done('kk');$('stationOpen').setAttribute('opacity',.8);show();msg('철컥! 기차역 문이 열렸어요. 위쪽 탭이나 → 키로 이동해요.','🚂')});break;
+    case 'exitDoor':keypad('🎀 공방 정문','<p class="small">리본으로 꽁꽁 묶인 문. 네 자리 비밀번호.</p>','1032',4,()=>{done('tree');win()});break;
+    case 'dog':{const tips=DOG[room];say(tips[(Math.random()*tips.length)|0]);break}
+    case 'tree':treeClick();break;
+    case 'machine':sokoUI();break;
+    case 'elfMemo':elfMemoUI();break;
+    case 'gifts':msg('예쁘게 포장된 선물 더미예요. 누구에게 갈 선물일까요?','🎁');break;
+    case 'map':msg('노선도의 갈림길 세 곳이 눈에 덮여 보이지 않아요. 정비 기록판에 자세한 내용이 있을 거예요.','🗺');break;
+    case 'levers':leversUI();break;
+    case 'clipboard':clipboardUI();break;
+    case 'train':trainClick();break;
+    case 'stalls':stallsUI();break;
+    case 'poem':poemUI();break;
+    case 'logbook':logbookUI();break;
+  }
+}
+const svg=$('room');
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+
+/* 물건 그림 사이 빈틈도 눌리도록 투명한 바탕을 깔아요 */
+function padHits(){document.querySelectorAll('#room g[data-o]').forEach(g=>{if(g.querySelector(':scope > .hit'))return;const shown=g.closest('[id^=r]');const was=shown&&shown.style.display;if(shown)shown.style.display='';
+  const bb=g.getBBox();if(shown)shown.style.display=was;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','hit');r.setAttribute('x',bb.x-4);r.setAttribute('y',bb.y-4);r.setAttribute('width',bb.width+8);r.setAttribute('height',bb.height+8);r.setAttribute('fill','#fff');r.setAttribute('opacity','0.001');g.insertBefore(r,g.firstChild)})}
+
+/* ---------------- 메모장 ---------------- */
+try{$('memo').value=localStorage.getItem('mongsil8-memo')||''}catch(e){}
+$('memo').addEventListener('input',()=>{try{localStorage.setItem('mongsil8-memo',$('memo').value)}catch(e){}});
+
+/* ---------------- 시작과 끝 ---------------- */
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};room=0;levers=[false,false,false,false];runs=0;grid={};kk=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];sokoReset();
+  $('hp').textContent='+0초';$('tm').textContent='00:00';$('stationOpen').setAttribute('opacity',0);$('exitGlow').setAttribute('opacity',0);$('keyhole').setAttribute('fill','#3a2a1a');$('machineLbl').textContent='정지';
+  drawInv();drawProg();drawTree();drawLeverIcons();show();msg('공방에 불이 꺼지고 문이 잠겼어요! 물건을 눌러 살펴보세요.','❄️');
+}
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:8},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;$('exitGlow').setAttribute('opacity',.7);
+  let best=null;try{best=+localStorage.getItem('mongsil8-best')||null;if(!best||s<best)localStorage.setItem('mongsil8-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0&&penalty===0?'🏆 전설의 공방장':used===0?'🥇 수석 요정':used<=3?'🥈 견습 요정':'🥉 꼬마 요정';
+  $('ovT').textContent='메리 크리스마스! 탈출 성공 🎄';
+  $('ovP').textContent=`리본이 스르르 풀리고 정문이 열렸어요. 몽실이는 눈 덮인 마을로 신나게 뛰어나갔답니다! 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함) · 등급 ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('탈출 성공!','🎉');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+padHits();reset();
+}
+</script>
+</body>
+</html>

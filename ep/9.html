@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 9: 깊은 바다 연구소</title>
+<meta name="description" content="몽실이 방탈출 9: 깊은 바다 연구소. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#121a33;--night2:#1b2547;--ink:#fbf4e6;--mut:#c9c0b4;
+  --amber:#ffbf5a;--berry:#e0485a;--pine:#2f8f5b;--snow:#ffffff;--gold:#f6c84c;--panel:#1f2a4f;--panel2:#2a3762;--paper:#fff6e3;--paperInk:#4a3424;
+  --r:18px;--shadow:0 10px 30px #0008;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bgimg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,sans-serif;font-weight:400}
+.app{max-width:1180px;margin:auto;padding:14px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--berry),#b92c45);display:grid;place-items:center;font:400 26px Jua;box-shadow:var(--shadow)}
+h1{margin:0;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+h1 small{display:block;font:15px "Gowun Dodum";color:var(--mut);margin-top:3px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:4px 12px;text-align:center;font-size:12px;color:var(--mut)}
+.chip b{display:block;font:400 21px/1.1 Jua;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.pen b{color:#ff9aa5}
+button{font:400 17px Jua,sans-serif;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--amber);color:var(--onAmber);cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button.ghost{background:#ffffff16;color:var(--ink);border:1px solid #ffffff22}
+button.red{background:var(--berry);color:#fff}
+button.green{background:var(--pine);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff10;color:var(--ink);border:1px solid #ffffff1a;border-radius:14px;padding:6px 10px;font-size:16px}
+.tab[aria-current=true]{background:var(--amber);color:var(--onAmber);border-color:transparent;box-shadow:0 6px 18px #0004}
+.tab .lock{font-size:13px;opacity:.85}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #ffffff1f;background:#0d1328}
+#room{display:block;width:100%;height:auto}
+#room [data-o]{cursor:pointer;transition:filter .15s}
+#room [data-o]:hover{filter:brightness(1.15) drop-shadow(0 0 8px #ffe2a8aa)}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--fxc);opacity:.8;animation:var(--fxa,fall) linear infinite}
+@keyframes rise{to{transform:translate3d(var(--dx,20px),-540px,0)}}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),540px,0)}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.bubble{position:absolute;max-width:300px;background:var(--paper);color:var(--paperInk);border-radius:16px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow);pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:28px;border:10px solid transparent;border-top-color:var(--paper);border-bottom:0}
+.bubble[hidden]{display:none}
+#msg{margin-top:10px;background:var(--panel);border:1px solid #ffffff14;border-radius:16px;padding:12px 16px;min-height:52px;display:flex;gap:10px;align-items:flex-start}
+#msg .ic{font-size:20px;line-height:1.3}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid #ffffff14;border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--amber);display:flex;justify-content:space-between;align-items:center}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:8px}
+.slot{aspect-ratio:1;min-height:0;padding:6px;border-radius:14px;background:#ffffff10;border:2px solid transparent;display:grid;place-items:center}
+.slot svg{width:100%;height:100%}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#f6c84c26;box-shadow:0 0 0 3px #f6c84c33}
+.slot.empty{border:2px dashed #ffffff1f;background:transparent;cursor:default}
+.itemname{font-size:13px;color:var(--mut);margin-top:6px;min-height:20px}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.prog li{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.prog li .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:12px}
+.prog li.done{color:var(--ink)}
+.prog li.done .dot{background:var(--pine);color:#fff}
+textarea{width:100%;min-height:120px;resize:vertical;background:var(--field);color:var(--ink);border:1px solid #ffffff22;border-radius:12px;padding:10px;font:15px/1.5 "Gowun Dodum",sans-serif}
+#modal,#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060a18cc;backdrop-filter:blur(3px);padding:14px;z-index:20}
+#modal[hidden],#ov[hidden]{display:none}
+.mcard{background:var(--mcard);border:1px solid #ffffff22;border-radius:22px;padding:20px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:var(--shadow);animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.mcard h2{margin:0;font-size:26px;color:var(--amber)}
+.mcard p{margin:0}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:14px;padding:14px 18px;text-align:start;width:100%;box-shadow:inset 0 0 0 2px #e9d8b8}
+.paper ol{margin:6px 0 0;padding-inline-start:22px}
+.small{font-size:14px;color:var(--mut)}
+.paper .small,.paper.small{color:#6b5440}
+body:not(.kbd) #room [data-o]:focus{outline:none}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff18;color:var(--ink);border-radius:16px}
+.screen{font:400 34px Jua;letter-spacing:.35em;background:var(--field);border-radius:12px;padding:4px 20px;min-width:190px;color:var(--amber);box-shadow:inset 0 0 0 2px #ffffff1a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.kk{display:grid;grid-template-columns:repeat(4,64px);gap:0;background:#f3dfb8;border-radius:12px;padding:6px}
+.kk button{width:64px;height:64px;min-height:0;border-radius:0;background:#fff3dc;color:#4a3424;font-size:26px;position:relative;padding:0;border:1px solid #e1c79a}
+.kk button .lab{position:absolute;top:2px;left:4px;font:13px Jua;color:#b2462f}
+.kk button .star{position:absolute;bottom:1px;right:4px;font-size:13px;color:#d79a12}
+.soko{display:grid;gap:2px;background:#3d2c22;padding:6px;border-radius:12px;touch-action:none}
+.soko div{width:clamp(28px,calc((100vw - 130px) / 8),44px);height:clamp(28px,calc((100vw - 130px) / 8),44px);border-radius:6px;display:grid;place-items:center;font-size:28px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.pad button{padding:0;font-size:22px;border-radius:14px;background:#ffffff18;color:var(--ink)}
+.levers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.lever{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lever button{width:64px;height:96px;border-radius:18px;background:#2a3762;color:var(--ink);font-size:30px;padding:0;border:2px solid #ffffff22}
+.lever button[aria-pressed=true]{background:#5a3a18;border-color:var(--amber)}
+.stalls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.stalls button{height:110px;border-radius:16px 16px 8px 8px;background:#6b4426;color:#fff3dc;font-size:26px;border:3px solid #8a5a33}
+.tree svg{max-width:340px}
+.blink{animation:bl 1.1s steps(2,end) infinite}
+@keyframes bl{50%{opacity:.08}}
+.logic{width:100%;overflow-x:auto}
+.logic table{border-collapse:collapse;margin:auto;font-size:13px}
+.logic th,.logic td{border:1px solid #ffffff2a;padding:0;min-width:34px;height:32px}
+.logic th{padding:2px 6px;font-weight:400;color:var(--mut)}
+.logic td button{width:100%;height:32px;min-height:0;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:16px}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:14px;background:#ffffff12;color:var(--ink);display:flex;justify-content:space-between}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.mong{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.eye{animation:blinkEye 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blinkEye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+footer{color:var(--mut);font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.fx,.mong,.eye,.glow,.blink{animation:none!important}.fx{display:none}.mcard,.fade{animation:none}}
+
+:root{--amber:#ff9f7a;--onAmber:#3a1208;--gold:#ffd166;--panel:#0f3442;--panel2:#16485a;--field:#062430;--mcard:linear-gradient(#124253,#0c3140);--fxc:#bff6ff;--fxa:rise;
+  --bgimg:radial-gradient(1100px 600px at 70% -10%,#1d6f86 0%,transparent 60%),linear-gradient(#06303e,#072634 45%,#04161f)}
+.fx i{top:auto;bottom:-12px;background:transparent;border:1.5px solid var(--fxc)}
+.sky{display:grid;grid-template-columns:repeat(6,56px);gap:0;background:#0b3a48;border-radius:14px;padding:6px}
+.sky span{display:grid;place-items:center;font:400 22px Jua;color:var(--gold);height:56px}
+.sky button{width:56px;height:56px;min-height:0;padding:0;border-radius:0;background:#e9fbff;color:#0c3140;border:1px solid #9fd3de;font-size:26px}
+.sky button[data-v="4"]{background:#ffd9cc}
+.tanks{display:flex;gap:18px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.tank{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;color:var(--ink);padding:0;min-height:0;border-radius:18px}
+.tank .glass{width:70px;border:3px solid #bfeaf3;border-radius:14px 14px 18px 18px;position:relative;overflow:hidden;background:#ffffff0d}
+.tank .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#5fe0f0,#1aa0c0);transition:height .35s}
+.tank[aria-pressed=true] .glass{border-color:var(--gold);box-shadow:0 0 0 4px #ffd16644}
+.tank b{font:400 18px Jua}
+.slide{display:grid;grid-template-columns:repeat(3,minmax(0,96px));gap:4px;background:#0b3a48;padding:6px;border-radius:14px;width:min(312px,100%)}
+.slide button{aspect-ratio:1;min-height:0;padding:0;border-radius:8px;background:#0e2a35;overflow:hidden;display:block}
+.slide button svg{display:block;width:100%;height:100%}
+.slide button.gap{background:transparent;cursor:default}
+.sonar{display:grid;grid-template-columns:repeat(5,minmax(0,54px));gap:4px;background:#04222b;padding:8px;border-radius:50% / 12%;border:3px solid #2bd4c4}
+.sonar button,.sonar span{aspect-ratio:1;min-height:0;padding:0;border-radius:10px;display:grid;place-items:center;font:400 22px Jua}
+.sonar span{background:#0e4b52;color:#aaffef}
+.sonar button{background:#073038;color:#fff;border:1px dashed #2bd4c488}
+.venn svg{max-width:330px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="badge" aria-hidden="true" style="background:linear-gradient(135deg,#ff8a6b,#d9534a)">9</div>
+    <h1>몽실이 방탈출 9: 깊은 바다 연구소<small>8편보다 한 단계 위 · 퍼즐 일곱 개가 이어져요</small></h1>
+  </div>
+  <div class="hud">
+    <div class="chip">시간<b id="tm">00:00</b></div>
+    <div class="chip pen">벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">💡 힌트</button>
+  </div>
+</header>
+
+<div class="layout">
+<section class="stagewrap">
+  <nav class="tabs" aria-label="방 이동">
+    <button class="tab" data-room="0">⚓ 도킹실</button>
+    <button class="tab" data-room="1">🔬 연구실 <span class="lock" id="lock1">🔒</span></button>
+    <button class="tab" data-room="2">📡 통제실 <span class="lock" id="lock2">🔒</span></button>
+  </nav>
+  <div class="stage">
+    <svg id="room" viewBox="0 0 800 500" role="img" aria-label="깊은 바다 연구소">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4a5c"/><stop offset="1" stop-color="#0a3442"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8aa6"/><stop offset="1" stop-color="#063247"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb8c2"/><stop offset="1" stop-color="#5d7884"/></linearGradient>
+        <radialGradient id="glowA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ff3e6" stop-opacity=".55"/><stop offset="1" stop-color="#7ff3e6" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".35"/></filter>
+        <pattern id="floor" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#3c5560"/><path d="M0 39.5H80M40 0V40" stroke="#2c434c" stroke-width="2"/><circle cx="6" cy="6" r="2" fill="#56717c"/></pattern>
+        <g id="fish"><path d="M0 0 q14 -12 30 0 q-16 12 -30 0Z"/><path d="M28 0 l12 -8 v16Z"/><circle cx="8" cy="-2" r="2" fill="#062430"/></g>
+      </defs>
+      <rect width="800" height="500" fill="url(#wall)"/>
+      <g stroke="#0b3b49" stroke-width="3" opacity=".6"><path d="M0 120H800M0 260H800"/><path d="M200 0V400M600 0V400"/></g>
+      <rect y="398" width="800" height="102" fill="url(#floor)"/>
+      <rect y="394" width="800" height="8" fill="#6f8c96"/>
+
+      <!-- ===== 도킹실 ===== -->
+      <g id="r0">
+        <g data-o="porthole" tabindex="0" aria-label="둥근 창">
+          <circle cx="150" cy="150" r="88" fill="url(#metal)" filter="url(#soft)"/>
+          <circle cx="150" cy="150" r="70" fill="url(#sea)"/>
+          <g fill="#ffb15c"><use href="#fish" x="105" y="130"/></g><g fill="#ff7aa8"><use href="#fish" x="150" y="175" transform="scale(.8) translate(40 40)"/></g>
+          <g fill="#7ff3e6" opacity=".7"><circle cx="190" cy="110" r="4"/><circle cx="198" cy="96" r="3"/></g>
+          
+          
+          <circle cx="150" cy="150" r="70" fill="none" stroke="#d6e6ec" stroke-width="4"/>
+        </g>
+        <g data-o="diary" tabindex="0" aria-label="연구원 일기장">
+          <rect x="268" y="300" width="190" height="16" rx="4" fill="#6b4a32"/><rect x="282" y="316" width="12" height="80" fill="#5a3c28"/><rect x="434" y="316" width="12" height="80" fill="#5a3c28"/>
+          <rect x="300" y="268" width="66" height="34" rx="4" fill="#ff8a6b" transform="rotate(-6 333 285)"/><rect x="306" y="272" width="54" height="26" rx="3" fill="#fff4e6" transform="rotate(-6 333 285)"/>
+          <text x="333" y="290" text-anchor="middle" font-family="Jua" font-size="12" fill="#a8432c" transform="rotate(-6 333 285)">일기장</text>
+        </g>
+        <g data-o="coral" tabindex="0" aria-label="산호 탑 판">
+          <rect x="380" y="262" width="74" height="38" rx="8" fill="#16485a" stroke="#7ff3e6" stroke-width="2"/>
+          <g fill="#ff8a6b"><rect x="390" y="282" width="8" height="12"/><rect x="402" y="274" width="8" height="20"/><rect x="414" y="268" width="8" height="26"/><rect x="426" y="278" width="8" height="16"/></g>
+          <text x="417" y="256" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd166">산호 탑 판</text>
+        </g>
+        <g data-o="labDoor" tabindex="0" aria-label="연구실 문">
+          <rect x="520" y="150" width="120" height="246" rx="16" fill="url(#metal)" filter="url(#soft)"/>
+          <rect x="534" y="166" width="92" height="220" rx="10" fill="#4f6a75"/>
+          <circle cx="580" cy="220" r="26" fill="#0a3442" stroke="#d6e6ec" stroke-width="4"/><text x="580" y="227" text-anchor="middle" font-size="20">🔬</text>
+          <rect x="604" y="280" width="16" height="26" rx="3" fill="#0a3442"/><g fill="#7ff3e6"><circle cx="609" cy="287" r="2"/><circle cx="615" cy="287" r="2"/><circle cx="609" cy="295" r="2"/><circle cx="615" cy="295" r="2"/></g>
+          <rect id="labOpen" x="534" y="166" width="92" height="220" rx="10" fill="#7ff3e6" opacity="0"/>
+        </g>
+        <g data-o="hatch" tabindex="0" aria-label="탈출 잠수정 해치">
+          <ellipse cx="730" cy="290" rx="62" ry="100" fill="#ffcf3a" filter="url(#soft)"/>
+          <ellipse cx="730" cy="270" rx="38" ry="38" fill="#0a3442" stroke="#fff4e6" stroke-width="5"/>
+          <ellipse cx="730" cy="270" rx="26" ry="26" fill="url(#sea)"/>
+          <rect x="716" y="330" width="28" height="22" rx="5" fill="#0a3442"/><circle id="ignite" cx="730" cy="341" r="5" fill="#3a5560"/>
+          <text x="730" y="378" text-anchor="middle" font-family="Jua" font-size="13" fill="#7a4a00">잠수정</text>
+          <ellipse id="hatchGlow" cx="730" cy="290" rx="70" ry="108" fill="url(#glowA)" opacity="0"/>
+        </g>
+      </g>
+
+      <!-- ===== 연구실 ===== -->
+      <g id="r1" style="display:none">
+        <g data-o="board" tabindex="0" aria-label="문어 박사 칠판">
+          <rect x="40" y="70" width="260" height="170" rx="12" fill="#2d4a3e" stroke="#8a6a4a" stroke-width="8" filter="url(#soft)"/>
+          <text x="170" y="104" text-anchor="middle" font-family="Jua" font-size="16" fill="#fff4e6">팔팔이 셈 연습</text>
+          <g font-family="Jua" font-size="15" fill="#e8f5e9"><text x="66" y="140">7 → 7</text><text x="176" y="140">10 → 8</text><text x="66" y="176">17 → 15</text><text x="176" y="176">100 → 64</text></g>
+          <path d="M240 210 q16 -20 34 -4" stroke="#ff9f7a" stroke-width="4" fill="none"/><circle cx="268" cy="214" r="10" fill="#ff9f7a"/>
+        </g>
+        <g data-o="frame" tabindex="0" aria-label="흩어진 사진 액자">
+          <rect x="350" y="80" width="140" height="120" rx="8" fill="#8a6a4a" filter="url(#soft)"/>
+          <rect x="362" y="92" width="116" height="96" fill="#0e2a35"/>
+          <g id="frameTiles" opacity=".85"><rect x="366" y="96" width="34" height="28" fill="#ff9f7a"/><rect x="404" y="128" width="34" height="28" fill="#7ff3e6"/><rect x="440" y="96" width="34" height="28" fill="#ffd166"/><rect x="366" y="158" width="34" height="26" fill="#fff4e6"/><rect x="440" y="158" width="34" height="26" fill="#ff7aa8"/></g>
+          <text x="420" y="222" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd166" id="frameLbl">조각이 뒤섞인 사진</text>
+        </g>
+        <g data-o="tanks" tabindex="0" aria-label="산소 탱크 세 개">
+          <rect x="70" y="270" width="250" height="124" rx="12" fill="#0b3a48" stroke="#6f8c96" stroke-width="3"/>
+          <g fill="url(#metal)" stroke="#d6e6ec" stroke-width="2"><rect x="92" y="282" width="56" height="104" rx="20"/><rect x="170" y="306" width="50" height="80" rx="18"/><rect x="242" y="330" width="44" height="56" rx="16"/></g>
+          <g font-family="Jua" font-size="16" fill="#0a3442" text-anchor="middle"><text x="120" y="340">8L</text><text x="195" y="352">5L</text><text x="264" y="364">3L</text></g>
+          <text x="195" y="264" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd166">산소 탱크</text>
+        </g>
+        <g data-o="ctrlDoor" tabindex="0" aria-label="통제실 문">
+          <rect x="560" y="140" width="130" height="256" rx="18" fill="url(#metal)" filter="url(#soft)"/>
+          <rect x="574" y="156" width="102" height="230" rx="12" fill="#4f6a75"/>
+          <text x="625" y="230" text-anchor="middle" font-size="34">📡</text>
+          <rect x="606" y="276" width="40" height="40" rx="6" fill="#0a3442"/><text x="626" y="302" text-anchor="middle" font-family="Jua" font-size="13" fill="#7ff3e6">0~9</text>
+          <rect id="ctrlOpen" x="574" y="156" width="102" height="230" rx="12" fill="#7ff3e6" opacity="0"/>
+        </g>
+        <g data-o="microscope" tabindex="0" aria-label="현미경">
+          <rect x="480" y="332" width="60" height="10" rx="3" fill="#5d7884"/><path d="M500 332 V300 l14 -30" stroke="#d6e6ec" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="506" y="256" width="14" height="22" rx="4" fill="#ff9f7a" transform="rotate(25 513 267)"/>
+        </g>
+      </g>
+
+      <!-- ===== 통제실 ===== -->
+      <g id="r2" style="display:none">
+        <g data-o="aquarium" tabindex="0" aria-label="큰 수족관">
+          <rect x="30" y="70" width="320" height="230" rx="16" fill="url(#sea)" stroke="#d6e6ec" stroke-width="6" filter="url(#soft)"/>
+          <g fill="#ffd166"><use href="#fish" x="70" y="120"/><use href="#fish" x="230" y="210"/></g>
+          <g fill="#ff7aa8"><use href="#fish" x="150" y="150"/><use href="#fish" x="260" y="110"/></g>
+          <g fill="#c9d6dc"><use href="#fish" x="90" y="240"/><use href="#fish" x="190" y="260"/></g>
+          <g stroke="#062430" stroke-width="2"><path d="M156 144 v12M162 144 v12"/><path d="M96 234 v12"/></g>
+          <path d="M40 300 q30 -40 18 -70 M80 300 q-10 -30 10 -50 M300 300 q20 -50 0 -80" stroke="#2bd48a" stroke-width="6" fill="none"/>
+          <text x="190" y="92" text-anchor="middle" font-family="Jua" font-size="13" fill="#e9fbff">물고기들이 쉴 새 없이 헤엄쳐요</text>
+        </g>
+        <g data-o="log" tabindex="0" aria-label="관찰 기록판">
+          <rect x="60" y="316" width="150" height="76" rx="8" fill="#fff4e6" filter="url(#soft)"/><rect x="118" y="308" width="34" height="14" rx="4" fill="#8a6a4a"/>
+          <g stroke="#c8b08a" stroke-width="3"><path d="M78 344H192M78 360H180M78 376H190"/></g>
+          <text x="135" y="338" text-anchor="middle" font-family="Jua" font-size="12" fill="#a8432c">관찰 기록</text>
+        </g>
+        <g data-o="sonar" tabindex="0" aria-label="해파리 소나">
+          <rect x="420" y="80" width="220" height="200" rx="18" fill="#123a44" stroke="#6f8c96" stroke-width="5" filter="url(#soft)"/>
+          <circle cx="530" cy="180" r="74" fill="#04222b" stroke="#2bd4c4" stroke-width="3"/>
+          <g stroke="#2bd4c4" stroke-width="1.5" fill="none" opacity=".6"><circle cx="530" cy="180" r="50"/><circle cx="530" cy="180" r="26"/><path d="M456 180H604M530 106V254"/></g>
+          <path id="sweep" d="M530 180 L590 140" stroke="#7ff3e6" stroke-width="3" opacity="0"/>
+          <rect x="606" y="230" width="26" height="36" rx="4" fill="#0a3442"/><rect id="cardSlot" x="612" y="236" width="14" height="4" fill="#3a5560"/>
+          <text x="530" y="300" text-anchor="middle" font-family="Jua" font-size="13" fill="#ffd166">해파리 소나</text>
+        </g>
+        <g data-o="console" tabindex="0" aria-label="조종 계기판">
+          <rect x="420" y="320" width="300" height="74" rx="12" fill="#2b4650"/>
+          <g><circle cx="460" cy="352" r="12" fill="#ff6b6b"/><circle cx="500" cy="352" r="12" fill="#ffd166"/><circle cx="540" cy="352" r="12" fill="#2bd48a"/></g>
+          <rect x="580" y="336" width="120" height="34" rx="6" fill="#04222b"/><text x="640" y="359" text-anchor="middle" font-family="Jua" font-size="14" fill="#7ff3e6">수심 2,800m</text>
+        </g>
+      </g>
+
+      <defs>
+        <g id="mongsil">
+          <g class="mong">
+            <ellipse cx="0" cy="58" rx="46" ry="8" fill="#0006"/>
+            <rect x="26" y="4" width="18" height="40" rx="8" fill="#ffcf3a" stroke="#c99a10" stroke-width="2"/>
+            <path d="M28 30 q22 -4 18 -24" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <ellipse cx="0" cy="34" rx="36" ry="26" fill="#fff" stroke="#e1d9cf" stroke-width="2"/>
+            <circle cx="6" cy="-4" r="28" fill="#fff" stroke="#e1d9cf" stroke-width="2"/>
+            <ellipse cx="-18" cy="-18" rx="11" ry="16" fill="#c08a58" transform="rotate(-22 -18 -18)"/>
+            <path d="M-22 -24 q28 -6 56 0" stroke="#ff8a6b" stroke-width="5" fill="none"/>
+            <g fill="#bff6ffaa" stroke="#ff8a6b" stroke-width="3"><circle cx="-4" cy="-24" r="8"/><circle cx="16" cy="-24" r="8"/></g>
+            <ellipse cx="-4" cy="-2" rx="10" ry="9" fill="#e2b07e"/>
+            <g class="eye"><circle cx="-4" cy="-2" r="4.6" fill="#1a1426"/><circle cx="16" cy="-2" r="4.6" fill="#1a1426"/></g>
+            <circle cx="-2.5" cy="-3.5" r="1.6" fill="#fff"/><circle cx="17.5" cy="-3.5" r="1.6" fill="#fff"/>
+            <ellipse cx="7" cy="10" rx="5.5" ry="4" fill="#ff8fa0"/>
+            <ellipse cx="-12" cy="8" rx="5" ry="3" fill="#ffb3c0" opacity=".7"/><ellipse cx="26" cy="8" rx="5" ry="3" fill="#ffb3c0" opacity=".7"/>
+            <path d="M-24 22 q30 10 58 0" stroke="#ff8a6b" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#e1d9cf" stroke-width="2"><ellipse cx="-16" cy="56" rx="10" ry="7"/><ellipse cx="16" cy="56" rx="10" ry="7"/></g>
+          </g>
+        </g>
+        <g id="photo">
+          <rect width="300" height="300" fill="#1b8aa6"/><rect y="220" width="300" height="80" fill="#e6cf9a"/>
+          <circle cx="250" cy="50" r="26" fill="#bff6ff" opacity=".5"/>
+          <g transform="translate(80 170) scale(1.25)"><use href="#mongsil"/></g>
+          <g transform="translate(205 160)"><ellipse cx="0" cy="-20" rx="38" ry="34" fill="#ff8a6b"/><g fill="#ff8a6b" stroke="#ff8a6b" stroke-width="10" stroke-linecap="round"><path d="M-30 6 q-14 40 -4 60" fill="none"/><path d="M-12 10 q-6 40 2 58" fill="none"/><path d="M12 10 q6 40 -2 58" fill="none"/><path d="M30 6 q14 40 4 60" fill="none"/></g><circle cx="-12" cy="-22" r="6" fill="#1a1426"/><circle cx="12" cy="-22" r="6" fill="#1a1426"/><path d="M-8 -6 q8 6 16 0" stroke="#1a1426" stroke-width="3" fill="none"/></g>
+          <g><rect x="36" y="66" width="228" height="68" rx="10" fill="#fff4e6" stroke="#8a6a4a" stroke-width="4"/><g font-family="Jua" font-size="52" fill="#a8432c" text-anchor="middle"><text x="78" y="120">2</text><text x="128" y="120">3</text><text x="176" y="120">2</text><text x="224" y="120">1</text></g><path d="M205 134 L200 160" stroke="#8a6a4a" stroke-width="6"/></g>
+          <text x="150" y="44" text-anchor="middle" font-family="Jua" font-size="20" fill="#fff4e6">팔팔이의 비밀 팻말</text>
+        </g>
+      </defs>
+      <use id="dogUse" href="#mongsil" x="110" y="330" data-o="dog" tabindex="0" aria-label="몽실이"/>
+    </svg>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" hidden></div>
+  </div>
+  <div id="msg" aria-live="polite"><span class="ic">🫧</span><span id="msgT">연구소 전기가 나가고 문이 잠겼어요!</span></div>
+</section>
+
+<aside>
+  <div class="card">
+    <h3>🎒 가방 <span class="small" id="selName"></span></h3>
+    <div class="inv" id="inv"></div>
+    <div class="itemname" id="itemHint">아이템을 눌러 고르거나 읽어요.</div>
+  </div>
+  <div class="card">
+    <h3>⭐ 진행도 <span class="small" id="progN">0/7</span></h3>
+    <ul class="prog" id="prog"></ul>
+  </div>
+  <div class="card">
+    <h3>📝 메모장</h3>
+    <textarea id="memo" aria-label="메모장" placeholder="알아낸 숫자와 단서를 적어 두세요."></textarea>
+  </div>
+</aside>
+</div>
+<footer>키보드: ← → 로 방 이동 · Esc로 창 닫기 · 종이와 펜을 준비하면 좋아요</footer>
+</div>
+
+<div id="modal" hidden><div class="mcard" id="mc" role="dialog" aria-modal="true"></div></div>
+<div id="ov">
+  <div class="mcard">
+    <h2 id="ovT">깊은 바다 연구소</h2>
+    <svg viewBox="-60 -70 120 140" width="120" height="140" aria-hidden="true"><use href="#mongsil"/></svg>
+    <p id="ovP">물안경을 쓴 몽실이가 수심 2,800m 해저 연구소에 견학을 왔다가 정전으로 갇혔어요! 문어 박사와 친구 팔팔이는 퇴근해 버렸고, 남은 건 탈출 잠수정 하나뿐. 퍼즐 일곱 개가 사슬처럼 이어져 있어요.</p>
+    <div class="paper small" style="text-align:start">힌트 한 번 <b>150초</b> · 틀린 비밀번호 <b>40초</b> · 소나에서 해파리를 잘못 고르면 <b>60초</b> 벌점</div>
+    <button id="go">잠수 시작 🫧</button>
+  </div>
+</div>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'9편',icon:'🐙',title:'깊은 바다 연구소'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep9`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const CFG={ep:9,key:'mongsil9',icon:'🫧',hint:150,wrong:40,rooms:['도킹실','연구실','통제실'],
+  canEnter:n=>n===0||(n===1&&F.lab)||(n===2&&F.ctrl),lockMsg:['','연구실 문이 잠겨 있어요. 도킹실의 문을 살펴보세요.','통제실 문이 잠겨 있어요. 연구실 안쪽 문을 살펴보세요.'],
+  dog:[[110,330],[400,340],[330,330]],bubble:[[8,50],[42,46],[34,46]],fxCount:30,fxSize:[4,10],
+  startMsg:'연구소 전기가 나가고 문이 잠겼어요! 물건을 눌러 살펴보세요.',
+  ranks:['🏆 전설의 심해 탐험가','🥇 수석 연구원','🥈 견습 잠수부','🥉 꼬마 잠수부'],
+  winTitle:'부우웅~ 탈출 성공! 🐳',winText:'잠수정이 물살을 가르며 떠올라 몽실이는 햇살 반짝이는 바다 위로 나왔어요!',
+  tips:[['둥근 창 밖 물고기들, 귀엽다… 그런데 일기장도 읽어 봐야겠죠?','산호 탑은 옆에서 보면 큰 탑 뒤에 작은 탑이 숨어요.'],['칠판의 숫자, 뭔가 이상해요. 10이 8이라니?','산소 탱크는 눈금이 없어요. 붓고 옮기고 또 붓고!'],['소나 숫자는 둘레 여덟 칸의 해파리 수예요.','물고기 기록… 원 세 개를 겹쳐 그려 볼까요?']],
+  tipsX:0};
+const STEPS=[['sky','산호 탑 세우기'],['jug','산소 탱크 나누기'],['photo','조각 사진 맞추기'],['octo','팔팔이 숫자 읽기'],['sonar','해파리 찾기'],['fish','물고기 기록 분석'],['hatch','잠수정 출발']];
+const ITEMS={
+  card:{n:'소나 카드',read:false,svg:'<svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="4" fill="#7ff3e6"/><rect x="5" y="14" width="30" height="5" fill="#0a3442"/><circle cx="28" cy="26" r="3" fill="#ff8a6b"/></svg>'},
+  ign:{n:'시동 열쇠',read:false,svg:'<svg viewBox="0 0 40 40"><circle cx="12" cy="20" r="8" fill="none" stroke="#ffcf3a" stroke-width="4"/><path d="M20 20 H36 M30 20 V27 M35 20 V25" stroke="#ffcf3a" stroke-width="4"/><circle cx="12" cy="20" r="3" fill="#ff8a6b"/></svg>'},
+  photo:{n:'완성한 사진',read:true,svg:'<svg viewBox="0 0 300 300"><use href="#photo"/></svg>'}
+};
+const HINTS={
+ '산호 탑':['오른쪽·왼쪽 숫자는 그쪽에서 바라볼 때 보이는 탑 수예요. 왼쪽이 4인 줄은 1 2 3 4, 왼쪽이 1인 줄은 맨 앞이 4예요.','완성: 2143 / 4312 / 3421 / 1234. 4층 탑 자리 3·1·2·4 → 연구실 문 3124.'],
+ '산소 탱크':['8L에서 5L를 채우고, 5L에서 3L로 옮기는 걸 되풀이해 보세요.','8→5, 5→3, 3→8, 5→3, 8→5, 5→3, 3→8 이면 8L와 5L 탱크에 4L씩 남아요.'],
+ '조각 사진':['맨 윗줄을 먼저 완성하고, 아래 두 줄은 빈칸을 돌리며 맞춰요.','사진 속 팔팔이의 팻말에는 2321이 적혀 있어요.'],
+ '팔팔이 숫자':['팔팔이는 여덟이 되면 자리를 올려요. 오른쪽부터 자리 값이 1, 8, 64, 512예요.','2×512 + 3×64 + 2×8 + 1 = 1233 → 통제실 문.'],
+ '해파리 소나':['소나 카드는 산소 탱크에서 나와요. 숫자는 둘레 여덟 칸에 있는 해파리 수예요. 3과 1부터 보세요.','해파리(줄,칸): 1줄4칸 · 2줄2칸 · 3줄5칸 · 4줄1칸 · 4줄3칸 · 5줄5칸.'],
+ '물고기 기록':['특징 없는 회색 물고기 수는 도킹실 일기장에 있어요. 원 세 개를 겹친 그림에서 가운데(세 특징 모두)부터 구하세요.','세 특징 모두 2 · 노랑+긴 꼬리(줄무늬 없음) 3 · 긴 꼬리만 4 · 해파리 6 → 잠수정 암호 2634.']
+};
+/* ===== 몽실이 방탈출 공통 엔진 (9·10편) ===== */
+const $=id=>document.getElementById(id);
+let F,inv,sel,t0,timer,penalty,hintLvl,room;
+function msg(t,ic){$('msgT').textContent=t;$('msg').querySelector('.ic').textContent=ic||CFG.icon}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+const modal=$('modal'),mc=$('mc');
+let onClose=null;
+function open(html,noClose){mc.innerHTML=html+(noClose?'':'<button class="ghost" data-close>닫기</button>');modal.hidden=false;const f=mc.querySelector('button,[tabindex]');f&&f.focus()}
+function close(){modal.hidden=true;onClose&&onClose();onClose=null}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+let bubT;
+function say(t){const b=$('bubble');b.textContent=t;b.hidden=false;const p=CFG.bubble[room];b.style.left=p[0]+'%';b.style.top=p[1]+'%';clearTimeout(bubT);bubT=setTimeout(()=>b.hidden=true,4200)}
+addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('kbd')});addEventListener('pointerdown',()=>document.body.classList.remove('kbd'));
+(function(){const s=$('fx');let h='';for(let i=0;i<CFG.fxCount;i++){const sz=CFG.fxSize[0]+Math.random()*CFG.fxSize[1];h+=`<i style="left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:${-Math.random()*12}s;--dx:${-30+Math.random()*60}px"></i>`}s.innerHTML=h})();
+
+/* 가방 */
+function drawInv(){
+  $('inv').innerHTML=[0,1,2,3].map(i=>{const k=inv[i];if(!k)return '<span class="slot empty" aria-hidden="true"></span>';
+    return `<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`}).join('');
+  $('selName').textContent=sel?ITEMS[sel].n+' 고름':'';
+}
+function give(k){if(!inv.includes(k))inv.push(k);drawInv()}
+function take(k){inv=inv.filter(x=>x!==k);if(sel===k)sel=null;drawInv()}
+$('inv').addEventListener('click',e=>{const b=e.target.closest('.slot[data-i]');if(!b)return;const k=b.dataset.i;
+  if(ITEMS[k].read){readItem(k);return}
+  sel=sel===k?null:k;drawInv();$('itemHint').textContent=sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.'});
+function useSel(k){if(sel===k){take(k);$('itemHint').textContent='아이템을 썼어요.';return true}return false}
+
+/* 진행도 */
+function drawProg(){const d=STEPS.filter(([k])=>F[k+'Done']).length;$('progN').textContent=d+'/'+STEPS.length;
+  $('prog').innerHTML=STEPS.map(([k,t],i)=>`<li class="${F[k+'Done']?'done':''}"><span class="dot">${F[k+'Done']?'✓':i+1}</span>${F[k+'Done']?t:'???'}</li>`).join('')}
+function done(k){if(!F[k+'Done']){F[k+'Done']=1;drawProg()}}
+
+/* 키패드 */
+function keypad(title,desc,ans,onOk){
+  const len=ans.length;let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${'_'.repeat(len)}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:var(--amber);color:var(--onAmber)">확인</button></div><p class="small">틀리면 ${CFG.wrong}초 벌점</p>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<len)return;if(entry===ans){close();onOk();return}addPen(CFG.wrong);shake();msg(`삐빅! 비밀번호가 틀렸어요. ${CFG.wrong}초 벌점.`,'🔒');entry=''}
+    else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')});
+}
+
+/* 힌트 */
+function hintUI(){
+  open(`<h2>💡 어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 ${CFG.hint}초 벌점 · 퍼즐마다 두 단계(두 번째는 거의 정답)</p>
+  <div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}"><span>${k}</span><span class="small">${hintLvl[k]||0}/2</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;let t;
+    if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(CFG.hint);t=HINTS[k][l];b.lastElementChild.textContent=`${l+1}/2`}$('hout').style.display='';$('hout').textContent=k+': '+t});
+}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+
+/* 방 이동 */
+function show(){
+  CFG.rooms.forEach((_,i)=>$('r'+i).style.display=i===room?'':'none');
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',+t.dataset.room===room));
+  CFG.rooms.forEach((_,i)=>{const l=$('lock'+i);if(l)l.textContent=CFG.canEnter(i)?'':'🔒'});
+  const d=$('dogUse');const p=CFG.dog[room];d.setAttribute('x',p[0]);d.setAttribute('y',p[1]);
+  $('room').classList.remove('fade');void $('room').offsetWidth;$('room').classList.add('fade');
+}
+function go(n){if(!timer||!modal.hidden||n<0||n>=CFG.rooms.length||n===room)return;if(!CFG.canEnter(n)){msg(CFG.lockMsg[n],'🔒');return}room=n;show();msg(CFG.rooms[room]+'(으)로 왔어요.','👣')}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)go(+t.dataset.room)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden){close();return}if(modal.hidden&&timer&&!e.target.closest('textarea,input')){if(e.key==='ArrowLeft')go(room-1);if(e.key==='ArrowRight')go(room+1)}});
+
+const svg=$('room');
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer&&modal.hidden)act(g.dataset.o)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.o){e.preventDefault();if(timer&&modal.hidden)act(e.target.dataset.o)}});
+function padHits(){document.querySelectorAll('#room g[data-o]').forEach(g=>{if(g.querySelector(':scope > .hit'))return;const shown=g.closest('[id^=r]');const was=shown&&shown.style.display;if(shown)shown.style.display='';
+  const bb=g.getBBox();if(shown)shown.style.display=was;const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','hit');r.setAttribute('x',bb.x-4);r.setAttribute('y',bb.y-4);r.setAttribute('width',bb.width+8);r.setAttribute('height',bb.height+8);r.setAttribute('fill','#fff');r.setAttribute('opacity','0.001');g.insertBefore(r,g.firstChild)})}
+function dogTip(){const t=CFG.tips[room];say(t[(Math.random()*t.length)|0])}
+
+/* 메모장 */
+try{$('memo').value=localStorage.getItem(CFG.key+'-memo')||''}catch(e){}
+$('memo').addEventListener('input',()=>{try{localStorage.setItem(CFG.key+'-memo',$('memo').value)}catch(e){}});
+
+/* 시작과 끝 */
+function reset(){F={};inv=[];sel=null;penalty=0;hintLvl={};room=0;$('hp').textContent='+0초';$('tm').textContent='00:00';resetExtra();drawInv();drawProg();show();msg(CFG.startMsg,CFG.icon)}
+function win(){
+  const s=elapsed();clearInterval(timer);timer=null;
+  let best=null;try{best=+localStorage.getItem(CFG.key+'-best')||null;if(!best||s<best)localStorage.setItem(CFG.key+'-best',s)}catch(e){}
+  try{parent!==window&&parent.postMessage({mongsil:'clear',ep:CFG.ep,time:s},'*')}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const R=CFG.ranks,rank=used===0&&penalty===0?R[0]:used===0?R[1]:used<=3?R[2]:R[3];
+  $('ovT').textContent=CFG.winTitle;
+  $('ovP').textContent=`${CFG.winText} 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함) · 등급 ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('탈출 성공!','🎉');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+
+
+/* ---------- 산호 탑 (스카이스크래퍼) ---------- */
+const SKY_L=[2,1,2,4],SKY_R=[2,3,3,1];let sky;
+function skyUI(){
+  let h='<span></span><span></span><span></span><span></span><span></span><span></span>';
+  for(let r=0;r<4;r++){h+=`<span>${SKY_L[r]}</span>`;for(let c=0;c<4;c++)h+=`<button data-c="${r},${c}" data-v="${sky[r][c]}" aria-label="${r+1}줄 ${c+1}칸">${sky[r][c]||''}</button>`;h+=`<span>${SKY_R[r]}</span>`}
+  open(`<h2>🪸 산호 탑 판</h2><div class="paper">“가로줄·세로줄마다 1~4층 산호 탑이 하나씩. 양옆 숫자는 <b>그쪽에서 바라볼 때 보이는 탑의 수</b>예요. 큰 탑 뒤의 작은 탑은 가려져 안 보여요.<br><b>각 줄에서 4층 탑이 몇 번째 칸에 있는지</b> 위 줄부터 읽으면 연구실 문 비밀번호.” — 문어 박사</div>
+  <div class="sky" id="skyG">${h}</div><p class="small">칸을 누를 때마다 1→2→3→4→빈칸. 메모용이에요.</p>`);
+  $('skyG').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const [r,c]=b.dataset.c.split(',').map(Number);sky[r][c]=(sky[r][c]+1)%5;b.textContent=sky[r][c]||'';b.dataset.v=sky[r][c]});
+}
+
+/* ---------- 일기장 ---------- */
+const DIARY=['3월 2일 — 문어 팔팔이가 숫자를 배웠다! 다리가 여덟 개라 0부터 7까지만 쓰고, <b>여덟이 되면 앞자리를 하나 올린다</b>. 그러니까 팔팔이가 “10”이라고 쓰면 우리 셈으로는 8이다.',
+ '3월 9일 — 수족관 물고기를 세었다. <b>줄무늬도 노랑도 긴 꼬리도 없는 평범한 회색 물고기는 3마리</b>. 나머지는 모두 셋 중 하나 이상의 특징이 있다.',
+ '3월 15일 — 산소 탱크는 눈금이 없다. 탈출 잠수정에 넣으려면 <b>4리터씩 두 통</b>으로 나눠야 압력이 맞는다.',
+ '3월 21일 — 잠수정 시동 열쇠는 소나 상자 속에 넣었다. 소나는 <b>카드</b>를 꽂아야 켜진다. 사진은 팔팔이가 장난으로 조각조각 섞어 놓았다…'];
+function diaryUI(){open(`<h2>📔 연구원 일기장</h2><div class="paper" style="font-size:16px;line-height:1.85">${DIARY.map(d=>`<p style="margin:0 0 10px">${d}</p>`).join('')}</div>`)}
+
+/* ---------- 산소 탱크 ---------- */
+const CAP=[8,5,3];let tank,tankSel;
+function tankUI(){
+  const draw=()=>{$('tk').innerHTML=tank.map((v,i)=>`<button class="tank" data-t="${i}" aria-pressed="${tankSel===i}" aria-label="${CAP[i]}리터 탱크, ${v}리터"><span class="glass" style="height:${40+CAP[i]*18}px"><span class="water" style="height:${v/CAP[i]*100}%"></span></span><b>${v} / ${CAP[i]}L</b></button>`).join('');
+    if(tank[0]===4&&tank[1]===4)setTimeout(()=>{if(F.jugDone)return;done('jug');give('card');close();msg('쉬익~ 압력이 맞춰지자 탱크 받침대에서 소나 카드가 튀어나왔어요!','🎫')},500)};
+  open(`<h2>🫙 산소 탱크</h2><p>8L 탱크에만 산소가 꽉 차 있어요. 탱크를 하나 고르고 다른 탱크를 누르면 넘치기 직전까지 옮겨요.<br><b>8L와 5L 탱크에 4L씩</b> 담으면 성공!</p><div class="tanks" id="tk"></div><div class="row"><span class="small" id="tkN">옮긴 횟수 0</span><button class="ghost" id="tkR">처음부터</button></div>`);
+  let n=0;draw();
+  $('tk').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||F.jugDone)return;const i=+b.dataset.t;
+    if(tankSel===null){if(tank[i]>0)tankSel=i}else if(tankSel===i)tankSel=null;else{const a=tankSel,amt=Math.min(tank[a],CAP[i]-tank[i]);tank[a]-=amt;tank[i]+=amt;tankSel=null;n++;$('tkN').textContent='옮긴 횟수 '+n}draw()});
+  $('tkR').addEventListener('click',()=>{tank=[8,0,0];tankSel=null;n=0;$('tkN').textContent='옮긴 횟수 0';draw()});
+}
+
+/* ---------- 조각 사진 (밀기 퍼즐) ---------- */
+let tiles;
+function shuffleTiles(){let t=[0,1,2,3,4,5,6,7,8],seed=97;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;let prev=-1;
+  for(let k=0;k<160;k++){const z=t.indexOf(8),r=z/3|0,c=z%3;const nb=[];if(r>0)nb.push(z-3);if(r<2)nb.push(z+3);if(c>0)nb.push(z-1);if(c<2)nb.push(z+1);const opts=nb.filter(x=>x!==prev);const m=opts[(rnd()*opts.length)|0];[t[z],t[m]]=[t[m],t[z]];prev=z}
+  return t}
+function slideUI(){
+  const draw=()=>{$('sl').innerHTML=tiles.map((p,i)=>p===8&&!F.photoDone?`<button class="gap" data-s="${i}" aria-label="빈칸"></button>`:`<button data-s="${i}" aria-label="조각 ${p+1}"><svg viewBox="${(p%3)*100} ${(p/3|0)*100} 100 100"><use href="#photo"/></svg></button>`).join('')};
+  open(`<h2>🖼 뒤섞인 사진</h2><p>빈칸 옆 조각을 눌러 밀어요. 원래 사진으로 되돌려 보세요.</p><div class="slide" id="sl"></div><p class="small" id="slN">밀어 넣은 횟수 0</p>`);
+  let n=0;draw();
+  $('sl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||F.photoDone)return;const i=+b.dataset.s,z=tiles.indexOf(8);
+    const ok=(Math.abs(i-z)===3)||(Math.abs(i-z)===1&&(i/3|0)===(z/3|0));if(!ok)return;[tiles[i],tiles[z]]=[tiles[z],tiles[i]];n++;$('slN').textContent='밀어 넣은 횟수 '+n;
+    if(tiles.every((p,k)=>p===k)){F.photoDone=1;done('photo');draw();give('photo');$('frameLbl').textContent='팔팔이와 몽실이 사진';$('frameTiles').setAttribute('opacity',0);msg('짜잔! 사진이 완성됐어요. 가방에서 사진을 눌러 자세히 볼 수 있어요.','🖼')}else draw()});
+}
+function readItem(k){if(k==='photo')open(`<h2>🖼 팔팔이와 몽실이</h2><svg viewBox="0 0 300 300" style="max-width:320px;border-radius:14px"><use href="#photo"/></svg><p class="small">사진 뒷면: “팔팔이가 직접 정한 통제실 비밀번호예요. 팔팔이 글씨 그대로!”</p>`)}
+
+/* ---------- 해파리 소나 (지뢰 찾기) ---------- */
+const JELLY=['0,3','1,1','2,4','3,0','3,2','4,4'],REVEAL=['0,4','1,0','1,4','2,1','2,3','3,1','4,3','0,0','2,2','4,1','3,3'];let marks;
+function nbCount(r,c){let n=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if((a||b)&&JELLY.includes((r+a)+','+(c+b)))n++;return n}
+function sonarUI(){
+  let h='';for(let r=0;r<5;r++)for(let c=0;c<5;c++){const k=r+','+c;h+=REVEAL.includes(k)?`<span aria-label="${r+1}줄 ${c+1}칸 숫자 ${nbCount(r,c)}">${nbCount(r,c)}</span>`:`<button data-m="${k}" aria-pressed="${marks.has(k)}" aria-label="${r+1}줄 ${c+1}칸">${marks.has(k)?'🪼':''}</button>`}
+  open(`<h2>📡 해파리 소나</h2><p>시동 열쇠 상자 둘레에 <b>해파리 6마리</b>가 숨어 있어요. 숫자는 둘레 여덟 칸(대각선 포함)에 있는 해파리 수예요. 해파리가 있는 칸을 모두 눌러 표시하고 확인하세요.</p><div class="sonar" id="so">${h}</div><div class="row"><span class="small" id="soN">표시 ${marks.size} / 6</span><button id="soOk">확인</button></div><p class="small">잘못 확인하면 ${60}초 벌점</p>`);
+  $('so').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;marks.has(k)?marks.delete(k):marks.add(k);b.textContent=marks.has(k)?'🪼':'';b.setAttribute('aria-pressed',marks.has(k));$('soN').textContent=`표시 ${marks.size} / 6`});
+  $('soOk').addEventListener('click',()=>{if(marks.size!==6){msg('해파리는 정확히 6마리예요.','🪼');shake();return}
+    if(JELLY.every(k=>marks.has(k))){done('sonar');F.sonarDone=1;close();give('ign');$('sweep').setAttribute('opacity',0);msg('삐-삐-삐! 해파리를 피해 상자가 열렸어요. 시동 열쇠를 얻었어요!','🔑')}
+    else{addPen(60);shake();msg('찌릿! 해파리를 건드렸어요. 60초 벌점.','⚡')}});
+}
+
+/* ---------- 관찰 기록 ---------- */
+function logUI(){open(`<h2>📋 수족관 관찰 기록</h2><div class="paper" style="font-size:16px;line-height:1.85">
+  수족관 물고기 <b>전체 20마리</b><br>· 줄무늬 있음 <b>8</b> · 노란색 <b>9</b> · 긴 꼬리 <b>10</b><br>· 줄무늬이면서 노랑 <b>4</b> · 줄무늬이면서 긴 꼬리 <b>3</b> · 노랑이면서 긴 꼬리 <b>5</b><br><span class="small">(두 특징을 함께 가진 수에는 세 특징을 모두 가진 물고기도 들어 있어요)</span></div>
+  <div class="venn"><svg viewBox="0 0 320 250" role="img" aria-label="겹친 원 세 개 메모 그림"><g fill="none" stroke-width="3"><circle cx="120" cy="100" r="72" stroke="#ff9f7a"/><circle cx="200" cy="100" r="72" stroke="#ffd166"/><circle cx="160" cy="165" r="72" stroke="#7ff3e6"/></g><g font-family="Jua" font-size="14" fill="#e9fbff"><text x="60" y="40">줄무늬</text><text x="232" y="40">노랑</text><text x="136" y="246">긴 꼬리</text></g></svg></div>`)}
+
+/* ---------- 잠수정 ---------- */
+function hatchClick(){
+  if(!F.ign){if(useSel('ign')){F.ign=1;$('ignite').setAttribute('fill','#2bd48a');msg('찰칵! 시동 열쇠를 꽂자 해치에 암호 화면이 켜졌어요.','🔑');return}msg('잠수정 해치에 열쇠 구멍이 있어요. 시동 열쇠가 필요해요.','🔒');return}
+  keypad('🚤 잠수정 출발 암호',`<div class="paper" style="font-size:15px">출발 암호 네 자리<ol><li>세 가지 특징을 <b>모두</b> 가진 물고기 수</li><li>소나에 잡힌 해파리 수</li><li>노랑이고 꼬리가 길지만 <b>줄무늬는 없는</b> 물고기 수</li><li><b>긴 꼬리만</b> 가진 물고기 수</li></ol></div>`,'2634',()=>{done('fish');done('hatch');$('hatchGlow').setAttribute('opacity',.8);win()});
+}
+
+/* ---------- 물건 ---------- */
+function act(o){
+  switch(o){
+    case 'dog':dogTip();break;
+    case 'porthole':msg('창밖으로 물고기 떼가 지나가요. 저 멀리 고래 노랫소리도 들려요.','🐟');break;
+    case 'diary':diaryUI();break;
+    case 'coral':skyUI();break;
+    case 'labDoor':if(F.lab){go(1);break}keypad('🔬 연구실 문','<p class="small">산호 그림이 새겨진 네 자리 자물쇠.</p>','3124',()=>{F.lab=1;done('sky');$('labOpen').setAttribute('opacity',.35);show();msg('치익~ 연구실 문이 열렸어요. 위쪽 탭이나 → 키로 이동해요.','🔬')});break;
+    case 'hatch':hatchClick();break;
+    case 'board':msg('칠판에 문어 박사가 팔팔이에게 숫자를 가르친 흔적이 있어요. “7 → 7, 10 → 8, 17 → 15, 100 → 64”','🐙');break;
+    case 'frame':slideUI();break;
+    case 'tanks':if(F.jugDone){msg('산소 탱크는 4L씩 잘 나눠져 있어요.','🫙');break}tankUI();break;
+    case 'microscope':msg('현미경 속에서 아주 작은 플랑크톤이 꼬물꼬물. 퍼즐과는 상관없어 보여요.','🔬');break;
+    case 'ctrlDoor':if(F.ctrl){go(2);break}keypad('📡 통제실 문','<p class="small">“이 문은 <b>사람 숫자</b>만 알아들어요.” 네 자리 자물쇠.</p>','1233',()=>{F.ctrl=1;done('octo');$('ctrlOpen').setAttribute('opacity',.35);show();msg('철컥! 통제실 문이 열렸어요.','📡')});break;
+    case 'aquarium':msg('물고기들이 너무 빨라서 셀 수가 없어요. 관찰 기록을 보는 게 낫겠어요.','🐠');break;
+    case 'log':logUI();break;
+    case 'sonar':if(F.sonarDone){msg('소나 상자는 이미 열려 있어요.','📡');break}
+      if(!F.sonarOn){if(useSel('card')){F.sonarOn=1;$('cardSlot').setAttribute('fill','#7ff3e6');$('sweep').setAttribute('opacity',1);msg('삑! 소나가 켜졌어요. 한 번 더 눌러 화면을 보세요.','📡')}else msg('소나 화면이 꺼져 있어요. 옆에 카드 꽂는 곳이 있어요.','📡');break}
+      sonarUI();break;
+    case 'console':msg('계기판에 수심 2,800m라고 떠 있어요. 잠수정은 도킹실에 있어요.','🧭');break;
+  }
+}
+function resetExtra(){sky=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];tank=[8,0,0];tankSel=null;tiles=shuffleTiles();marks=new Set();
+  ['labOpen','ctrlOpen','hatchGlow','sweep'].forEach(i=>$(i).setAttribute('opacity',0));$('ignite').setAttribute('fill','#3a5560');$('cardSlot').setAttribute('fill','#3a5560');$('frameLbl').textContent='조각이 뒤섞인 사진';$('frameTiles').setAttribute('opacity',.85)}
+padHits();reset();
+}
+</script>
+</body>
+</html>

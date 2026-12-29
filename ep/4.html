@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 4: 우주 정거장</title>
+<meta name="description" content="몽실이 방탈출 4: 우주 정거장. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1028;--ink:#eef3ff;--or:#ff8a3d;--cy:#5ef0ff;--panel:#1b2548}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.8vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--or)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--or);color:#2a1200;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nav b{font:400 22px Jua,sans-serif}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #5ef0ff44;background:#0b1028}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.25) drop-shadow(0 0 6px #5ef0ff88)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#inv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#inv .lbl{font-size:14px;opacity:.8}
+#slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{width:64px;height:64px;padding:4px;border-radius:14px;background:#ffffff14;border:2px solid transparent;min-height:0}
+.slot[aria-pressed=true]{border-color:var(--or);background:#ff8a3d33}
+.slot svg{width:100%;height:100%}
+.empty{width:64px;height:64px;border-radius:14px;border:2px dashed #ffffff26}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#05081acc;padding:12px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:18px;width:min(560px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--or)}
+.card p{margin:0}
+.card svg{width:100%;max-width:440px;height:auto}
+.term{background:#061018;color:#7fffd0;border-radius:10px;padding:12px 16px;text-align:start;width:100%;font-size:15px;border:1px solid #5ef0ff44}
+.term b{color:#fff}
+.paper{background:#eef3ff;color:#16203a;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 32px Jua,sans-serif;letter-spacing:.3em;background:#061018;border-radius:10px;padding:4px 18px;min-width:150px;color:#7fffd0}
+.pipes{display:grid;grid-template-columns:repeat(4,72px);gap:4px;background:#0b1028;padding:8px;border-radius:12px;position:relative}
+.pipes button{width:72px;height:72px;border-radius:8px;padding:0;background:#24305a;min-height:0}
+.pipes svg{width:100%;height:100%}
+.morse{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 18px;font-size:16px}
+.morse span{font-family:Jua;letter-spacing:.15em}
+.beacon{width:110px;height:110px;border-radius:50%;background:#3a1a10;border:6px solid #5a6a8a;transition:background .05s}
+.beacon.on{background:#ffb04a;box-shadow:0 0 40px #ffb04a}
+.robots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.robots div{background:#ffffff10;border-radius:12px;padding:8px;font-size:14px}
+.robots b{font:400 20px Jua,sans-serif;color:var(--cy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.85}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 4: 우주 정거장</h1>
+    <p>정거장 전기가 나갔어요! 탈출 포드를 타고 지구로 돌아가요.</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트 (+90초)</button>
+  </div>
+</header>
+<main>
+<div class="nav">
+  <button class="ghost" id="goL">◀ <span id="lName"></span></button>
+  <b id="rName">조종실</b>
+  <button class="ghost" id="goR"><span id="rNext"></span> ▶</button>
+</div>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="우주 정거장">
+  <defs>
+    <pattern id="panels" width="100" height="80" patternUnits="userSpaceOnUse"><rect width="100" height="80" fill="#1d2a4a"/><rect x="2" y="2" width="96" height="76" rx="6" fill="#22325a"/><circle cx="10" cy="10" r="2" fill="#3a4e80"/><circle cx="90" cy="70" r="2" fill="#3a4e80"/></pattern>
+    <radialGradient id="planet" cx=".35" cy=".35"><stop offset="0" stop-color="#7fd0ff"/><stop offset=".6" stop-color="#3a7ae8"/><stop offset="1" stop-color="#1a2a6a"/></radialGradient>
+    <g id="starsBg"><circle cx="20" cy="30" r="1.5" fill="#fff"/><circle cx="80" cy="12" r="1" fill="#fff"/><circle cx="140" cy="50" r="1.5" fill="#fff"/><circle cx="60" cy="80" r="1" fill="#fff"/><circle cx="170" cy="20" r="1" fill="#fff"/><circle cx="110" cy="90" r="1.2" fill="#fff"/></g>
+  </defs>
+  <rect width="800" height="500" fill="url(#panels)"/>
+  <rect y="400" width="800" height="100" fill="#141d38"/><g stroke="#2a3a66" stroke-width="2"><line x1="0" y1="430" x2="800" y2="430"/><line x1="0" y1="465" x2="800" y2="465"/></g>
+  <rect y="392" width="800" height="10" fill="#ff8a3d"/>
+
+  <!-- ===== LAB ===== -->
+  <g id="r0" style="display:none">
+    <g data-o="scope" tabindex="0" aria-label="망원경 별지도">
+      <rect x="40" y="40" width="250" height="170" rx="14" fill="#061018" stroke="#5ef0ff" stroke-width="4"/>
+      <use href="#starsBg" transform="translate(50 50)"/><use href="#starsBg" transform="translate(150 90) scale(.8)"/>
+      <circle cx="120" cy="110" r="3" fill="#ffe27a"/><circle cx="200" cy="80" r="3" fill="#ffe27a"/><circle cx="240" cy="160" r="3" fill="#ffe27a"/>
+      <text x="165" y="196" font-family="Jua" font-size="14" text-anchor="middle" fill="#5ef0ff">STAR MAP</text>
+      <path d="M300 300 L250 220 M300 300 L350 220" stroke="#5a6a8a" stroke-width="8"/><rect x="230" y="200" width="140" height="30" rx="14" fill="#8a9ac0" transform="rotate(-25 300 215)"/>
+    </g>
+    <g data-o="beacon" tabindex="0" aria-label="신호등">
+      <rect x="380" y="60" width="90" height="150" rx="10" fill="#2a3a66"/>
+      <circle id="miniBeacon" cx="425" cy="110" r="28" fill="#3a1a10" stroke="#5a6a8a" stroke-width="5"/>
+      <text x="425" y="180" font-family="Jua" font-size="15" text-anchor="middle" fill="#eef3ff">SIGNAL</text>
+    </g>
+    <g data-o="locker" tabindex="0" aria-label="냉동 보관함">
+      <rect x="540" y="80" width="200" height="310" rx="12" fill="#c8d8f0"/>
+      <rect id="lockerDoor" x="552" y="92" width="176" height="286" rx="8" fill="#e0ecff"/>
+      <path d="M600 160 l20 20 m0 -20 l-20 20 M640 150 v40 M620 170 h40" stroke="#5ab0ff" stroke-width="4"/>
+      <rect x="680" y="220" width="34" height="50" rx="4" fill="#0b1028"/>
+      <g fill="#7fffd0"><rect x="686" y="228" width="8" height="6"/><rect x="700" y="228" width="8" height="6"/><rect x="686" y="240" width="8" height="6"/><rect x="700" y="240" width="8" height="6"/><rect x="686" y="252" width="8" height="6"/><rect x="700" y="252" width="8" height="6"/></g>
+      <text x="640" y="320" font-family="Jua" font-size="16" text-anchor="middle" fill="#3a5a8a">COLD</text>
+    </g>
+    <g data-o="bench" tabindex="0" aria-label="실험대">
+      <rect x="60" y="300" width="380" height="18" rx="4" fill="#8a9ac0"/><rect x="80" y="318" width="14" height="76" fill="#5a6a8a"/><rect x="406" y="318" width="14" height="76" fill="#5a6a8a"/>
+      <path d="M130 300 v-36 h20 v36Z" fill="#7fffd088" stroke="#eef3ff" stroke-width="2"/><path d="M190 300 l12 -40 h16 l12 40Z" fill="#ff7ab888" stroke="#eef3ff" stroke-width="2"/>
+      <rect x="290" y="240" width="40" height="60" rx="6" fill="#5ef0ff33" stroke="#eef3ff" stroke-width="2"/><path d="M310 290 q-10 -20 0 -40 q10 20 0 40" fill="#3fae5a"/>
+    </g>
+  </g>
+
+  <!-- ===== COCKPIT ===== -->
+  <g id="r1">
+    <g data-o="window" tabindex="0" aria-label="큰 창">
+      <rect x="200" y="30" width="400" height="170" rx="40" fill="#050818" stroke="#8a9ac0" stroke-width="8"/>
+      <use href="#starsBg" transform="translate(220 40)"/><use href="#starsBg" transform="translate(400 60)"/>
+      <circle cx="470" cy="150" r="70" fill="url(#planet)"/><path d="M420 120 q30 -10 40 10 q-20 20 -40 -10Z M480 170 q20 -6 30 8 q-16 12 -30 -8Z" fill="#5ab85a" opacity=".8"/>
+      <circle cx="300" cy="80" r="14" fill="#d8d0c0"/>
+    </g>
+    <g data-o="console" tabindex="0" aria-label="조종 컴퓨터">
+      <path d="M220 300 L580 300 L620 390 L180 390Z" fill="#2a3a66"/>
+      <rect id="screen" x="300" y="220" width="200" height="76" rx="8" fill="#061018" stroke="#5a6a8a" stroke-width="4"/>
+      <g id="screenText" opacity="0"><text x="400" y="250" font-family="Jua" font-size="16" text-anchor="middle" fill="#7fffd0">함장 일지</text><text x="400" y="276" font-family="Jua" font-size="13" text-anchor="middle" fill="#7fffd0">눌러서 읽기 ▶</text></g>
+      <g fill="#ff8a3d"><circle cx="250" cy="340" r="8"/><circle cx="550" cy="340" r="8" fill="#5ef0ff"/></g>
+      <rect x="370" y="320" width="60" height="40" rx="6" fill="#141d38"/>
+    </g>
+    <g data-o="poster" tabindex="0" aria-label="통신 포스터">
+      <rect x="30" y="40" width="140" height="180" rx="6" fill="#eef3ff"/>
+      <text x="100" y="66" font-family="Jua" font-size="15" text-anchor="middle" fill="#16203a">우주 통신 부호</text>
+      <g fill="#16203a"><rect x="50" y="84" width="6" height="6" rx="3"/><rect x="62" y="84" width="16" height="6" rx="3"/><rect x="84" y="84" width="16" height="6" rx="3"/><rect x="50" y="104" width="16" height="6" rx="3"/><rect x="72" y="104" width="6" height="6" rx="3"/><rect x="84" y="104" width="6" height="6" rx="3"/><rect x="50" y="124" width="6" height="6" rx="3"/><rect x="62" y="124" width="6" height="6" rx="3"/><rect x="74" y="124" width="16" height="6" rx="3"/></g>
+      <text x="100" y="200" font-size="11" text-anchor="middle" fill="#5a6a8a">눌러서 자세히</text>
+    </g>
+    <g data-o="robots" tabindex="0" aria-label="로봇 세 대">
+      <g id="robotsG">
+        <g transform="translate(60 300)"><rect x="0" y="20" width="44" height="60" rx="8" fill="#8a9ac0"/><rect x="4" y="0" width="36" height="28" rx="8" fill="#a8b8d8"/><circle class="eye" cx="14" cy="14" r="4" fill="#2a3a66"/><circle class="eye" cx="30" cy="14" r="4" fill="#2a3a66"/><text x="22" y="60" font-family="Jua" font-size="16" text-anchor="middle" fill="#16203a">A</text></g>
+        <g transform="translate(110 296)"><rect x="0" y="20" width="44" height="64" rx="8" fill="#8a9ac0"/><rect x="4" y="0" width="36" height="28" rx="8" fill="#a8b8d8"/><circle class="eye" cx="14" cy="14" r="4" fill="#2a3a66"/><circle class="eye" cx="30" cy="14" r="4" fill="#2a3a66"/><text x="22" y="62" font-family="Jua" font-size="16" text-anchor="middle" fill="#16203a">B</text></g>
+        <g transform="translate(160 300)"><rect x="0" y="20" width="44" height="60" rx="8" fill="#8a9ac0"/><rect x="4" y="0" width="36" height="28" rx="8" fill="#a8b8d8"/><circle class="eye" cx="14" cy="14" r="4" fill="#2a3a66"/><circle class="eye" cx="30" cy="14" r="4" fill="#2a3a66"/><text x="22" y="60" font-family="Jua" font-size="16" text-anchor="middle" fill="#16203a">C</text></g>
+      </g>
+    </g>
+    <g data-o="hatch" tabindex="0" aria-label="탈출 포드 해치 세 개">
+      <rect x="612" y="196" width="146" height="160" rx="20" fill="#ffffff08"/>
+      <g fill="#3a4e80" stroke="#ff8a3d" stroke-width="4">
+        <circle cx="650" cy="250" r="30"/><circle cx="720" cy="250" r="30"/><circle cx="685" cy="320" r="30"/>
+      </g>
+      <g font-family="Jua" font-size="22" fill="#eef3ff" text-anchor="middle"><text x="650" y="258">1</text><text x="720" y="258">2</text><text x="685" y="328">3</text></g>
+      <text x="685" y="212" font-family="Jua" font-size="14" text-anchor="middle" fill="#ff8a3d">ESCAPE POD</text>
+    </g>
+    <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(420 440)">
+      <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0006"/>
+      <ellipse cx="0" cy="18" rx="34" ry="24" fill="#eef3ff" stroke="#c8c2d8" stroke-width="2"/>
+      <path d="M-30 4 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#ff8a3d"/>
+      <circle cx="6" cy="-16" r="25" fill="#fff" stroke="#c8c2d8" stroke-width="2"/>
+      <ellipse cx="-15" cy="-36" rx="10" ry="14" fill="#b9824e" transform="rotate(-25 -15 -36)"/>
+      <ellipse cx="25" cy="-38" rx="9" ry="12" fill="#fff" stroke="#c8c2d8" stroke-width="2" transform="rotate(20 25 -38)"/>
+      <ellipse cx="-2" cy="-18" rx="10" ry="9" fill="#d9a873"/>
+      <circle cx="-2" cy="-18" r="4.5" fill="#0b1028"/><circle cx="16" cy="-18" r="4.5" fill="#0b1028"/>
+      <circle cx="-0.5" cy="-19.5" r="1.5" fill="#fff"/><circle cx="17.5" cy="-19.5" r="1.5" fill="#fff"/>
+      <ellipse cx="8" cy="-6" rx="5" ry="3.6" fill="#ff8fa0"/>
+      <circle cx="6" cy="-18" r="40" fill="#5ef0ff22" stroke="#cfeaff" stroke-width="4"/>
+      <path d="M-14 -46 q10 -8 22 -4" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+    </g>
+    <rect id="dark1" width="800" height="500" fill="#200008" opacity=".5" pointer-events="none"/>
+  </g>
+
+  <!-- ===== ENGINE ===== -->
+  <g id="r2" style="display:none">
+    <g data-o="core" tabindex="0" aria-label="엔진 코어">
+      <rect x="290" y="40" width="220" height="350" rx="30" fill="#2a3a66"/>
+      <rect id="coreGlow" x="330" y="80" width="140" height="270" rx="20" fill="#3a2010"/>
+      <g stroke="#8a9ac0" stroke-width="6"><line x1="290" y1="140" x2="510" y2="140"/><line x1="290" y1="290" x2="510" y2="290"/></g>
+    </g>
+    <g data-o="pipes" tabindex="0" aria-label="배관 패널">
+      <rect x="560" y="80" width="200" height="200" rx="12" fill="#141d38" stroke="#ff8a3d" stroke-width="4"/>
+      <g stroke="#5a6a8a" stroke-width="10" fill="none" stroke-linecap="round"><path d="M580 140 H640 V110 H700 V180 H740"/><path d="M600 230 H660 V260"/></g>
+      <rect x="548" y="128" width="16" height="24" rx="3" fill="#ffd23a"/>
+      <text x="660" y="300" font-family="Jua" font-size="16" text-anchor="middle" fill="#ff8a3d">POWER LINE</text>
+    </g>
+    <g data-o="tools" tabindex="0" aria-label="공구함"><rect x="60" y="330" width="150" height="62" rx="6" fill="#d8483a"/><rect x="100" y="314" width="70" height="20" rx="8" fill="none" stroke="#a83a2a" stroke-width="6"/></g>
+    <g data-o="gauge" tabindex="0" aria-label="연료 계기판"><circle cx="140" cy="160" r="60" fill="#eef3ff" stroke="#5a6a8a" stroke-width="8"/><path d="M95 190 A55 55 0 0 1 185 190" stroke="#ff8a3d" stroke-width="6" fill="none"/><line x1="140" y1="160" x2="170" y2="130" stroke="#16203a" stroke-width="5" stroke-linecap="round"/><text x="140" y="200" font-family="Jua" font-size="14" text-anchor="middle" fill="#16203a">FUEL</text></g>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">비상등만 켜진 조종실이에요.</div>
+<div id="inv"><span class="lbl">가방</span><span id="slots"></span></div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">우주 정거장 비상!</h2>
+    <p id="ovP">몽실이와 우주 견학을 왔는데 정거장 전기가 나가고 모두 탈출해 버렸어요. 남은 건 탈출 포드 하나! 전기를 살리고, 신호를 해독하고, 로봇의 거짓말을 가려내서 지구로 돌아가요. 종이와 펜이 꼭 필요해요. 힌트를 볼 때마다 기록에 90초, 해치를 잘못 열면 120초가 더해져요.</p>
+    <button id="go">출발!</button>
+  </div>
+</div>
+</main>
+<footer>팁: ◀ ▶ 버튼이나 키보드 ← → 키로 방을 옮겨요. 종이 아이템은 가방에서 눌러 다시 읽어요.</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'4편',icon:'🚀',title:'우주 정거장'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep4`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const ROOMS=['실험실','조종실','엔진실'];
+const ITEMS={
+  card:{n:'로봇 키카드',svg:'<svg viewBox="0 0 40 40"><rect x="5" y="10" width="30" height="20" rx="3" fill="#5ef0ff"/><rect x="9" y="14" width="8" height="6" fill="#ffd23a"/><rect x="9" y="24" width="20" height="2" fill="#16203a"/></svg>'}
+};
+let F,inv,sel,t0,timer,penalty,hintLvl,room,tiles,lines,pen,blinkT;
+
+// ---------- pipes ----------
+// bits N1 E2 S4 W8 ; base: S straight(N,S)=5, L elbow(N,E)=3, T tee=7
+const rot=(m,r)=>{for(let i=0;i<r;i++)m=((m<<1)|(m>>3))&15;return m};
+const NEED={'1,0':10,'1,1':9,'0,1':6,'0,2':12,'1,2':5,'2,2':3,'2,3':10};
+const BASES={5:5,10:5,3:3,6:3,12:3,9:3};
+function makeTiles(){
+  const seed=[3,1,2,0,1,3,2,2,0,1,3,1,2,0,3,1];const kinds=[5,3,7,3,5,7,3,5,3,7,5,3,3,5,7,3];
+  const t=[];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    const k=r+','+c,i=r*4+c;
+    if(NEED[k]){const b=BASES[NEED[k]];let ok=0;while(rot(b,ok)!==NEED[k])ok++;t.push({b,r:b===5?(ok+1)%4:(ok+1+seed[i]%3)%4})}
+    else t.push({b:kinds[i],r:seed[i]});
+  }
+  return t;
+}
+const conn=(r,c)=>rot(tiles[r*4+c].b,tiles[r*4+c].r);
+function powered(){
+  const seen=new Set();let done=false;
+  if(!(conn(1,0)&8))return {seen,done};
+  const q=[[1,0]];seen.add('1,0');
+  const D=[[1,-1,0,4],[2,0,1,8],[4,1,0,1],[8,0,-1,2]];
+  while(q.length){const [r,c]=q.shift(),m=conn(r,c);
+    if(r===2&&c===3&&(m&2))done=true;
+    for(const [bit,dr,dc,opp] of D){if(!(m&bit))continue;const nr=r+dr,nc=c+dc;if(nr<0||nr>3||nc<0||nc>3)continue;
+      if(conn(nr,nc)&opp&&!seen.has(nr+','+nc)){seen.add(nr+','+nc);q.push([nr,nc])}}}
+  return {seen,done};
+}
+function pipeSVG(m,on){const col=on?'#ffd23a':'#6a7aa8';let s=`<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="9" fill="${col}"/>`;
+  if(m&1)s+=`<rect x="29" y="0" width="14" height="36" fill="${col}"/>`;if(m&2)s+=`<rect x="36" y="29" width="36" height="14" fill="${col}"/>`;
+  if(m&4)s+=`<rect x="29" y="36" width="14" height="36" fill="${col}"/>`;if(m&8)s+=`<rect x="0" y="29" width="36" height="14" fill="${col}"/>`;return s+'</svg>'}
+function pipesUI(){
+  if(F.power){msg('전기가 잘 흐르고 있어요. 엔진 코어가 웅웅 돌아가요.');return}
+  const render=()=>{const {seen,done}=powered();
+    $('pg').innerHTML=tiles.map((t,i)=>`<button data-p="${i}" aria-label="${Math.floor(i/4)+1}줄 ${i%4+1}칸 파이프 돌리기">${pipeSVG(rot(t.b,t.r),seen.has(Math.floor(i/4)+','+i%4))}</button>`).join('');
+    if(done){F.power=1;powerOn();setTimeout(()=>{close();msg('찌잉— 전기가 통했어요! 정거장 불이 모두 켜지고, 실험실 문이 열렸어요.')},700)}};
+  open(`<h2>배관 패널</h2><p class="small">파이프를 눌러 90°씩 돌려요. 왼쪽 <b style="color:#ffd23a">배터리</b>에서 오른쪽 <b style="color:#5ef0ff">출구</b>까지 전기를 이어요.</p>
+  <div class="row" style="gap:4px;flex-wrap:nowrap"><span style="font-family:Jua;color:#ffd23a;align-self:center;margin-top:-76px">⚡▶</span><div class="pipes" id="pg"></div><span style="font-family:Jua;color:#5ef0ff;align-self:center;margin-top:76px">▶출구</span></div>`);
+  render();
+  $('pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const t=tiles[+b.dataset.p];t.r=(t.r+1)%4;render()});
+}
+function powerOn(){$('dark1').setAttribute('opacity',0);$('screenText').setAttribute('opacity',1);$('coreGlow').setAttribute('fill','#5ef0ff');$('screen').setAttribute('stroke','#5ef0ff')}
+
+// ---------- morse ----------
+const MORSE={0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const SIGNAL='816';
+function beaconUI(){
+  open(`<h2>신호등</h2><p class="small">누군가 남긴 구조 신호가 반복되고 있어요. 짧게, 길게…</p><div class="beacon" id="bc"></div>
+  <div class="row"><button class="ghost" id="slow">천천히 보기</button><span class="small" id="bst">보통 속도</span></div>`);
+  let unit=260;
+  $('slow').addEventListener('click',()=>{unit=unit===260?480:260;$('bst').textContent=unit===260?'보통 속도':'느린 속도';$('slow').textContent=unit===260?'천천히 보기':'보통 속도로'});
+  const seq=[];SIGNAL.split('').forEach((d,i)=>{MORSE[d].split('').forEach(s=>{seq.push([1,s==='.'?1:3]);seq.push([0,1])});seq.push([0,i<2?3:8])});
+  let i=0;clearTimeout(blinkT);
+  const step=()=>{if(modal.hidden){$('miniBeacon').setAttribute('fill','#3a1a10');return}const [on,len]=seq[i];const b=$('bc');if(!b)return;
+    b.classList.toggle('on',!!on);i=(i+1)%seq.length;blinkT=setTimeout(step,len*unit)};
+  step();
+}
+function posterUI(){open(`<h2>우주 통신 부호</h2><div class="paper"><p style="margin:0 0 8px">● 짧은 빛 &nbsp; ━ 긴 빛 &nbsp;— 숫자 사이는 잠깐 쉬어요.</p><div class="morse">${Object.entries(MORSE).map(([d,m])=>`<div><b>${d}</b> &nbsp;<span>${m.replace(/\./g,'●').replace(/-/g,'━')}</span></div>`).join('')}</div></div>`)}
+
+// ---------- star map ----------
+const STARS={한별:[40,60],미르:[100,60],누리:[100,140],가람:[40,140],다솜:[40,220],보라:[100,220],
+  시루:[170,60],아라:[230,60],온새:[210,140],하늘:[190,220],
+  바다:[360,60],노을:[300,60],도담:[300,140],마루:[360,140],새벽:[360,220],구름:[300,220],
+  은하:[140,100],별빛:[70,100],햇살:[260,190],봄비:[330,100],달님:[150,180],바람:[255,110],이슬:[130,240],여울:[380,180]};
+const ROUTES=[['한별','미르','누리','가람','다솜','보라'],['시루','아라','온새','하늘'],['바다','노을','도담','마루','새벽','구름']];
+function scopeUI(){
+  const draw=()=>{const svg=$('smap');
+    svg.innerHTML=`<rect width="420" height="280" rx="12" fill="#061018"/>`+
+      lines.map(l=>l.length>1?`<polyline points="${l.map(n=>STARS[n].map(v=>v+10).join(',')).join(' ')}" fill="none" stroke="#5ef0ff" stroke-width="3" stroke-linejoin="round"/>`:'').join('')+
+      Object.entries(STARS).map(([n,[x,y]])=>`<g data-s="${n}" style="cursor:pointer"><circle cx="${x+10}" cy="${y+10}" r="14" fill="transparent"/><circle cx="${x+10}" cy="${y+10}" r="${pen===n?6:4}" fill="${pen===n?'#ff8a3d':'#ffe27a'}"/><text x="${x+10}" y="${y+28}" font-family="Gowun Dodum" font-size="10" text-anchor="middle" fill="#cfe0ff">${n}</text></g>`).join('')};
+  open(`<h2>망원경 별지도</h2><p class="small">별을 차례로 누르면 선이 이어져요. 새 별자리는 “펜 떼기”를 누르고 시작하세요.</p>
+  <svg id="smap" viewBox="0 0 420 280"></svg><div class="row"><button class="ghost" id="lift">펜 떼기</button><button class="ghost" id="undo">한 칸 취소</button><button class="ghost" id="clr">모두 지우기</button></div>`);
+  draw();
+  $('smap').addEventListener('click',e=>{const g=e.target.closest('[data-s]');if(!g)return;const n=g.dataset.s;
+    if(!pen){lines.push([n])}else lines[lines.length-1].push(n);pen=n;draw()});
+  $('lift').addEventListener('click',()=>{pen=null;draw()});
+  $('undo').addEventListener('click',()=>{const l=lines[lines.length-1];if(!l)return;l.pop();if(!l.length){lines.pop();pen=null}else pen=l[l.length-1];draw()});
+  $('clr').addEventListener('click',()=>{lines=[];pen=null;draw()});
+}
+function consoleUI(){
+  if(!F.power){msg('컴퓨터 화면이 꺼져 있어요. 전기가 없어요.');return}
+  open(`<h2>함장 일지</h2><div class="term">
+  <p>— 마지막 기록 —</p>
+  <p>포드 발사 코드는 잊어버리지 않게 <b>별자리</b>에 숨겨 두었다. 망원경 별지도에서 아래 별들을 순서대로 이으면, 별자리마다 숫자가 하나씩 보일 것이다.</p>
+  <p style="margin-top:8px">① ${ROUTES[0].join(' → ')}<br>② ${ROUTES[1].join(' → ')}<br>③ ${ROUTES[2].join(' → ')}</p>
+  <p style="margin-top:8px">발사 코드 = ①②③ 숫자를 차례로.</p>
+  <p style="margin-top:8px">추신: 안내 로봇 셋 중 <b>정직한 로봇은 딱 하나</b>야. 나머지 둘은 고장 나서 늘 거짓말만 해. 키카드로 깨워서 물어봐.</p></div>`);
+}
+// ---------- robots ----------
+function robotsUI(){
+  if(!F.robots){
+    if(sel==='card'){F.robots=1;take('card');document.querySelectorAll('#robotsG .eye').forEach(e=>e.setAttribute('fill','#5ef0ff'));msg('삐빅! 키카드를 대자 로봇들이 깨어났어요.')}
+    else{msg(F.power?'로봇 세 대가 잠들어 있어요. 가슴에 카드 투입구가 있어요.':'로봇들이 꺼져 있어요.');return}
+  }
+  open(`<h2>안내 로봇</h2><p class="small">“탈출 포드는 어느 해치 뒤에 있어?”</p>
+  <div class="robots"><div><b>A</b><br>“포드는 <b>2번</b> 해치 뒤에 있어.”</div><div><b>B</b><br>“포드는 <b>1번</b> 해치 뒤에 <b>없어</b>.”</div><div><b>C</b><br>“포드는 <b>2번</b> 해치 뒤에 <b>없어</b>.”</div></div>
+  <p class="small">함장 일지: 정직한 로봇은 딱 하나, 나머지는 늘 거짓말.</p>`);
+}
+function hatchUI(){
+  if(F.pod){podUI();return}
+  open(`<h2>탈출 포드 해치</h2><p>해치 셋 중 하나만 포드와 이어져 있어요. 나머지는 <b>창고</b>예요. 잘못 열면 경보가 울리고 <b>120초 벌점</b>!</p>
+  <div class="row">${[1,2,3].map(n=>`<button data-h="${n}" style="width:80px;height:80px;border-radius:50%;font-size:30px">${n}</button>`).join('')}</div>`);
+  mc.querySelector('.row').addEventListener('click',e=>{const h=e.target.dataset.h;if(!h)return;
+    if(h==='1'){F.pod=1;podUI();msg('치익— 1번 해치 너머에 탈출 포드가 있어요!')}
+    else{penalty+=120;$('hp').textContent='+'+penalty+'초';tick();close();msg(`삐용삐용! ${h}번은 창고였어요. 120초 벌점!`)}});
+}
+function podUI(){
+  keypad('탈출 포드 발사','<p class="small">발사 코드 세 자리를 입력하세요.</p>','275',3,win);
+}
+function keypad(title,desc,ans,len,onOk){
+  let entry='';const blank='_'.repeat(len);
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${blank}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#ff8a3d;color:#2a1200">확인</button></div>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry===ans){close();onOk();return}shake();msg('삐빅! 틀렸어요.');entry=''}
+    else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')});
+}
+function lockerUI(){
+  if(F.locker){msg('보관함 안은 차가운 공기뿐이에요.');return}
+  keypad('냉동 보관함','<p class="small">세 자리 숫자. 옆에 “비상시 신호를 따를 것”이라고 쓰여 있어요.</p>',SIGNAL,3,()=>{F.locker=1;$('lockerDoor').setAttribute('fill','#8aa8d8');give('card');msg('쉬익— 보관함이 열리고 하얀 김 속에서 로봇 키카드가 나왔어요!')});
+}
+
+// ---------- shell ----------
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};room=1;tiles=makeTiles();lines=[];pen=null;
+  $('hp').textContent='+0초';$('tm').textContent='00:00';drawInv();show();
+  $('dark1').setAttribute('opacity',.5);$('screenText').setAttribute('opacity',0);$('coreGlow').setAttribute('fill','#3a2010');$('screen').setAttribute('stroke','#5a6a8a');
+  $('lockerDoor').setAttribute('fill','#e0ecff');document.querySelectorAll('#robotsG .eye').forEach(e=>e.setAttribute('fill','#2a3a66'));
+  msg('비상등만 켜진 조종실이에요. 전기를 살릴 방법을 찾아야 해요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function drawInv(){$('slots').innerHTML=[0,1,2].map(i=>{const k=inv[i];return k?`<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`:'<span class="empty"></span>'}).join('')}
+function give(k){inv.push(k);drawInv()}
+function take(k){inv=inv.filter(i=>i!==k);if(sel===k)sel=null;drawInv()}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const k=b.dataset.i;sel=sel===k?null:k;drawInv();msg(sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.')});
+function show(){
+  [0,1,2].forEach(i=>$('r'+i).style.display=i===room?'':'none');
+  $('rName').textContent=ROOMS[room];
+  $('goL').style.visibility=room>0?'visible':'hidden';$('goR').style.visibility=room<2?'visible':'hidden';
+  $('lName').textContent=ROOMS[room-1]||'';$('rNext').textContent=ROOMS[room+1]||'';
+}
+function move(d){
+  if(!timer||!modal.hidden)return;const n=room+d;if(n<0||n>2)return;
+  if(n===0&&!F.power){msg('실험실 문이 전기 문이라 열리지 않아요.');return}
+  room=n;show();msg(ROOMS[room]+'(으)로 왔어요.');
+}
+$('goL').addEventListener('click',()=>move(-1));$('goR').addEventListener('click',()=>move(1));
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true;clearTimeout(blinkT)}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(modal.hidden&&timer){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'window':msg('창밖으로 파란 지구가 보여요. 저기로 돌아가야 해요!');break;
+    case 'console':consoleUI();break;
+    case 'poster':posterUI();break;
+    case 'robots':robotsUI();break;
+    case 'hatch':hatchUI();break;
+    case 'dog':msg(['몽실이: 낑… 깜깜해요. 엔진실에서 지지직 소리가 나요.','몽실이: 멍! 실험실 불빛이 깜빡깜빡해요.','몽실이: 로봇들이 자고 있어요. 깨우면 말을 할까요?','몽실이: 로봇 말은 다 믿으면 안 돼요!','몽실이: 별 보러 가요, 별!'][stage()]);break;
+    case 'scope':scopeUI();break;
+    case 'beacon':beaconUI();break;
+    case 'locker':lockerUI();break;
+    case 'bench':msg('실험대 위에 우주에서 키운 새싹이 있어요. 무럭무럭!');break;
+    case 'pipes':pipesUI();break;
+    case 'core':msg(F.power?'엔진 코어가 하늘색으로 빛나요.':'엔진 코어가 멈춰 있어요. 배관 어딘가가 끊긴 것 같아요.');break;
+    case 'tools':msg('공구함이에요. 렌치와 드라이버가 들어 있지만 지금은 필요 없어 보여요.');break;
+    case 'gauge':msg('연료는 충분해요. 탈출 포드는 따로 연료를 쓴대요.');break;
+  }
+}
+function stage(){if(!F.power)return 0;if(!F.locker)return 1;if(!F.robots)return 2;if(!F.pod)return 3;return 4}
+const HINTS=[
+  ['엔진실 배관 패널에서 파이프를 돌려 배터리와 출구를 이어 보세요.','길은 왼쪽 둘째 줄에서 출발해 위로 올라갔다가, 셋째 칸으로 내려와 셋째 줄 오른쪽으로 나가요.'],
+  ['실험실 신호등의 짧은 빛과 긴 빛을 받아 적고, 조종실 벽 포스터와 비교해 보세요.','신호는 ━━━●● / ●━━━━ / ━●●●● = 8, 1, 6. 냉동 보관함에 816을 넣으세요.'],
+  ['보관함에서 나온 키카드를 가방에서 고르고 로봇들을 눌러 보세요.','키카드를 선택한 채로 조종실 왼쪽 아래 로봇 셋을 누르세요.'],
+  ['포드가 1번, 2번, 3번 해치에 있을 때 각각 참말하는 로봇이 몇 대인지 세어 보세요. 딱 한 대여야 해요.','포드가 1번이면 A 거짓, B 거짓, C 참으로 딱 하나만 참이에요. 1번 해치예요.'],
+  ['조종실 컴퓨터의 함장 일지 순서대로 실험실 망원경 별지도에 별을 이으세요.','세 별자리는 숫자 2, 7, 5 모양이에요. 발사 코드는 275.']
+];
+$('hintBtn').addEventListener('click',()=>{
+  if(!timer)return;const s=stage(),l=hintLvl[s]||0;
+  if(l>=2){msg('힌트(이미 봄): '+HINTS[s][1]);return}
+  hintLvl[s]=l+1;penalty+=90;$('hp').textContent='+'+penalty+'초';tick();msg(`힌트 ${l+1}/2: `+HINTS[s][l]);
+});
+const roomSvg=$('room');
+roomSvg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+roomSvg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+// mini beacon idle blink in lab scene
+setInterval(()=>{if(F&&F.power)$('miniBeacon').setAttribute('fill',Math.random()<.5?'#ffb04a':'#3a1a10')},400);
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:4},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;
+  let best=null;try{best=+localStorage.getItem('mongsil-escape4-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape4-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0&&penalty===0?'우주 최강 탐정':used<=3?'명탐정 우주인':used<=7?'꼬마 우주인':'우주 견습생';
+  $('ovT').textContent='지구로 귀환!';
+  $('ovP').textContent=`3, 2, 1… 발사! 몽실이와 무사히 지구로 돌아왔어요. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('탈출 포드가 지구를 향해 날아가요!');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

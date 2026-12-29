@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 7: 파라오의 피라미드</title>
+<meta name="description" content="몽실이 방탈출 7: 파라오의 피라미드. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c140c;--ink:#f6ead2;--gold:#f2b632;--lapis:#2f5fc4;--panel:#33261a;--sand:#e9cf98}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;max-width:960px;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(26px,4.8vw,40px)/1.05 Jua,sans-serif;margin:0;color:var(--gold)}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hud div{background:#ffffff14;border-radius:12px;padding:4px 12px;font-size:13px;text-align:center}
+.hud b{display:block;font:400 22px/1.1 Jua,sans-serif}
+button{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 20px;border:0;border-radius:999px;background:var(--gold);color:#2a1a00;cursor:pointer}
+button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#ffffff1f;color:var(--ink)}
+main{position:relative;width:100%;max-width:960px;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nav b{font:400 22px Jua,sans-serif}
+#room{display:block;width:100%;height:auto;border-radius:18px;border:3px solid #f2b63255;background:#1c140c}
+#room [data-o]{cursor:pointer}
+#room [data-o]:hover{filter:brightness(1.18) drop-shadow(0 0 6px #ffe0a088)}
+#msg{margin:10px 0 0;min-height:52px;background:var(--panel);border-radius:14px;padding:12px 16px}
+#inv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#inv .lbl{font-size:14px;opacity:.8}
+#slots{display:flex;gap:10px}
+.slot{width:64px;height:64px;padding:4px;border-radius:14px;background:#ffffff14;border:2px solid transparent;min-height:0}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#f2b63233}
+.slot svg{width:100%;height:100%}
+.empty{width:64px;height:64px;border-radius:14px;border:2px dashed #ffffff26}
+#modal,#ov{position:absolute;inset:0 16px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#0c0804d9;padding:12px}
+#modal[hidden],#ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:18px;width:min(600px,100%);max-height:100%;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font:400 26px/1.1 Jua,sans-serif;margin:0;color:var(--gold)}
+.card p{margin:0}
+.card svg{width:100%;max-width:460px;height:auto}
+.paper{background:var(--sand);color:#3a2610;border-radius:10px;padding:12px 16px;text-align:start;width:100%}
+.paper ol{margin:6px 0 0;padding-inline-start:20px}
+.keys{display:grid;grid-template-columns:repeat(3,60px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff1f;color:var(--ink)}
+.screen{font:400 32px Jua,sans-serif;letter-spacing:.3em;background:#0c0804;border-radius:10px;padding:4px 18px;min-width:170px;color:var(--gold)}
+.ros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.ros div{background:var(--sand);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ros svg{width:100%;max-width:80px}
+.ros .g{display:flex;gap:2px}
+.ros .g svg{width:30px;height:30px}
+.insc{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;background:#c8a868;border-radius:10px;padding:14px}
+.insc span{display:flex;gap:4px}
+.insc svg{width:46px;height:46px}
+.sarc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.sarc button{height:120px;border-radius:40px 40px 10px 10px;font-size:26px;background:#c8962e;color:#3a2610}
+.logic{width:100%;overflow-x:auto}
+.logic table{border-collapse:collapse;margin:auto;font-size:14px}
+.logic th,.logic td{border:1px solid #f6ead244;padding:0;min-width:40px;height:36px}
+.logic td button{width:100%;height:36px;min-height:0;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.small{font-size:14px;opacity:.85}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:12px;background:#ffffff14;color:var(--ink)}
+footer{width:100%;max-width:960px;padding:12px 16px 24px;font-size:14px;opacity:.75}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>몽실이 방탈출 7: 파라오의 피라미드</h1>
+    <p>지금까지 중 가장 머리를 많이 써야 해요. 메모장 준비!</p>
+  </div>
+  <div class="hud">
+    <div>시간<b id="tm">00:00</b></div>
+    <div>벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">힌트</button>
+  </div>
+</header>
+<main>
+<div class="nav">
+  <button class="ghost" id="goL">◀ <span id="lName"></span></button>
+  <b id="rName">회랑</b>
+  <button class="ghost" id="goR"><span id="rNext"></span> ▶</button>
+</div>
+<svg id="room" viewBox="0 0 800 500" role="img" aria-label="피라미드 내부">
+  <defs>
+    <pattern id="blocks" width="100" height="50" patternUnits="userSpaceOnUse"><rect width="100" height="50" fill="#8a6a3e"/><rect x="2" y="2" width="96" height="21" fill="#9a7a4a"/><rect x="-48" y="27" width="96" height="21" fill="#94744a"/><rect x="52" y="27" width="96" height="21" fill="#94744a"/></pattern>
+    <radialGradient id="torch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#blocks)"/>
+  <rect y="400" width="800" height="100" fill="#5a4026"/><rect y="394" width="800" height="8" fill="#f2b632"/>
+
+  <!-- ===== CORRIDOR ===== -->
+  <g id="r0">
+    <g data-o="torchA" tabindex="0" aria-label="횃불"><circle cx="60" cy="140" r="80" fill="url(#torch)"/><rect x="54" y="140" width="12" height="50" fill="#5a3a1a"/><path d="M60 110 q-14 18 0 34 q14 -16 0 -34Z" fill="#ff9a2a"/></g>
+    <g data-o="wall" tabindex="0" aria-label="그림 문자가 새겨진 벽">
+      <rect x="120" y="50" width="330" height="150" rx="4" fill="#c8a868"/>
+      <text x="285" y="76" font-family="Jua" font-size="14" text-anchor="middle" fill="#5a3a1a">문의 비밀번호</text>
+      <g id="wallGlyphs"></g>
+    </g>
+    <g data-o="rosetta" tabindex="0" aria-label="그림 석판">
+      <path d="M120 240 h220 l-10 150 h-200Z" fill="#4a4a52"/>
+      <g fill="#8a8a96"><rect x="140" y="260" width="40" height="30" rx="4"/><rect x="200" y="260" width="40" height="30" rx="4"/><rect x="260" y="260" width="40" height="30" rx="4"/><rect x="170" y="310" width="40" height="30" rx="4"/><rect x="230" y="310" width="40" height="30" rx="4"/></g>
+      <text x="230" y="376" font-family="Jua" font-size="13" text-anchor="middle" fill="#cfcfda">그림 석판</text>
+    </g>
+    <g data-o="notebook" tabindex="0" aria-label="탐험가의 수첩"><rect x="380" y="352" width="56" height="40" rx="3" fill="#7a3a2a" transform="rotate(-8 408 372)"/><rect x="388" y="356" width="40" height="30" fill="#f6ead2" transform="rotate(-8 408 372)"/></g>
+    <g data-o="door1" tabindex="0" aria-label="거울의 방 돌문">
+      <path d="M560 392 V140 h170 V392Z" fill="#5a4026"/><path d="M570 392 V150 h150 V392Z" fill="#6a4c2c"/>
+      <path d="M645 170 l20 30 h-40Z" fill="#f2b632"/><circle cx="645" cy="240" r="22" fill="none" stroke="#f2b632" stroke-width="4"/>
+      <rect x="690" y="270" width="24" height="34" rx="4" fill="#0c0804"/><g fill="#f2b632"><rect x="694" y="276" width="6" height="5"/><rect x="704" y="276" width="6" height="5"/><rect x="694" y="286" width="6" height="5"/><rect x="704" y="286" width="6" height="5"/></g>
+      <rect id="door1Open" x="570" y="150" width="150" height="242" fill="#0c0804" opacity="0"/>
+    </g>
+    <g data-o="dog" tabindex="0" aria-label="몽실이" transform="translate(490 430)">
+      <ellipse cx="0" cy="40" rx="44" ry="8" fill="#0006"/>
+      <ellipse cx="0" cy="18" rx="34" ry="24" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <path d="M-30 4 q30 -12 54 0 l-6 16 q-22 6 -42 0Z" fill="#2f5fc4"/>
+      <circle cx="6" cy="-16" r="25" fill="#fff" stroke="#d6cfc6" stroke-width="2"/>
+      <ellipse cx="-15" cy="-36" rx="10" ry="14" fill="#b9824e" transform="rotate(-25 -15 -36)"/>
+      <ellipse cx="6" cy="-38" rx="36" ry="8" fill="#c8a868"/><path d="M-14 -38 q20 -30 40 0Z" fill="#d8b878"/><rect x="-14" y="-42" width="40" height="5" fill="#7a5a2a"/>
+      <ellipse cx="-2" cy="-18" rx="10" ry="9" fill="#d9a873"/>
+      <circle cx="-2" cy="-18" r="4.5" fill="#1c140c"/><circle cx="16" cy="-18" r="4.5" fill="#1c140c"/>
+      <circle cx="-0.5" cy="-19.5" r="1.5" fill="#fff"/><circle cx="17.5" cy="-19.5" r="1.5" fill="#fff"/>
+      <ellipse cx="8" cy="-6" rx="5" ry="3.6" fill="#ff8fa0"/>
+    </g>
+  </g>
+
+  <!-- ===== MIRROR ROOM ===== -->
+  <g id="r1" style="display:none">
+    <g data-o="sunhole" tabindex="0" aria-label="천장 햇빛 구멍"><rect x="40" y="0" width="90" height="40" fill="#fff6c8"/><path d="M40 40 L20 400 H150 L130 40Z" fill="#fff6c8" opacity=".15"/></g>
+    <g data-o="mirrors" tabindex="0" aria-label="거울 판">
+      <rect x="220" y="60" width="300" height="300" rx="10" fill="#3a2a1a" stroke="#f2b632" stroke-width="4"/>
+      <g stroke="#cfe8ff" stroke-width="5"><line x1="250" y1="90" x2="280" y2="120"/><line x1="350" y1="190" x2="380" y2="160"/><line x1="430" y1="250" x2="460" y2="280"/><line x1="300" y1="300" x2="330" y2="270"/></g>
+      <g fill="#6a4c2c"><rect x="400" y="100" width="30" height="30"/><rect x="260" y="200" width="30" height="30"/></g>
+      <circle cx="245" cy="45" r="18" fill="#f2b632"/>
+    </g>
+    <g data-o="door2" tabindex="0" aria-label="왕의 방 문">
+      <path d="M600 392 V120 h150 V392Z" fill="#5a4026"/><circle cx="675" cy="200" r="34" fill="#3a2a1a" stroke="#f2b632" stroke-width="4" id="sunDisc"/>
+      <path d="M640 260 h70 v132 h-70Z" fill="#6a4c2c"/>
+      <rect id="door2Open" x="600" y="120" width="150" height="272" fill="#0c0804" opacity="0"/>
+    </g>
+    <g data-o="statue" tabindex="0" aria-label="고양이 석상"><path d="M90 392 v-80 q0 -30 20 -40 l-6 -24 14 14 h12 l14 -14 -6 24 q20 10 20 40 v80Z" fill="#2a2a32"/><circle cx="118" cy="290" r="3" fill="#f2b632"/><circle cx="134" cy="290" r="3" fill="#f2b632"/></g>
+  </g>
+
+  <!-- ===== KING'S CHAMBER ===== -->
+  <g id="r2" style="display:none">
+    <circle cx="400" cy="120" r="200" fill="url(#torch)"/>
+    <g data-o="papyrus" tabindex="0" aria-label="파피루스 두루마리"><rect x="40" y="60" width="150" height="190" fill="#e9cf98"/><rect x="34" y="52" width="162" height="12" rx="6" fill="#a07a3a"/><rect x="34" y="246" width="162" height="12" rx="6" fill="#a07a3a"/><g stroke="#8a6a3a" stroke-width="2"><line x1="56" y1="90" x2="170" y2="90"/><line x1="56" y1="110" x2="160" y2="110"/><line x1="56" y1="130" x2="170" y2="130"/><line x1="56" y1="150" x2="150" y2="150"/><line x1="56" y1="170" x2="168" y2="170"/><line x1="56" y1="190" x2="140" y2="190"/></g></g>
+    <g data-o="tablet" tabindex="0" aria-label="숫자 석판"><rect x="610" y="60" width="160" height="190" rx="8" fill="#4a4a52"/><g stroke="#cfcfda" stroke-width="3" fill="none"><path d="M630 90 q8 -14 16 0"/><line x1="660" y1="80" x2="660" y2="96"/><line x1="668" y1="80" x2="668" y2="96"/><path d="M630 140 q8 -14 16 0"/><line x1="660" y1="130" x2="660" y2="146"/><path d="M630 190 q8 -14 16 0"/></g><text x="690" y="236" font-family="Jua" font-size="13" text-anchor="middle" fill="#cfcfda">숫자 석판</text></g>
+    <g data-o="mummies" tabindex="0" aria-label="미라 관 네 개">
+      <g fill="#c8962e" stroke="#7a5a1a" stroke-width="2">
+        <path d="M80 392 v-80 a24 24 0 0 1 48 0 v80Z"/><path d="M150 392 v-80 a24 24 0 0 1 48 0 v80Z"/>
+        <path d="M602 392 v-80 a24 24 0 0 1 48 0 v80Z"/><path d="M672 392 v-80 a24 24 0 0 1 48 0 v80Z"/>
+      </g>
+      <g font-family="Jua" font-size="18" fill="#3a2610" text-anchor="middle"><text x="104" y="360">1</text><text x="174" y="360">2</text><text x="626" y="360">3</text><text x="696" y="360">4</text></g>
+    </g>
+    <g data-o="pharaoh" tabindex="0" aria-label="파라오의 관">
+      <rect x="260" y="300" width="280" height="92" rx="14" fill="#f2b632"/>
+      <path d="M300 300 q100 -80 200 0Z" fill="#2f5fc4"/>
+      <ellipse cx="400" cy="346" rx="30" ry="22" fill="#2f5fc4"/><path d="M386 336 l14 -10 14 10 v20 h-28Z" fill="#f2b632" id="scarabSlot" opacity=".35"/>
+      <rect x="470" y="330" width="36" height="40" rx="5" fill="#1c140c"/><g fill="#f2b632"><rect x="476" y="338" width="8" height="6"/><rect x="490" y="338" width="8" height="6"/><rect x="476" y="352" width="8" height="6"/><rect x="490" y="352" width="8" height="6"/></g>
+      <rect id="finalGlow" x="260" y="220" width="280" height="172" fill="#fff6c8" opacity="0"/>
+    </g>
+  </g>
+</svg>
+<div id="msg" aria-live="polite">피라미드 입구 회랑이에요.</div>
+<div id="inv"><span class="lbl">가방</span><span id="slots"></span></div>
+<div id="modal" hidden><div class="card" id="mc"></div></div>
+<div id="ov">
+  <div class="card">
+    <h2 id="ovT">파라오의 피라미드</h2>
+    <p id="ovP">탐험가 모자를 쓴 몽실이가 피라미드에 들어서자 등 뒤로 입구가 쿵 닫혔어요! 전설에 따르면 파라오의 관을 열면 비밀 통로가 열린대요. 이번엔 퍼즐 하나하나가 두 단계 이상 생각해야 풀려요. 힌트는 퍼즐마다 두 단계이고 한 번에 120초, 틀린 비밀번호는 30초 벌점이에요.</p>
+    <button id="go">피라미드 탐험 시작</button>
+  </div>
+</div>
+</main>
+<footer>팁: ◀ ▶ 버튼이나 키보드 ← → 키로 이동해요. 가방 아이템을 고른 채로 물건을 누르면 사용해요.</footer>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'7편',icon:'🏺',title:'파라오의 피라미드'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep7`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const msg=t=>{$('msg').textContent=t};
+const ROOMS=['회랑','거울의 방','왕의 방'];
+let F,inv,sel,t0,timer,penalty,hintLvl,room,mir,fires,grid;
+
+// ---------- glyphs ----------
+const G={
+ eye:'<path d="M4 20 q16 -14 32 0 q-16 14 -32 0Z" fill="none" stroke="#3a2610" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#3a2610"/><path d="M16 26 l-4 10" stroke="#3a2610" stroke-width="3"/>',
+ snake:'<path d="M6 32 q4 -8 10 0 t10 0 t8 -12 q2 -8 -4 -10" fill="none" stroke="#3a2610" stroke-width="3.5" stroke-linecap="round"/><circle cx="29" cy="10" r="2" fill="#3a2610"/>',
+ feather:'<path d="M20 36 V6 q10 8 8 24 q-4 4 -8 6" fill="#3a2610"/><line x1="20" y1="36" x2="20" y2="6" stroke="#c8a868" stroke-width="1.5"/>',
+ ankh:'<ellipse cx="20" cy="11" rx="6" ry="7" fill="none" stroke="#3a2610" stroke-width="3.5"/><path d="M20 18 V36 M10 20 H30" stroke="#3a2610" stroke-width="3.5"/>',
+ hand:'<path d="M6 26 h20 q6 0 6 -4 h-8 v-4 h-18Z" fill="#3a2610"/><rect x="6" y="26" width="10" height="6" fill="#3a2610"/>',
+ wave:'<path d="M4 14 l4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4 M4 24 l4 -4 4 4 4 -4 4 4 4 -4 4 4 4 -4 4 4" fill="none" stroke="#3a2610" stroke-width="2.5"/>',
+ bird:'<path d="M8 30 q2 -14 14 -16 q4 -6 10 -4 l-4 4 q2 12 -10 16 h-10Z" fill="#3a2610"/><path d="M14 30 v6 M20 30 v6" stroke="#3a2610" stroke-width="2"/>',
+ sun:'<circle cx="20" cy="20" r="12" fill="none" stroke="#3a2610" stroke-width="3.5"/><circle cx="20" cy="20" r="3" fill="#3a2610"/>',
+ reed:'<path d="M18 36 V12 q-6 -4 -2 -8 q8 2 6 10 V36Z" fill="#3a2610"/><path d="M22 20 l6 -4" stroke="#3a2610" stroke-width="2.5"/>',
+ owl:'<path d="M12 36 V18 q0 -12 10 -12 q10 0 10 12 v18Z" fill="#3a2610"/><circle cx="18" cy="16" r="3" fill="#c8a868"/><circle cx="26" cy="16" r="3" fill="#c8a868"/><path d="M8 36 h28" stroke="#3a2610" stroke-width="3"/>'
+};
+const gsvg=k=>`<svg viewBox="0 0 40 40">${G[k]}</svg>`;
+// 여=eye 우=snake 버=feather 섯=ankh 다=hand 리=wave 하=bird 마=sun 나=reed 무=owl
+const MESSAGE=[['eye','ankh'],['hand','ankh'],['bird','reed'],['hand','ankh']];
+$('wallGlyphs').innerHTML=MESSAGE.map((w,i)=>w.map((g,j)=>`<g transform="translate(${140+i*76+j*30} 100) scale(.75)">${G[g]}</g>`).join('')).join('');
+const PICS=[
+ ['fox',['eye','snake'],'<path d="M10 60 q10 -30 40 -26 l14 -18 2 22 q14 12 4 26 q-20 10 -60 -4Z" fill="#d86a2a"/><path d="M66 38 l10 -18 -2 22Z" fill="#d86a2a"/><circle cx="60" cy="46" r="3" fill="#222"/><path d="M8 60 q-8 -20 6 -30 q4 14 8 22Z" fill="#fff"/>'],
+ ['mushroom',['feather','ankh'],'<path d="M12 44 q28 -40 56 0Z" fill="#d84a3a"/><circle cx="30" cy="34" r="4" fill="#fff"/><circle cx="48" cy="30" r="5" fill="#fff"/><rect x="32" y="44" width="16" height="26" rx="6" fill="#f6ead2"/>'],
+ ['legs',['hand','wave'],'<path d="M28 8 h10 l-2 50 h10 v8 h-20Z M44 8 h10 l2 50 h10 v8 h-20Z" fill="#e8b88a"/><rect x="26" y="6" width="32" height="14" fill="#3a6ad8"/>'],
+ ['hippo',['bird','sun'],'<ellipse cx="40" cy="44" rx="30" ry="18" fill="#8a7a9a"/><ellipse cx="64" cy="40" rx="14" ry="12" fill="#9a8aaa"/><circle cx="62" cy="30" r="3" fill="#222"/><rect x="20" y="56" width="8" height="12" fill="#8a7a9a"/><rect x="48" y="56" width="8" height="12" fill="#8a7a9a"/><circle cx="72" cy="42" r="2" fill="#222"/>'],
+ ['tree',['reed','owl'],'<rect x="35" y="44" width="10" height="28" fill="#7a4a2a"/><circle cx="40" cy="30" r="22" fill="#3f9a4a"/><circle cx="28" cy="38" r="12" fill="#4aaa56"/><circle cx="54" cy="36" r="12" fill="#4aaa56"/>']
+];
+function rosettaUI(){open(`<h2>그림 석판</h2><p class="small">그림마다 아래에 고대 문자 두 개가 새겨져 있어요.</p>
+<div class="ros">${PICS.map(([n,gl,s])=>`<div><svg viewBox="0 0 80 76">${s}</svg><span class="g">${gl.map(gsvg).join('')}</span></div>`).join('')}</div>
+<p class="small">어떤 그림인지는 직접 알아봐야 해요.</p>`)}
+function wallUI(){open(`<h2>벽의 그림 문자</h2><p class="small">“문의 비밀번호” 아래 문자 여덟 개가 두 개씩 묶여 있어요.</p>
+<div class="insc">${MESSAGE.map(w=>`<span>${w.map(gsvg).join('')}</span>`).join('')}</div>`)}
+function notebookUI(){open(`<h2>탐험가의 수첩</h2><div class="paper">“이 피라미드의 문자는 뜻이 아니라 <b>소리</b>를 적는다. 문자 하나가 <b>한 글자</b>의 소리다.<br>그림 석판의 그림들은 모두 <b>두 글자</b> 이름을 가진 흔한 것들이다. 그림 이름을 말해 보면 문자의 소리를 알 수 있다.<br><br>벽에는 숫자가 우리말로 적혀 있다. 하나, 둘, 셋처럼.”</div>`)}
+
+// ---------- keypad ----------
+function keypad(title,desc,ans,len,onOk){
+  let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${'_'.repeat(len)}</div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:#f2b632;color:#2a1a00">확인</button></div><p class="small">틀리면 30초 벌점</p>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<len)return;if(entry===ans){close();onOk();return}addPen(30);shake();msg('돌문이 꿈쩍도 안 해요. 30초 벌점!');entry=''}
+    else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')});
+}
+
+// ---------- mirrors ----------
+const N=6,MIRS=[[5,4],[3,5],[4,2],[0,0],[2,2],[4,3],[5,3],[3,4],[0,5]],SOLM='SSBBBBBSB',PILL=[[1,0],[1,3],[4,5],[5,1]];
+const key=(r,c)=>r+','+c;
+function trace(){
+  let r=2,c=-1,dr=0,dc=1;const pts=[[2,-1]],seen=new Set();
+  while(true){r+=dr;c+=dc;const s=[r,c,dr,dc].join();if(seen.has(s))return {pts,res:'loop'};seen.add(s);
+    if(r<0||r>=N||c<0||c>=N){pts.push([r,c]);return {pts,res:(r<0&&c===0)?'win':'out'}}
+    pts.push([r,c]);
+    if(PILL.some(p=>p[0]===r&&p[1]===c))return {pts,res:'block'};
+    const m=mir[key(r,c)];if(m){if(m==='B'){[dr,dc]=[dc,dr]}else{[dr,dc]=[-dc,-dr]}}
+  }
+}
+function mirrorUI(){
+  if(F.beam){msg('햇빛이 태양 원반을 환하게 비추고 있어요.');return}
+  const S=56,O=30;
+  const draw=(beam)=>{
+    let s=`<rect width="${N*S+O*2}" height="${N*S+O*2}" rx="10" fill="#3a2a1a"/>`;
+    s+=`<circle cx="${O+S/2}" cy="${O/2}" r="12" fill="#f2b632"/><text x="${O+S/2+24}" y="${O/2+5}" font-family="Jua" font-size="12" fill="#f2b632">태양 원반</text>`;
+    s+=`<path d="M2 ${O+2*S+S/2-8} l14 8 -14 8Z" fill="#fff6c8"/>`;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){const x=O+c*S,y=O+r*S;s+=`<rect x="${x+1}" y="${y+1}" width="${S-2}" height="${S-2}" fill="#5a4026"/>`;
+      if(PILL.some(p=>p[0]===r&&p[1]===c))s+=`<rect x="${x+8}" y="${y+8}" width="${S-16}" height="${S-16}" rx="4" fill="#1c140c"/>`;
+      const m=mir[key(r,c)];if(m)s+=`<g data-m="${key(r,c)}" style="cursor:pointer"><rect x="${x+1}" y="${y+1}" width="${S-2}" height="${S-2}" fill="#6a4c2c"/>`+(m==='B'?`<line x1="${x+8}" y1="${y+8}" x2="${x+S-8}" y2="${y+S-8}" stroke="#cfe8ff" stroke-width="6" stroke-linecap="round"/>`:`<line x1="${x+S-8}" y1="${y+8}" x2="${x+8}" y2="${y+S-8}" stroke="#cfe8ff" stroke-width="6" stroke-linecap="round"/>`)+`</g>`;}
+    if(beam){const pts=beam.pts.map(([r,c])=>[O+c*S+S/2,O+r*S+S/2]);
+      s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linejoin="round" opacity=".9"/>`}
+    $('mg').innerHTML=s;$('mg').setAttribute('viewBox',`0 0 ${N*S+O*2} ${N*S+O*2}`);
+    $('fc').textContent=fires<3?`무료로 비출 수 있는 횟수: ${3-fires}번`:'이제부터 한 번 비출 때마다 20초 벌점';
+  };
+  open(`<h2>거울 판</h2><p class="small">왼쪽에서 햇빛이 들어와요. 거울을 눌러 방향을 바꾸고, 햇빛이 <b>왼쪽 위 태양 원반</b>으로 나가게 하세요. 검은 칸은 돌기둥이에요. 빛은 “햇빛 비추기”를 눌러야 보여요.</p>
+  <svg id="mg"></svg><p class="small" id="fc"></p><div class="row"><button id="fire">햇빛 비추기</button></div>`);
+  draw(null);
+  $('mg').addEventListener('click',e=>{const g=e.target.closest('[data-m]');if(!g)return;const k=g.dataset.m;mir[k]=mir[k]==='B'?'S':'B';draw(null)});
+  $('fire').addEventListener('click',()=>{fires++;if(fires>3)addPen(20);const b=trace();draw(b);
+    if(b.res==='win'){F.beam=1;$('sunDisc').setAttribute('fill','#ffe27a');$('door2Open').setAttribute('opacity',.85);setTimeout(()=>{close();msg('햇빛이 태양 원반에 닿자 왕의 방 문이 스르르 열렸어요!')},900)}
+    else msg(b.res==='block'?'빛이 돌기둥에 막혔어요.':b.res==='loop'?'빛이 거울 사이를 빙빙 돌아요.':'빛이 엉뚱한 곳으로 빠져나갔어요.')});
+}
+
+// ---------- logic grid ----------
+const NAMES=['람세스','투트','네페르','아멘'],COLS=['빨강','파랑','초록','금'];
+function papyrusUI(){
+  const render=()=>{$('lg').innerHTML=`<table><tr><th></th>${[1,2,3,4].map(i=>`<th>${i}번</th>`).join('')}<th></th>${COLS.map(c=>`<th>${c}</th>`).join('')}</tr>`+
+    NAMES.map((n,ri)=>`<tr><th>${n}</th>${[0,1,2,3].map(ci=>cellB('p',ri,ci)).join('')}<td style="border:0"></td>${[0,1,2,3].map(ci=>cellB('c',ri,ci)).join('')}</tr>`).join('')+'</table>'};
+  const cellB=(t,r,c)=>{const v=grid[t+r+c]||0;return `<td><button data-l="${t+r+c}" aria-label="${NAMES[r]} ${t==='p'?(c+1)+'번 자리':COLS[c]}">${v===1?'○':v===2?'×':''}</button></td>`};
+  open(`<h2>파피루스 두루마리</h2><div class="paper">“네 미라는 1~4번 관에 하나씩 잠들어 있고, 저마다 다른 색 부적을 지녔다. 번호는 왼쪽부터 1, 2, 3, 4.”<ol>
+  <li>람세스는 <b>양 끝</b> 관 중 하나에 있다.</li><li>금 부적은 <b>투트</b>의 것이다.</li><li>빨강 부적의 미라는 투트의 <b>바로 오른쪽</b>에 있다.</li>
+  <li>네페르는 <b>초록</b> 부적을 지녔고, 람세스와 <b>이웃하지 않는다</b>.</li><li>파랑 부적은 <b>1번</b> 관에 없다.</li><li>아멘은 파랑 부적을 지니지 <b>않았다</b>.</li></ol>
+  <p style="margin:8px 0 0">“<b>금 부적</b>의 관에 황금 스카라브가 잠들어 있다. 다른 관을 열면 저주가 내린다.”</p></div>
+  <div class="logic" id="lg"></div><p class="small">메모용 표예요. 칸을 누르면 ○ → × → 빈칸.</p>`);
+  render();$('lg').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;grid[k]=((grid[k]||0)+1)%3;render()});
+}
+function mummiesUI(){
+  if(F.scarab){msg('2번 관은 열려 있어요. 나머지 관은 건드리지 않는 게 좋겠어요.');return}
+  open(`<h2>미라의 관</h2><p class="small">어느 관을 열까요? 잘못 열면 저주의 모래폭풍이 불어 <b>60초 벌점</b>!</p>
+  <div class="sarc">${[1,2,3,4].map(n=>`<button data-s="${n}">${n}</button>`).join('')}</div>`);
+  mc.querySelector('.sarc').addEventListener('click',e=>{const n=e.target.dataset.s;if(!n)return;
+    if(n==='2'){F.scarab=1;close();give('scarab');msg('2번 관 속 미라의 손에 황금 스카라브가 들려 있었어요!')}
+    else{addPen(60);close();msg(`쏴아아— ${n}번 관에서 모래폭풍이! 60초 벌점.`)}});
+}
+// ---------- tablet ----------
+function egy(n){let s='',x=0;const t=Math.floor(n/10),o=n%10;
+  for(let i=0;i<t;i++){s+=`<path d="M${x+2} 30 V14 q8 -14 16 0 V30" fill="none" stroke="#f6ead2" stroke-width="3"/>`;x+=22}
+  for(let i=0;i<o;i++){s+=`<line x1="${x+4}" y1="6" x2="${x+4}" y2="30" stroke="#f6ead2" stroke-width="3"/>`;x+=9}
+  return `<svg viewBox="0 0 ${x+6} 34" style="height:34px;width:auto;max-width:none">${s}</svg>`}
+const CAT='<svg viewBox="0 0 40 40" style="width:38px;height:38px"><path d="M10 36 v-14 q0 -8 6 -10 l-2 -8 6 5 h4 l6 -5 -2 8 q6 2 6 10 v14Z" fill="#f2b632"/></svg>';
+const HAWK='<svg viewBox="0 0 40 40" style="width:38px;height:38px"><path d="M8 34 q2 -16 14 -20 q4 -8 12 -6 l-4 6 q4 14 -10 20Z" fill="#6ab0ff"/><circle cx="28" cy="11" r="1.6" fill="#111"/></svg>';
+const CROC='<svg viewBox="0 0 40 40" style="width:44px;height:38px"><path d="M2 26 q10 -10 26 -8 l10 2 v4 l-10 0 q-8 6 -26 2Z" fill="#5ac46a"/><circle cx="26" cy="20" r="1.6" fill="#111"/><path d="M8 28 v4 M18 28 v4" stroke="#5ac46a" stroke-width="3"/></svg>';
+function tabletUI(){
+  const eq=(L,n)=>`<div class="row" style="flex-wrap:nowrap;gap:6px">${L.join('<b>+</b>')}<b>=</b>${egy(n)}</div>`;
+  open(`<h2>숫자 석판</h2><div style="background:#4a4a52;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center">
+  ${eq([CAT,HAWK,HAWK],13)}${eq([CAT,CAT,CROC],17)}${eq([HAWK,CROC],11)}</div>
+  <p class="small">석판 아래: “신들의 무게는 모두 한 자리 수.” 숫자는 고대 이집트 방식으로 새겨져 있어요.</p>`);
+}
+function pharaohUI(){
+  if(!F.placed){
+    if(sel==='scarab'){F.placed=1;take('scarab');$('scarabSlot').setAttribute('opacity','1');msg('황금 스카라브를 관 뚜껑 홈에 끼웠어요. 이제 비밀번호 판이 빛나요.')}
+    else{msg('관 뚜껑 가운데에 딱정벌레 모양 홈이 비어 있어요. 비밀번호 판은 아직 어두워요.');return}
+  }
+  keypad('파라오의 관','<p class="small">뚜껑에 새겨진 글: “<b>고양이, 매, 악어</b>. 신들의 무게를 차례로 바쳐라.” 세 자리 숫자.</p>','547',3,win);
+}
+
+// ---------- hints ----------
+const HINTS={
+  '그림 문자':['탐험가 수첩을 먼저 읽으세요. 그림 석판의 그림 이름을 두 글자로 말해 보면, 문자 하나가 한 글자 소리예요.','그림은 여우, 버섯, 다리, 하마, 나무. 벽의 문자는 “여섯 / 다섯 / 하나 / 다섯”이라 6515예요.'],
+  '거울':['빛을 거꾸로 생각해 보세요. 태양 원반(왼쪽 위 칸의 위쪽)에서 출발해 거꾸로 따라가면 쉬워요. 거울 아홉 개를 전부 써야 해요.','정답 배치(줄은 위부터, 칸은 왼쪽부터): 1줄1칸 \\, 1줄6칸 \\, 3줄3칸 \\, 4줄5칸 /, 4줄6칸 /, 5줄3칸 \\, 5줄4칸 \\, 6줄4칸 \\, 6줄5칸 /.'],
+  '미라 추리':['조건 3에서 투트는 4번일 수 없어요. 조건 1과 4로 람세스·네페르 자리를 먼저 정해 보세요.','람세스가 1번이면 네페르를 둘 곳이 막혀요. 람세스 4번, 네페르 1번(초록). 남은 2·3번에 투트와 아멘, 빨강은 투트 바로 오른쪽이니 투트 2번(금), 아멘 3번(빨강). 2번 관이에요.'],
+  '숫자 석판':['고대 이집트 숫자에서 아치(∩) 모양은 10, 세로줄은 1이에요. 세 식을 읽어서 연립방정식으로 푸세요.','고양이+2매=13, 2고양이+악어=17, 매+악어=11. 풀면 고양이 5, 매 4, 악어 7이에요.'],
+  '파라오의 관':['관 뚜껑의 홈 모양에 맞는 물건은 미라의 관에서 나와요. 비밀번호는 숫자 석판의 순서대로예요.','황금 스카라브를 가방에서 골라 관을 누르고 547을 입력하세요.']
+};
+function hintUI(){
+  open(`<h2>어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 120초 벌점. 퍼즐마다 두 단계.</p>
+  <div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}">${k} <span class="small">(${hintLvl[k]||0}/2)</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;
+    let t;if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(120);t=HINTS[k][l];b.querySelector('span').textContent=`(${l+1}/2)`}
+    $('hout').style.display='';$('hout').textContent=k+': '+t});
+}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+
+// ---------- shell ----------
+const ITEMS={scarab:{n:'황금 스카라브',svg:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="11" ry="13" fill="#f2b632"/><circle cx="20" cy="9" r="5" fill="#f2b632"/><line x1="20" y1="12" x2="20" y2="34" stroke="#a07a1a" stroke-width="2"/><path d="M9 18 l-6 -4 M9 26 l-6 2 M31 18 l6 -4 M31 26 l6 2" stroke="#a07a1a" stroke-width="2"/></svg>'}};
+function reset(){
+  F={};inv=[];sel=null;penalty=0;hintLvl={};room=0;fires=0;grid={};
+  mir={};MIRS.forEach(([r,c],i)=>mir[key(r,c)]=SOLM[i]==='B'?'S':'B');
+  $('hp').textContent='+0초';$('tm').textContent='00:00';drawInv();show();
+  $('door1Open').setAttribute('opacity',0);$('door2Open').setAttribute('opacity',0);$('sunDisc').setAttribute('fill','#3a2a1a');$('scarabSlot').setAttribute('opacity','.35');$('finalGlow').setAttribute('opacity',0);
+  msg('피라미드 입구 회랑이에요. 앞쪽 돌문이 굳게 닫혀 있어요.');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+function drawInv(){$('slots').innerHTML=[0,1].map(i=>{const k=inv[i];return k?`<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`:'<span class="empty"></span>'}).join('')}
+function give(k){inv.push(k);drawInv()}
+function take(k){inv=inv.filter(i=>i!==k);if(sel===k)sel=null;drawInv()}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const k=b.dataset.i;sel=sel===k?null:k;drawInv();msg(sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.')});
+function show(){
+  [0,1,2].forEach(i=>$('r'+i).style.display=i===room?'':'none');
+  $('rName').textContent=ROOMS[room];
+  $('goL').style.visibility=room>0?'visible':'hidden';$('goR').style.visibility=room<2?'visible':'hidden';
+  $('lName').textContent=ROOMS[room-1]||'';$('rNext').textContent=ROOMS[room+1]||'';
+}
+function move(d){
+  if(!timer||!modal.hidden)return;const n=room+d;if(n<0||n>2)return;
+  if(room===0&&n===1&&!F.door1){msg('돌문이 잠겨 있어요.');return}
+  if(room===1&&n===2&&!F.beam){msg('왕의 방 문이 닫혀 있어요. 문 위 태양 원반이 어두워요.');return}
+  room=n;show();msg(ROOMS[room]+'(으)로 왔어요.');
+}
+$('goL').addEventListener('click',()=>move(-1));$('goR').addEventListener('click',()=>move(1));
+const modal=$('modal'),mc=$('mc');
+function open(html){mc.innerHTML=html+'<button class="ghost" data-close>닫기</button>';modal.hidden=false;mc.querySelector('button')?.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(modal.hidden&&timer){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+
+function act(o){
+  if(!modal.hidden)return;
+  switch(o){
+    case 'torchA':msg('횃불이 일렁여요. 벽의 그림자가 춤을 춰요.');break;
+    case 'wall':wallUI();break;
+    case 'rosetta':rosettaUI();break;
+    case 'notebook':notebookUI();break;
+    case 'door1':if(F.door1){room=1;show();msg('거울의 방으로 들어왔어요.');break}
+      keypad('거울의 방 돌문','<p class="small">네 자리 숫자</p>','6515',4,()=>{F.door1=1;$('door1Open').setAttribute('opacity',.85);msg('쿠구궁… 돌문이 열렸어요! ▶ 버튼으로 들어가요.')});break;
+    case 'dog':msg(['몽실이: 킁킁, 저 석판 그림들… 여우는 나도 알아요!','몽실이: 햇빛이 반짝반짝! 거울이 많아요.','몽실이: 미라는 무서워요. 아무 관이나 열지 마요!','몽실이: 고양이 석상이 무거워 보여요. 몇 킬로일까?'][room===0?0:room===1?1:(F.scarab?3:2)]);break;
+    case 'sunhole':msg('천장 구멍으로 햇빛 한 줄기가 들어와 거울 판 왼쪽을 비춰요.');break;
+    case 'mirrors':mirrorUI();break;
+    case 'door2':if(F.beam){room=2;show();msg('왕의 방으로 들어왔어요.')}else msg('문 위 태양 원반이 어두워요. 빛이 닿으면 열릴 것 같아요.');break;
+    case 'statue':msg('검은 고양이 석상이에요. 눈이 황금빛으로 빛나요.');break;
+    case 'papyrus':papyrusUI();break;
+    case 'tablet':tabletUI();break;
+    case 'mummies':mummiesUI();break;
+    case 'pharaoh':pharaohUI();break;
+  }
+}
+const roomSvg=$('room');
+roomSvg.addEventListener('click',e=>{const g=e.target.closest('[data-o]');if(g&&timer)act(g.dataset.o)});
+roomSvg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.o){e.preventDefault();if(timer)act(e.target.dataset.o)}});
+
+function win(){setTimeout(()=>{try{parent!==window&&parent.postMessage({mongsil:'clear',ep:7},'*')}catch(e){}},0);
+  const s=elapsed();clearInterval(timer);timer=null;$('finalGlow').setAttribute('opacity',.6);
+  let best=null;try{best=+localStorage.getItem('mongsil-escape7-best')||null;if(!best||s<best)localStorage.setItem('mongsil-escape7-best',s)}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0);
+  const rank=used===0&&penalty===0?'전설의 고고학자':used===0?'수석 탐험가':used<=3?'탐험대원':'견습 탐험가';
+  $('ovT').textContent='비밀 통로 발견!';
+  $('ovP').textContent=`파라오의 관이 열리고 바닥의 비밀 통로로 햇살이 쏟아졌어요. 몽실이와 함께 사막으로 탈출! 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함). 등급: ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('파라오의 관이 열렸어요!');
+}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+reset();
+}
+</script>
+</body>
+</html>

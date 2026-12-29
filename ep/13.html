@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽실이 방탈출 13: 발명가의 비밀 실험실</title>
+<meta name="description" content="몽실이 방탈출 13: 발명가의 비밀 실험실. 무료 브라우저 방탈출 게임이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#121a33;--night2:#1b2547;--ink:#fbf4e6;--mut:#c9c0b4;
+  --amber:#ffbf5a;--berry:#e0485a;--pine:#2f8f5b;--snow:#ffffff;--gold:#f6c84c;--panel:#1f2a4f;--panel2:#2a3762;--paper:#fff6e3;--paperInk:#4a3424;
+  --r:18px;--shadow:0 10px 30px #0008;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bgimg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,sans-serif;font-weight:400}
+.app{max-width:1180px;margin:auto;padding:14px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--berry),#b92c45);display:grid;place-items:center;font:400 26px Jua;box-shadow:var(--shadow)}
+h1{margin:0;font-size:clamp(22px,3.6vw,32px);line-height:1.1}
+h1 small{display:block;font:15px "Gowun Dodum";color:var(--mut);margin-top:3px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:4px 12px;text-align:center;font-size:12px;color:var(--mut)}
+.chip b{display:block;font:400 21px/1.1 Jua;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.pen b{color:#ff9aa5}
+button{font:400 17px Jua,sans-serif;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--amber);color:var(--onAmber);cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+button.ghost{background:#ffffff16;color:var(--ink);border:1px solid #ffffff22}
+button.red{background:var(--berry);color:#fff}
+button.green{background:var(--pine);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff10;color:var(--ink);border:1px solid #ffffff1a;border-radius:14px;padding:6px 10px;font-size:16px}
+.tab[aria-current=true]{background:var(--amber);color:var(--onAmber);border-color:transparent;box-shadow:0 6px 18px #0004}
+.tab .lock{font-size:13px;opacity:.85}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #ffffff1f;background:#0d1328}
+#room{display:block;width:100%;height:auto}
+#room [data-o]{cursor:pointer;transition:filter .15s}
+#room [data-o]:hover{filter:brightness(1.15) drop-shadow(0 0 8px #ffe2a8aa)}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--fxc);opacity:.8;animation:var(--fxa,fall) linear infinite}
+@keyframes rise{to{transform:translate3d(var(--dx,20px),-540px,0)}}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),540px,0)}}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.bubble{position:absolute;max-width:300px;background:var(--paper);color:var(--paperInk);border-radius:16px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow);pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:28px;border:10px solid transparent;border-top-color:var(--paper);border-bottom:0}
+.bubble[hidden]{display:none}
+#msg{margin-top:10px;background:var(--panel);border:1px solid #ffffff14;border-radius:16px;padding:12px 16px;min-height:52px;display:flex;gap:10px;align-items:flex-start}
+#msg .ic{font-size:20px;line-height:1.3}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid #ffffff14;border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--amber);display:flex;justify-content:space-between;align-items:center}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:8px}
+.slot{aspect-ratio:1;min-height:0;padding:6px;border-radius:14px;background:#ffffff10;border:2px solid transparent;display:grid;place-items:center}
+.slot svg{width:100%;height:100%}
+.slot[aria-pressed=true]{border-color:var(--gold);background:#f6c84c26;box-shadow:0 0 0 3px #f6c84c33}
+.slot.empty{border:2px dashed #ffffff1f;background:transparent;cursor:default}
+.itemname{font-size:13px;color:var(--mut);margin-top:6px;min-height:20px}
+.prog{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.prog li{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.prog li .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:12px}
+.prog li.done{color:var(--ink)}
+.prog li.done .dot{background:var(--pine);color:#fff}
+textarea{width:100%;min-height:120px;resize:vertical;background:var(--field);color:var(--ink);border:1px solid #ffffff22;border-radius:12px;padding:10px;font:15px/1.5 "Gowun Dodum",sans-serif}
+#modal,#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#060a18cc;backdrop-filter:blur(3px);padding:14px;z-index:20}
+#modal[hidden],#ov[hidden]{display:none}
+.mcard{background:var(--mcard);border:1px solid #ffffff22;border-radius:22px;padding:20px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;box-shadow:var(--shadow);animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.mcard h2{margin:0;font-size:26px;color:var(--amber)}
+.mcard p{margin:0}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:14px;padding:14px 18px;text-align:start;width:100%;box-shadow:inset 0 0 0 2px #e9d8b8}
+.paper ol{margin:6px 0 0;padding-inline-start:22px}
+.small{font-size:14px;color:var(--mut)}
+.paper .small,.paper.small{color:#6b5440}
+body:not(.kbd) #room [data-o]:focus{outline:none}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px}
+.keys button{padding:0;font-size:22px;background:#ffffff18;color:var(--ink);border-radius:16px}
+.screen{font:400 34px Jua;letter-spacing:.35em;background:var(--field);border-radius:12px;padding:4px 20px;min-width:190px;color:var(--amber);box-shadow:inset 0 0 0 2px #ffffff1a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.kk{display:grid;grid-template-columns:repeat(4,64px);gap:0;background:#f3dfb8;border-radius:12px;padding:6px}
+.kk button{width:64px;height:64px;min-height:0;border-radius:0;background:#fff3dc;color:#4a3424;font-size:26px;position:relative;padding:0;border:1px solid #e1c79a}
+.kk button .lab{position:absolute;top:2px;left:4px;font:13px Jua;color:#b2462f}
+.kk button .star{position:absolute;bottom:1px;right:4px;font-size:13px;color:#d79a12}
+.soko{display:grid;gap:2px;background:#3d2c22;padding:6px;border-radius:12px;touch-action:none}
+.soko div{width:clamp(28px,calc((100vw - 130px) / 8),44px);height:clamp(28px,calc((100vw - 130px) / 8),44px);border-radius:6px;display:grid;place-items:center;font-size:28px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.pad button{padding:0;font-size:22px;border-radius:14px;background:#ffffff18;color:var(--ink)}
+.levers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.lever{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lever button{width:64px;height:96px;border-radius:18px;background:#2a3762;color:var(--ink);font-size:30px;padding:0;border:2px solid #ffffff22}
+.lever button[aria-pressed=true]{background:#5a3a18;border-color:var(--amber)}
+.stalls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.stalls button{height:110px;border-radius:16px 16px 8px 8px;background:#6b4426;color:#fff3dc;font-size:26px;border:3px solid #8a5a33}
+.tree svg{max-width:340px}
+.blink{animation:bl 1.1s steps(2,end) infinite}
+@keyframes bl{50%{opacity:.08}}
+.logic{width:100%;overflow-x:auto}
+.logic table{border-collapse:collapse;margin:auto;font-size:13px}
+.logic th,.logic td{border:1px solid #ffffff2a;padding:0;min-width:34px;height:32px}
+.logic th{padding:2px 6px;font-weight:400;color:var(--mut)}
+.logic td button{width:100%;height:32px;min-height:0;padding:0;border-radius:0;background:transparent;color:var(--ink);font-size:16px}
+.hintlist{display:grid;gap:8px;width:100%}
+.hintlist button{font-size:16px;text-align:start;border-radius:14px;background:#ffffff12;color:var(--ink);display:flex;justify-content:space-between}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.mong{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.eye{animation:blinkEye 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blinkEye{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+footer{color:var(--mut);font-size:14px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.fx,.mong,.eye,.glow,.blink{animation:none!important}.fx{display:none}.mcard,.fade{animation:none}}
+
+:root{--amber:#5ff0d0;--onAmber:#062a24;--gold:#9ff7e4;--panel:#132a2e;--panel2:#1c3a40;--field:#0b1a1d;--mcard:linear-gradient(#1c3a40,#132a2e);
+  --bgimg:radial-gradient(1100px 600px at 70% -10%,#1f5a5a 0%,transparent 60%),linear-gradient(#0f2226,#0b1a1d 45%,#071214)}
+.stage{aspect-ratio:16/10;touch-action:none;cursor:grab;background:#071214}
+.stage.hov{cursor:pointer}.stage:active{cursor:grabbing}
+#cv{display:block;width:100%;height:100%}
+.load{position:absolute;inset:0;display:grid;place-items:center;font:400 20px Jua;color:var(--gold);text-align:center;padding:20px}
+.ctrl{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.ctrl[hidden],#ui[hidden]{display:none}
+.ctrl button{padding:0;min-height:46px;border-radius:14px;background:#0008;color:#fff;border:1px solid #ffffff33;font-size:20px}
+.hintline{position:absolute;left:12px;top:10px;background:#0009;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;pointer-events:none}
+#ui{position:absolute;inset:auto 8px 8px 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:center;pointer-events:none}
+#ui>*{pointer-events:auto}
+#ui .bx{background:#000b;border:1px solid #ffffff2a;border-radius:14px;padding:6px 8px;color:#fff;font-size:13px;text-align:center}
+#ui .bx b{display:block;font:400 14px Jua;color:var(--gold);margin-bottom:3px}
+#ui button{min-height:40px;border-radius:12px;background:#ffffff1a;color:#fff;border:1px solid #ffffff3a;font-size:14px;padding:0 10px}
+#ui button.on{background:var(--amber);color:var(--onAmber)}
+#ui .out{background:var(--amber);color:var(--onAmber)}
+.g3{display:grid;grid-template-columns:repeat(3,30px);gap:3px}
+.g3 button{min-height:30px!important;height:30px;padding:0!important;border-radius:7px!important}
+.g3 button.on{background:#5ff0d0!important;border-color:#fff!important}
+.scr{display:grid;grid-template-columns:repeat(8,13px);gap:2px;padding:6px;background:#021;border-radius:8px;border:1px solid #5ff0d055}
+.scr i{width:13px;height:13px;border-radius:2px;background:#0d2a2a}.scr i.on{background:#5ff0d0;box-shadow:0 0 6px #5ff0d0}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.ctrl{grid-template-columns:repeat(3,38px);gap:4px}.ctrl button{min-height:38px;font-size:15px}.g3{grid-template-columns:repeat(3,26px)}.g3 button{height:26px;min-height:26px!important}#ui{gap:5px}#ui button{font-size:13px;padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="badge" aria-hidden="true" style="background:linear-gradient(135deg,#5ff0d0,#2a7aff);color:#062a24">13</div>
+    <h1>몽실이 방탈출 13: 발명가의 비밀 실험실<small>3D 특별편 3 · 입체로 생각해야 풀리는 고난도 편</small></h1>
+  </div>
+  <div class="hud">
+    <div class="chip">시간<b id="tm">00:00</b></div>
+    <div class="chip pen">벌점<b id="hp">+0초</b></div>
+    <button id="hintBtn" class="ghost">💡 힌트</button>
+  </div>
+</header>
+
+<div class="layout">
+<section class="stagewrap">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="3D 실험실. 끌어서 둘러보고 장치를 눌러 살펴봐요"></canvas>
+    <div class="load" id="load">실험실 전원을 켜는 중…</div>
+    <div class="hintline" id="hl">화면을 끌어서 둘러보세요</div>
+    <div id="ui" hidden></div>
+    <div class="ctrl" id="ctrl">
+      <span></span><button data-d="up" aria-label="위 보기">▲</button><span></span>
+      <button data-d="left" aria-label="왼쪽 보기">◀</button><button data-d="down" aria-label="아래 보기">▼</button><button data-d="right" aria-label="오른쪽 보기">▶</button>
+    </div>
+  </div>
+  <div id="msg" aria-live="polite"><span class="ic">🔬</span><span id="msgT">발명가의 실험실에 갇혔어요!</span></div>
+</section>
+
+<aside>
+  <div class="card">
+    <h3>🎒 가방 <span class="small" id="selName"></span></h3>
+    <div class="inv" id="inv"></div>
+    <div class="itemname" id="itemHint">아이템을 눌러 고르고, 쓸 곳을 눌러요.</div>
+  </div>
+  <div class="card">
+    <h3>⭐ 진행도 <span class="small" id="progN">0/6</span></h3>
+    <ul class="prog" id="prog"></ul>
+  </div>
+  <div class="card">
+    <h3>📝 메모장</h3>
+    <textarea id="memo" aria-label="메모장" placeholder="알아낸 숫자와 단서를 적어 두세요."></textarea>
+  </div>
+</aside>
+</div>
+<footer>조작: 화면 끌기 또는 방향키로 둘러보기 · 장치를 누르면 가까이 다가가요 · Esc로 돌아가기</footer>
+</div>
+
+<div id="modal" hidden><div class="mcard" id="mc" role="dialog" aria-modal="true"></div></div>
+<div id="ov">
+  <div class="mcard">
+    <h2 id="ovT">발명가의 비밀 실험실</h2>
+    <p id="ovP">유명한 발명가의 실험실에 놀러 온 몽실이. 그런데 발명가는 외출했고, 실험실 문이 잠겨 버렸어요! 탈출 포드를 움직이려면 발명가가 남긴 <b>입체 퍼즐</b> 세 개를 풀어야 해요. 이번 편은 머릿속으로 물체를 돌려 보고, 잘라 보고, 겹쳐 봐야 해요.</p>
+    <div class="paper small" style="text-align:start">고난도 편 · 힌트 한 번 <b>210초</b> · 틀린 비밀번호 <b>90초</b> 벌점</div>
+    <button id="go">실험실 둘러보기 🔬</button>
+  </div>
+</div>
+
+<!-- 기록 카드 -->
+<style>
+.recCard{width:100%;max-width:340px;margin:0 auto;background:#ffcf3a;color:#3a2600;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;flex:none}
+.recCard .recText{margin:0;color:#3a2600;font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.recCard button{background:#3a2600;color:#fff;border:0;border-radius:999px;min-height:44px;padding:6px 20px;font:400 17px Jua,sans-serif;box-shadow:none;cursor:pointer}
+.recCard a{color:#3a2600;font:400 16px Jua,sans-serif;padding:10px 12px;text-underline-offset:4px}.recCard p{overflow-wrap:anywhere}
+#ov.hasRec{position:fixed;inset:0;border-radius:0;z-index:40;overflow:auto}
+#ov.hasRec>*{margin:auto;max-height:none;flex-shrink:1}
+</style>
+<script>
+function mongsilCard(sec,hints,before){
+  const EP={label:'13편',icon:'🔬',title:'발명가의 비밀 실험실'},ov=document.getElementById('ov'),go=document.getElementById('go');
+  document.querySelectorAll('.recCard').forEach(e=>e.remove());
+  const time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  const text=`🐶💛 몽실이 방탈출 ${EP.label} 탈출!\n${EP.icon} ${EP.title}\n⏱ ${time} · 힌트 ${hints}번\n너도 해 볼래?\nhttps://mongsil-game.github.io/mongsil/#ep13`;
+  const box=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');
+  box.className='recCard';p.className='recText';p.textContent=text;
+  b.type='button';b.textContent='기록 복사하기';b.setAttribute('aria-live','polite');
+  const l=document.createElement('a');l.href='https://blog.naver.com/glogame';l.target='_blank';l.rel='noopener';l.textContent='🐶 몽실이 블로그 놀러 가기';
+  box.append(p,b,l);
+  if(before)before.before(box);
+  else{go.before(box);ov.classList.add('hasRec');go.addEventListener('click',()=>{box.remove();ov.classList.remove('hasRec')},{once:true})}
+  let tm;
+  b.addEventListener('click',async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    if(!ok){
+      const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      box.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove();b.focus();
+    }
+    if(!ok){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+    b.textContent=ok?'복사했어요!':'위 글자를 직접 복사해 주세요';
+    clearTimeout(tm);tm=setTimeout(()=>{b.textContent='기록 복사하기'},2500);
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='mongsil13',HINT=210,WRONG=90;
+let F,inv,sel,t0,timer,penalty,hintLvl;
+function msg(t,ic){$('msgT').textContent=t;$('msg').querySelector('.ic').textContent=ic||'🔬'}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>Math.floor((Date.now()-t0)/1000)+penalty;
+function tick(){$('tm').textContent=fmt(elapsed())}
+function addPen(s){penalty+=s;$('hp').textContent='+'+penalty+'초';tick()}
+const modal=$('modal'),mc=$('mc');
+function open(html,noClose){mc.innerHTML=html+(noClose?'':'<button class="ghost" data-close>닫기</button>');modal.hidden=false;const f=mc.querySelector('button');f&&f.focus()}
+function close(){modal.hidden=true}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))close()});
+function shake(){mc.classList.remove('shake');void mc.offsetWidth;mc.classList.add('shake')}
+function keypad(title,desc,ans,onOk){const len=ans.length;let entry='';
+  open(`<h2>${title}</h2>${desc}<div class="screen" id="scr">${'_'.repeat(len)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="c" aria-label="지우기">↺</button><button data-k="0">0</button><button data-k="ok" style="background:var(--amber);color:var(--onAmber)">확인</button></div><p class="small">틀리면 ${WRONG}초 벌점</p>`);
+  mc.querySelector('.keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+    if(k==='c')entry='';else if(k==='ok'){if(entry.length<len)return;if(entry===ans){close();onOk();return}addPen(WRONG);shake();msg(`삐빅! 틀렸어요. ${WRONG}초 벌점.`,'🔒');entry=''}else if(entry.length<len)entry+=k;$('scr').textContent=entry.padEnd(len,'_')})}
+
+/* 가방·진행도·힌트 */
+const ITEMS={
+  card:{n:'검사실 출입 카드',svg:'<svg viewBox="0 0 40 40"><rect x="5" y="10" width="30" height="20" rx="3" fill="#5ff0d0"/><rect x="9" y="15" width="8" height="6" rx="1" fill="#ffd36b"/><path d="M9 25 H31" stroke="#062a24" stroke-width="2"/></svg>'},
+  log:{n:'단면 검사 기록지',read:true,svg:'<svg viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="2" fill="#f4ecd8"/><path d="M13 12 H27 M13 17 H27 M13 22 H24 M13 27 H22" stroke="#2a4a4a" stroke-width="2"/></svg>'},
+  core:{n:'에너지 코어',svg:'<svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="28" rx="5" fill="#2a3a40"/><rect x="16" y="10" width="8" height="20" rx="3" fill="#5ff0d0"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>'}
+};
+function drawInv(){$('inv').innerHTML=[0,1,2,3].map(i=>{const k=inv[i];if(!k)return '<span class="slot empty" aria-hidden="true"></span>';return `<button class="slot" data-i="${k}" aria-pressed="${sel===k}" aria-label="${ITEMS[k].n}">${ITEMS[k].svg}</button>`}).join('');$('selName').textContent=sel?ITEMS[sel].n+' 고름':''}
+function give(k){if(!inv.includes(k))inv.push(k);drawInv()}
+function take(k){inv=inv.filter(x=>x!==k);if(sel===k)sel=null;drawInv()}
+function useSel(k){if(sel===k){take(k);return true}return false}
+$('inv').addEventListener('click',e=>{const b=e.target.closest('.slot[data-i]');if(!b)return;const k=b.dataset.i;if(ITEMS[k].read){logUI();return}sel=sel===k?null:k;drawInv();$('itemHint').textContent=sel?`${ITEMS[k].n}을(를) 골랐어요. 쓸 곳을 눌러 보세요.`:'선택을 풀었어요.'});
+const STEPS=[['shadow','그림자 상자 맞추기'],['scan','엑스레이 단면 읽기'],['safe','로봇 금고 열기'],['core','에너지 코어 끼우기'],['lattice','빛 구슬 모두 끄기'],['pod','탈출 포드 출발']];
+function drawProg(){const d=STEPS.filter(([k])=>F[k+'Done']).length;$('progN').textContent=d+'/'+STEPS.length;$('prog').innerHTML=STEPS.map(([k,t],i)=>`<li class="${F[k+'Done']?'done':''}"><span class="dot">${F[k+'Done']?'✓':i+1}</span>${F[k+'Done']?t:'???'}</li>`).join('')}
+function done(k){F[k+"Done"]=1;drawProg()}
+const HINTS={
+ '그림자 상자':['한 칸에 큐브를 놓으면 뒤판·왼쪽판·바닥판 세 곳에 동시에 그림자가 생겨요. 세 그림자가 모두 겹치는 칸에만 놓을 수 있어요. 한 큐브가 그림자 여러 개를 함께 채우도록 놓으면 개수가 줄어요.','최소 8개. 한 가지 정답(층은 아래부터, 줄은 뒤부터, 칸은 왼쪽부터): 1층 1줄1칸·1줄3칸 / 2층 1줄1칸·2줄2칸 / 3층 2줄1칸·1줄2칸·3줄2칸·2줄3칸.'],
+ '엑스레이':['기록지의 말을 스캐너 숫자로 바꿔야 해요. 앞뒤 축은 1이 뒤, 8이 앞이고, 좌우 축은 1이 왼쪽, 8이 오른쪽이에요. 화면은 늘 앞(또는 오른쪽)에서 본 모습이에요.','앞에서 두 번째 = 앞뒤 7 → 5 · 오른쪽에서 두 번째 = 좌우 7 → 2 · 뒤에서 두 번째 = 앞뒤 2 → 7 · 왼쪽에서 두 번째 = 좌우 2 → 4. 금고 5274.'],
+ '빛 구슬':['구슬을 누르면 그 구슬과 앞뒤·좌우·위아래로 붙은 구슬이 함께 바뀌어요. 같은 구슬을 두 번 누르면 원래대로예요. 정답은 다섯 번이에요.','처음 놓인 방향 그대로 (층은 아래부터, 줄은 뒤부터, 칸은 왼쪽부터): 2층 3줄 1칸 · 3층 3줄 1칸 · 1층 1줄 2칸 · 2층 1줄 3칸 · 3층 2줄 3칸.']};
+function hintUI(){open(`<h2>💡 어느 퍼즐 힌트를 볼까요?</h2><p class="small">한 번 볼 때마다 ${HINT}초 벌점 · 두 번째는 거의 정답</p><div class="hintlist">${Object.keys(HINTS).map(k=>`<button data-h="${k}"><span>${k}</span><span class="small">${hintLvl[k]||0}/2</span></button>`).join('')}</div><div class="paper small" id="hout" style="display:none"></div>`);
+  mc.querySelector('.hintlist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h,l=hintLvl[k]||0;let t;if(l>=2)t=HINTS[k][1];else{hintLvl[k]=l+1;addPen(HINT);t=HINTS[k][l];b.lastElementChild.textContent=`${l+1}/2`}$('hout').style.display='';$('hout').textContent=k+': '+t})}
+$('hintBtn').addEventListener('click',()=>{if(timer&&modal.hidden)hintUI()});
+try{$('memo').value=localStorage.getItem(KEY+'-memo')||''}catch(e){}
+$('memo').addEventListener('input',()=>{try{localStorage.setItem(KEY+'-memo',$('memo').value)}catch(e){}});
+function logUI(){open(`<h2>📋 단면 검사 기록지</h2><div class="paper" style="font-size:16px;text-align:start">“오늘의 덩어리 검사. 숨긴 숫자 네 개, 금고 비밀번호 순서대로:<ol><li><b>앞에서 두 번째</b> 단면</li><li><b>오른쪽에서 두 번째</b> 단면</li><li><b>뒤에서 두 번째</b> 단면</li><li><b>왼쪽에서 두 번째</b> 단면</li></ol>바깥 껍질은 아무리 들여다봐도 소용없음!”</div>`)}
+
+/* 퍼즐 데이터 */
+const SB={front:[[0,0],[0,1],[0,2],[1,1],[1,2],[2,0],[2,2]],side:[[0,0],[0,1],[0,2],[1,1],[1,2],[2,2]],top:[[0,0],[0,1],[1,0],[1,1],[1,2],[2,0],[2,1]],min:8};
+const XR=[[2,6,6],[3,6,6],[4,6,6],[2,5,6],[2,4,6],[3,4,6],[4,4,6],[4,3,6],[2,2,6],[3,2,6],[4,2,6],[6,5,4],[6,5,3],[6,5,2],[6,4,2],[6,3,4],[6,3,3],[6,3,2],[6,2,4],[6,1,4],[6,1,3],[6,1,2],[3,5,1],[4,5,1],[5,5,1],[5,4,1],[4,3,1],[4,2,1],[4,1,1],[1,6,5],[1,6,3],[1,5,5],[1,5,3],[1,4,5],[1,4,4],[1,4,3],[1,3,3],[1,2,3],[0,0,0],[0,0,3],[0,0,5],[0,0,7],[0,1,2],[0,2,0],[0,2,3],[0,2,4],[0,2,5],[0,2,7],[0,3,0],[0,3,3],[0,3,4],[0,3,5],[0,4,0],[0,4,3],[0,4,5],[0,5,5],[0,5,7],[0,6,3],[0,7,2],[0,7,3],[0,7,5],[2,0,0],[2,1,0],[2,1,2],[2,1,5],[2,2,3],[2,2,4],[2,2,5],[2,2,7],[2,3,0],[2,3,2],[2,3,3],[2,3,7],[2,4,0],[2,4,2],[2,4,5],[2,5,0],[2,5,2],[2,5,4],[2,5,5],[2,5,7],[2,6,0],[2,6,2],[2,6,3],[2,6,4],[2,6,7],[2,7,0],[2,7,2],[2,7,3],[2,7,5],[3,0,4],[3,0,5],[3,0,7],[3,1,0],[3,1,4],[3,1,7],[3,2,2],[3,2,4],[3,3,3],[3,3,5],[3,3,7],[3,4,4],[3,4,5],[3,5,2],[3,5,3],[3,6,0],[3,6,2],[3,6,3],[3,6,4],[3,6,5],[3,6,7],[3,7,4],[3,7,5],[3,7,7],[4,0,0],[4,0,7],[4,1,0],[4,1,5],[4,2,5],[4,2,7],[4,3,3],[4,4,4],[4,4,7],[4,5,0],[4,5,4],[4,5,5],[4,7,0],[4,7,2],[4,7,7],[5,0,0],[5,0,3],[5,0,4],[5,0,5],[5,1,0],[5,1,2],[5,1,5],[5,2,0],[5,2,2],[5,2,7],[5,3,4],[5,4,0],[5,5,0],[5,5,4],[5,6,3],[5,7,0],[5,7,2],[5,7,7],[7,0,5],[7,0,7],[7,1,0],[7,1,2],[7,1,4],[7,1,7],[7,2,0],[7,2,2],[7,2,3],[7,2,4],[7,2,7],[7,3,0],[7,3,2],[7,3,3],[7,3,5],[7,3,7],[7,4,5],[7,6,0],[7,6,2],[7,6,3],[7,6,4],[7,6,7],[7,7,4]];
+const LO_START=[1,0,1,0,1,0,0,1,0,1,1,0,0,0,1,0,1,1,0,0,0,1,0,0,0,1,1];
+
+/* ========== 3D ========== */
+if(!window.THREE){$('load').textContent='3D 그래픽을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 보세요.';throw new Error('no three')}
+const stage=$('stage'),cv=$('cv');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('load').textContent='이 기기에서는 3D 화면을 켤 수 없어요.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x071214);
+const cam=new THREE.PerspectiveCamera(66,16/10,0.05,100);
+const EYE=new THREE.Vector3(0,1.55,0.4);let yaw=Math.PI,pitch=-0.08;
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+const clickables=[],F3={};
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
+function plane(w,h,mat,x,y,z,ry=0,parent=scene){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+function tex(draw,w=256,h=256){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function label(text,sub,w=.6,h=.34){return new THREE.MeshStandardMaterial({map:tex((g,W,H)=>{g.fillStyle='#e8f4f0';g.fillRect(0,0,W,H);g.fillStyle='#0b3a3a';g.font='30px Jua';g.textAlign='center';g.fillText(text,W/2,50);if(sub){g.font='18px Gowun Dodum';g.fillText(sub,W/2,100)}},256,Math.round(256*h/w))})}
+function tag(o,id,lab){o.userData.o=id;o.userData.label=lab;clickables.push(o);return o}
+const neon=c=>new THREE.MeshBasicMaterial({color:c});
+
+function build(){
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({roughness:.7,map:tex((g,w,h)=>{g.fillStyle='#1a2c30';g.fillRect(0,0,w,h);g.strokeStyle='#2a4448';g.lineWidth=3;for(let i=0;i<=8;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,h);g.stroke();g.beginPath();g.moveTo(0,i*32);g.lineTo(w,i*32);g.stroke()}})}));fl.material.map.wrapS=fl.material.map.wrapT=THREE.RepeatWrapping;fl.material.map.repeat.set(2,2);fl.rotation.x=-Math.PI/2;scene.add(fl);
+  const ce=new THREE.Mesh(new THREE.PlaneGeometry(8,8),M(0x14262a));ce.rotation.x=Math.PI/2;ce.position.y=4;scene.add(ce);
+  const wallM=M(0x23464c);plane(8,4,wallM,0,2,-4,0);plane(8,4,wallM,-4,2,0,Math.PI/2);plane(8,4,wallM,4,2,0,-Math.PI/2);plane(8,4,wallM,0,2,4,Math.PI);
+  for(const [x,z,w,d] of[[0,-3.97,8,.03],[0,3.97,8,.03],[-3.97,0,.03,8],[3.97,0,.03,8]]){box(w,.04,d,neon(0x5ff0d0),x,3.2,z);box(w,.1,d,M(0x10201f),x,.05,z)}
+  scene.add(new THREE.HemisphereLight(0xd8fff6,0x203034,0.7));
+  [[-2,3.7,-1],[2,3.7,-1.5],[0,3.7,2]].forEach(p=>{const l=new THREE.PointLight(0xe8fff8,0.6,10,1.5);l.position.set(...p);scene.add(l);box(.8,.05,.2,neon(0xe8fff8),p[0],3.98,p[2])});
+  // 칠판 장식
+  plane(2,1.1,new THREE.MeshStandardMaterial({map:tex((g,w,h)=>{g.fillStyle='#163a33';g.fillRect(0,0,w,h);g.strokeStyle='#cfe';g.lineWidth=3;g.font='26px Jua';g.fillStyle='#cfe';g.fillText('x, y, z …',30,60);g.strokeRect(60,90,90,90);g.beginPath();g.moveTo(60,90);g.lineTo(95,60);g.lineTo(185,60);g.lineTo(150,90);g.moveTo(185,60);g.lineTo(185,150);g.lineTo(150,180);g.stroke();g.fillText('앞 · 뒤 · 왼 · 오',230,140);g.fillText('단면 = 자른 면!',250,200)},512,280)}),-3.97,2.3,1.8,Math.PI/2);
+
+  // ① 그림자 상자 (왼쪽 벽 탁자)
+  const sb=new THREE.Group();sb.position.set(-3.0,0,-0.6);scene.add(sb);F3.sb=sb;
+  box(1.4,.06,1.2,M(0x8a6a4a),0,.82,0,sb);[[-.62,-.52],[.62,-.52],[-.62,.52],[.62,.52]].forEach(([x,z])=>box(.06,.8,.06,M(0x5a4a3a),x,.4,z,sb));
+  const drawer=box(.6,.12,.05,M(0x6a5038),0,.7,.6,sb);F3.drawer=drawer;box(.12,.03,.03,M(0xc9a65a),0,.7,.64,sb);
+  const s=0.15,base=new THREE.Vector3(0,1.18,0);F3.sbS=s;
+  const frameG=new THREE.Group();frameG.position.copy(base);sb.add(frameG);F3.frameG=frameG;
+  frameG.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s*3,s*3,s*3)),new THREE.LineBasicMaterial({color:0x5ff0d0,transparent:true,opacity:.5})));
+  const panelM=M(0xf4f0e6,{roughness:1});
+  box(s*3+.1,s*3+.1,.02,panelM,0,0,-s*1.5-.18,frameG);  // 뒤판(앞 그림자)
+  box(.02,s*3+.1,s*3+.1,panelM,-s*1.5-.18,0,0,frameG);  // 왼판(옆 그림자)
+  box(s*3+.1,.02,s*3+.1,panelM,0,-s*1.5-.08,0,frameG);  // 바닥판(위 그림자)
+  const tgtM=new THREE.MeshBasicMaterial({color:0xff6a4a}),shM=new THREE.MeshBasicMaterial({color:0x22303a}),okM=new THREE.MeshBasicMaterial({color:0x2bd47a});F3.shM=shM;F3.okM=okM;
+  const ring=(w)=>{const g=new THREE.Group();const t=.012;[[0,w/2-t/2,w,t],[0,-w/2+t/2,w,t],[w/2-t/2,0,t,w],[-w/2+t/2,0,t,w]].forEach(([x,y,a,b])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a,b),tgtM);m.position.set(x,y,0);g.add(m)});return g};
+  F3.sh={front:{},side:{},top:{}};
+  for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+    // front: (x=a,y=b) on back panel
+    let p=new THREE.Vector3((a-1)*s,(b-1)*s,-s*1.5-.168);let q=new THREE.Mesh(new THREE.PlaneGeometry(s*.9,s*.9),shM);q.position.copy(p);q.visible=false;frameG.add(q);F3.sh.front[a+','+b]=q;
+    if(SB.front.some(([x,y])=>x===a&&y===b)){const r=ring(s*.9);r.position.copy(p);r.position.z+=.002;frameG.add(r)}
+    // side: (z=a,y=b) on left panel
+    p=new THREE.Vector3(-s*1.5-.168,(b-1)*s,(a-1)*s);q=new THREE.Mesh(new THREE.PlaneGeometry(s*.9,s*.9),shM);q.position.copy(p);q.rotation.y=Math.PI/2;q.visible=false;frameG.add(q);F3.sh.side[a+','+b]=q;
+    if(SB.side.some(([z,y])=>z===a&&y===b)){const r=ring(s*.9);r.position.copy(p);r.position.x+=.002;r.rotation.y=Math.PI/2;frameG.add(r)}
+    // top: (x=a,z=b) on base
+    p=new THREE.Vector3((a-1)*s,-s*1.5-.068,(b-1)*s);q=new THREE.Mesh(new THREE.PlaneGeometry(s*.9,s*.9),shM);q.position.copy(p);q.rotation.x=-Math.PI/2;q.visible=false;frameG.add(q);F3.sh.top[a+','+b]=q;
+    if(SB.top.some(([x,z])=>x===a&&z===b)){const r=ring(s*.9);r.position.copy(p);r.position.y+=.002;r.rotation.x=-Math.PI/2;frameG.add(r)}
+  }
+  F3.cubes={};const cm=M(0x5ff0d0,{roughness:.4,emissive:0x0a3a30});
+  for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++){const c=box(s*.92,s*.92,s*.92,cm,(x-1)*s,(y-1)*s,(z-1)*s,frameG);c.visible=false;F3.cubes[x+','+y+','+z]=c}
+  const p1=plane(.4,.22,label('그림자 상자','설명을 읽어 보세요',.4,.22),.5,.95,-.42,-0.5,sb);
+  const hit=box(1.4,1.2,1.2,new THREE.MeshBasicMaterial({visible:false}),0,1.0,0,sb);
+  tag(sb,'sb','그림자 상자');
+
+  // ② 엑스레이 스캐너 (뒷벽 가운데)
+  const xs=new THREE.Group();xs.position.set(0.5,0,-3.3);scene.add(xs);F3.xs=xs;
+  box(1.1,.9,.9,M(0x2a3a40,{metalness:.5,roughness:.4}),0,.45,0,xs);box(1.0,.04,.8,neon(0x5ff0d0),0,.91,0,xs);
+  const glass=box(.8,.8,.8,new THREE.MeshStandardMaterial({color:0xbff8ee,transparent:true,opacity:.12,roughness:.05,depthWrite:false}),0,1.35,0,xs);glass.renderOrder=2;
+  const c=0.075;F3.xc=c;const blob=new THREE.Group();blob.position.set(0,1.35,0);xs.add(blob);F3.blob=blob;
+  const geo=new THREE.BoxGeometry(c*.96,c*.96,c*.96);
+  F3.imA=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xb8a0d8,roughness:.6,transparent:true,opacity:1}),XR.length);F3.imA.frustumCulled=false;
+  F3.imB=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0x5ff0d0,emissive:0x2aa890,roughness:.4}),XR.length);
+  F3.imB.frustumCulled=false;blob.add(F3.imA,F3.imB);
+  const slab=new THREE.Mesh(new THREE.PlaneGeometry(c*8.6,c*8.6),new THREE.MeshBasicMaterial({color:0x5ff0d0,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}));slab.visible=false;blob.add(slab);F3.slab=slab;
+  plane(.56,.3,label('엑스레이 스캐너','출입 카드 필요',.56,.3),0,.6,.452,0,xs);
+  tag(xs,'xs','엑스레이 스캐너');
+  // 로봇 금고 (뒷벽 왼쪽)
+  const sf=new THREE.Group();sf.position.set(-1.9,0,-3.6);scene.add(sf);
+  box(.8,1.1,.7,M(0x6a7a88,{metalness:.6,roughness:.35}),0,.55,0,sf);const sfDoor=box(.7,.9,.04,M(0x7a8a98,{metalness:.6,roughness:.35}),0,.55,.36,sf);F3.sfDoor=sfDoor;
+  box(.1,.1,.02,neon(0x5ff0d0),-.15,.75,.39,sf);box(.1,.1,.02,neon(0x5ff0d0),.15,.75,.39,sf);box(.3,.04,.02,neon(0xff8a5a),0,.45,.39,sf);
+  const head=box(.5,.36,.4,M(0x8a9aa8,{metalness:.5,roughness:.4}),0,1.3,0,sf);box(.03,.2,.03,M(0x444),0,1.58,0,sf);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),neon(0xff5a6a));bulb.position.set(0,1.7,0);sf.add(bulb);
+  tag(sf,'safe','로봇 금고');
+  // ③ 빛 구슬 격자 (오른쪽 뒤 구석)
+  const lt=new THREE.Group();lt.position.set(2.7,0,-2.4);scene.add(lt);F3.lt=lt;
+  box(.8,.9,.8,M(0x2a3a40,{metalness:.5,roughness:.4}),0,.45,0,lt);const slot=box(.2,.06,.2,M(0x111),0,.92,.25,lt);
+  const lat=new THREE.Group();lat.position.set(0,1.45,0);lt.add(lat);F3.lat=lat;const sp=0.2;
+  F3.orbs=[];const offM=new THREE.MeshStandardMaterial({color:0x2a4048,roughness:.3,transparent:true,opacity:.6}),onM=new THREE.MeshStandardMaterial({color:0xffe08a,emissive:0xffb020,roughness:.3});F3.offM=offM;F3.onM=onM;
+  for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++){const o=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),offM);o.position.set((x-1)*sp,(y-1)*sp,(z-1)*sp);o.userData.idx=x*9+y*3+z;lat.add(o);F3.orbs.push(o)}
+  const rods=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(sp*2,sp*2,sp*2)),new THREE.LineBasicMaterial({color:0x5ff0d0,transparent:true,opacity:.35}));lat.add(rods);
+  const front=plane(.18,.08,new THREE.MeshBasicMaterial({map:tex((g,w,h)=>{g.fillStyle='#5ff0d0';g.fillRect(0,0,w,h);g.fillStyle='#062a24';g.font='60px Jua';g.textAlign='center';g.fillText('앞',w/2,80)},256,110)}),0,-sp-.12,sp+.06,0,lat);
+  plane(.56,.3,label('빛 구슬 장치','설명을 읽어 보세요',.56,.3),0,.6,.402,0,lt);
+  tag(lt,'lt','빛 구슬 장치');
+  // 탈출 포드 (앞벽)
+  const pod=new THREE.Group();pod.position.set(1.6,0,3.9);scene.add(pod);
+  const hull=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.12,40),M(0x8a9aa8,{metalness:.6,roughness:.35}));hull.rotation.x=Math.PI/2;hull.position.y=1.2;pod.add(hull);
+  const hatch=new THREE.Mesh(new THREE.CircleGeometry(.7,40),M(0x2a3a40,{metalness:.5,roughness:.4}));hatch.position.set(0,1.2,-.07);hatch.rotation.y=Math.PI;pod.add(hatch);F3.hatch=hatch;
+  const podL=new THREE.Mesh(new THREE.TorusGeometry(.78,.03,8,40),neon(0xff5a6a));podL.position.set(0,1.2,-.07);pod.add(podL);F3.podL=podL;
+  tag(pod,'pod','탈출 포드');
+  // 몽실이
+  const dog=new THREE.Group();dog.position.set(-1.2,0,-1.3);dog.rotation.y=0.6;scene.add(dog);F3.dog=dog;
+  const white=M(0xffffff,{roughness:.6}),coat=M(0xffd23a,{roughness:.55}),brown=M(0xc08a58),blk=M(0x1a1426,{roughness:.3}),pink=M(0xff8fa0);
+  const sph=(r,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);dog.add(m);return m};
+  sph(0.3,coat,0,0.32,0,1,1.05,0.95);sph(0.26,white,0,0.78,0.02);sph(0.11,brown,-0.21,0.88,0,0.6,1.2,0.8).rotation.z=0.5;sph(0.06,white,0.22,0.78,0.06);
+  const hood=new THREE.Mesh(new THREE.SphereGeometry(0.285,24,16,0,Math.PI*2,0,Math.PI*0.42),coat);hood.position.set(0,0.8,-0.02);hood.rotation.x=-0.35;dog.add(hood);
+  sph(0.085,M(0xe2b07e),-0.08,0.8,0.21,1,0.9,0.6);sph(0.04,blk,-0.08,0.8,0.255);sph(0.04,blk,0.1,0.8,0.24);sph(0.04,pink,0.01,0.7,0.255,1.2,0.8,0.8);
+  sph(0.09,white,-0.13,0.06,0.18,1.1,0.7,1.3);sph(0.09,white,0.13,0.06,0.18,1.1,0.7,1.3);
+  const gog=new THREE.Mesh(new THREE.TorusGeometry(.2,.025,8,24),M(0x2a3a40));gog.position.set(0,.9,.02);gog.rotation.x=Math.PI/2-0.3;dog.add(gog);sph(.05,M(0x9ff7e4,{emissive:0x2aa890}),-.08,.97,.2);sph(.05,M(0x9ff7e4,{emissive:0x2aa890}),.1,.97,.19);
+  const tail=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,0.3,10),white);tail.position.set(0,0.4,-0.3);tail.rotation.x=-0.9;dog.add(tail);F3.tail=tail;
+  tag(dog,'dog','몽실이');
+}
+
+/* 카메라·입력 */
+let mode='walk',look=null,latYaw=0,latPitch=0;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);
+function setCam(){cam.position.copy(EYE);const d=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));cam.lookAt(EYE.clone().add(d))}
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+function cast(ev,list){const r=cv.getBoundingClientRect();ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,cam);return ray.intersectObjects(list,true)}
+function pick(ev){for(const h of cast(ev,clickables)){let o=h.object;while(o&&!o.userData.o)o=o.parent;if(o)return o}return null}
+let drag=null,hovered=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,ly:latYaw,lp:latPitch,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(!drag.moved)return;
+    if(mode==='walk'){yaw=drag.yaw-dx*0.005;pitch=Math.max(-1.2,Math.min(1.3,drag.pitch-dy*0.005));$('hl').hidden=true}
+    else if(mode==='lattice'){latYaw=drag.ly+dx*0.01;latPitch=Math.max(-1.2,Math.min(1.2,drag.lp+dy*0.01))}}
+  else if(mode==='walk'){const o=pick(e);if(o!==hovered){hovered=o;stage.classList.toggle('hov',!!o);$('hl').textContent=o?o.userData.label:'화면을 끌어서 둘러보세요';$('hl').hidden=false}}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved&&timer&&modal.hidden){if(mode==='walk'){const o=pick(e);if(o)act(o.userData.o)}else if(mode==='lattice'&&F.coreDone&&!F.latticeDone){const h=cast(e,F3.orbs)[0];if(h)press(h.object.userData.idx)}}drag=null});
+$('ctrl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)turn(b.dataset.d)});
+function turn(d){if(mode!=='walk')return;if(d==='left')yaw+=0.35;if(d==='right')yaw-=0.35;if(d==='up')pitch=Math.min(1.3,pitch+0.25);if(d==='down')pitch=Math.max(-1.2,pitch-0.25)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden){close();return}if(mode!=='walk'){leave();return}}
+  if(!modal.hidden||e.target.closest('textarea,input'))return;const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(m){e.preventDefault();turn(m)}});
+const ui=$('ui');
+function inspect(m,obj,off,html){mode=m;const c=new THREE.Vector3();obj.getWorldPosition(c);const tall=cam.aspect<1;const o=off.clone().multiplyScalar(tall?1.55:1);const t=c.clone();if(tall)t.y-=0.3;look={p:c.clone().add(o),t};ui.innerHTML=html+'<button class="out" data-a="out">돌아가기</button>';ui.hidden=false;$('ctrl').hidden=true;$('hl').hidden=true}
+function leave(){if(mode==='xray')scanOff();mode='walk';look=null;ui.hidden=true;$('ctrl').hidden=false}
+ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='out')leave();
+  else if(a.startsWith('c:')){toggleCube(a.slice(2));}
+  else if(a==='sbCheck')sbCheck();
+  else if(a==='sbClear'){if(!F.shadowDone){F.cubes={};drawSB();sbUI()}}
+  else if(a.startsWith('ax:')){xr.ax=a.slice(3);xr.i=Math.min(xr.i,7);drawScan()}
+  else if(a==='lv-'){xr.i=Math.max(0,xr.i-1);drawScan()}else if(a==='lv+'){xr.i=Math.min(7,xr.i+1);drawScan()}
+  else if(a==='loReset'){if(!F.latticeDone){LO=LO_START.slice();F.loMoves=0;drawLO();loUI()}}
+});
+
+/* ① 그림자 상자 */
+function sbShadows(){const f=new Set(),s=new Set(),t=new Set();Object.keys(F.cubes).forEach(k=>{const [x,y,z]=k.split(',').map(Number);f.add(x+','+y);s.add(z+','+y);t.add(x+','+z)});return{f,s,t}}
+const setEq=(A,arr)=>A.size===arr.length&&arr.every(([a,b])=>A.has(a+','+b));
+function drawSB(){Object.entries(F3.cubes).forEach(([k,c])=>c.visible=!!F.cubes[k]);const {f,s,t}=sbShadows();
+  const ok=F.shadowDone;['front','side','top'].forEach(n=>{const set=n==='front'?f:n==='side'?s:t;Object.entries(F3.sh[n]).forEach(([k,q])=>{q.visible=set.has(k);q.material=ok?F3.okM:F3.shM})})}
+function sbUI(){const lay=y=>`<div class="bx"><b>${y+1}층</b><div class="g3">${[0,1,2].map(z=>[0,1,2].map(x=>{const k=x+','+y+','+z;return `<button data-a="c:${k}" class="${F.cubes[k]?'on':''}" aria-label="${y+1}층 ${z+1}줄 ${x+1}칸"></button>`}).join('')).join('')}</div></div>`;
+  const n=Object.keys(F.cubes).length;
+  inspect('sb',F3.frameG,new THREE.Vector3(0.75,0.55,0.95),`${lay(2)}${lay(1)}${lay(0)}<div class="bx"><b>큐브 ${n}개</b>줄은 뒤부터<br>칸은 왼쪽부터</div><button data-a="sbClear">모두 빼기</button><button data-a="sbCheck">확인</button>`)}
+function toggleCube(k){if(F.shadowDone)return;if(F.cubes[k])delete F.cubes[k];else F.cubes[k]=1;drawSB();const btn=ui.querySelector(`[data-a="c:${k}"]`);btn&&btn.classList.toggle('on',!!F.cubes[k]);ui.querySelector('.bx:nth-child(4) b').textContent=`큐브 ${Object.keys(F.cubes).length}개`}
+function sbCheck(){if(F.shadowDone)return;const {f,s,t}=sbShadows(),n=Object.keys(F.cubes).length;
+  if(!(setEq(f,SB.front)&&setEq(s,SB.side)&&setEq(t,SB.top))){msg('세 그림자가 빨간 테두리와 꼭 맞지 않아요. 남거나 모자란 그림자가 있어요.','🧊');return}
+  if(n>SB.min){msg(`그림자는 다 맞았어요! 그런데 큐브 ${n}개는 너무 무거워요. 더 적게 쌓을 수 있대요.`,'⚖️');return}
+  F.shadowDone=1;done('shadow');drawSB();give('card');give('log');F3.drawer.position.z=.85;msg('삐리릭! 세 그림자가 초록색으로 빛나며 탁자 서랍이 열렸어요. 출입 카드와 검사 기록지가 들어 있어요!','🗂');setTimeout(leave,1400)}
+
+/* ② 엑스레이 */
+const xr={ax:'Z',i:3};const dm=new THREE.Object3D();
+function cellPos(v){const c=F3.xc;return[(v[0]-3.5)*c,(v[1]-3.5)*c,(v[2]-3.5)*c]}
+function fillIM(im,list){list.forEach((v,j)=>{dm.position.set(...cellPos(v));dm.updateMatrix();im.setMatrixAt(j,dm.matrix)});im.count=list.length;im.instanceMatrix.needsUpdate=true}
+function scanOff(){F3.imA.material.opacity=1;F3.imA.material.depthWrite=true;fillIM(F3.imA,XR);F3.imB.count=0;F3.slab.visible=false}
+function inSlice(v){return xr.ax==='Z'?v[2]===xr.i:v[0]===xr.i}
+function drawScan(){const on=XR.filter(inSlice),off=XR.filter(v=>!inSlice(v));F3.imA.material.opacity=.1;F3.imA.material.depthWrite=false;fillIM(F3.imA,off);fillIM(F3.imB,on);
+  const c=F3.xc;F3.slab.visible=true;if(xr.ax==='Z'){F3.slab.rotation.set(0,0,0);F3.slab.position.set(0,0,(xr.i-3.5)*c)}else{F3.slab.rotation.set(0,Math.PI/2,0);F3.slab.position.set((xr.i-3.5)*c,0,0)}
+  const set=new Set(on.map(v=>v.join(',')));let cells='';for(let r=0;r<8;r++)for(let col=0;col<8;col++){const y=7-r;const k=xr.ax==='Z'?[col,y,xr.i]:[xr.i,y,7-col];cells+=`<i class="${set.has(k.join(','))?'on':''}"></i>`}
+  const axName=xr.ax==='Z'?'앞뒤':'좌우',ends=xr.ax==='Z'?'1 = 맨 뒤 · 8 = 맨 앞':'1 = 맨 왼쪽 · 8 = 맨 오른쪽';
+  ui.innerHTML=`<div class="bx"><b>축 고르기</b><button data-a="ax:Z" class="${xr.ax==='Z'?'on':''}">앞뒤</button> <button data-a="ax:X" class="${xr.ax==='X'?'on':''}">좌우</button></div><div class="bx"><b>${axName} ${xr.i+1}번째</b><button data-a="lv-">−</button> <button data-a="lv+">+</button><br>${ends}</div><div class="bx"><b>단면 화면</b><div class="scr">${cells}</div>${xr.ax==='Z'?'앞에서 본 모습':'오른쪽에서 본 모습'}</div><button class="out" data-a="out">돌아가기</button>`;
+  if(!F.scanSeen){F.scanSeen=1}}
+function scanUI(){inspect('xray',F3.blob,new THREE.Vector3(0.35,0.25,1.15),'');drawScan();msg('단면을 고를 때마다 그 층만 빛나고 화면에 잘린 면이 떠요.','🩻')}
+
+/* ③ 빛 구슬 */
+let LO=LO_START.slice();
+function drawLO(){F3.orbs.forEach(o=>o.material=(F.coreDone&&LO[o.userData.idx])?F3.onM:F3.offM)}
+function press(i){const x=Math.floor(i/9),y=Math.floor(i/3)%3,z=i%3;[[0,0,0],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(([a,b,c])=>{const X=x+a,Y=y+b,Z=z+c;if(X<0||X>2||Y<0||Y>2||Z<0||Z>2)return;LO[X*9+Y*3+Z]^=1});F.loMoves=(F.loMoves||0)+1;drawLO();
+  const n=LO.reduce((a,b)=>a+b,0);const el=ui.querySelector('#loN');if(el)el.textContent=`켜진 구슬 ${n}개 · 누른 횟수 ${F.loMoves}`;
+  if(n===0){F.latticeDone=1;done('lattice');F3.podL.material.color.setHex(0x2bd47a);msg('모든 빛 구슬이 꺼지자 탈출 포드의 불빛이 초록색으로 바뀌었어요!','🚀');setTimeout(leave,1300)}}
+function loUI(){const n=LO.reduce((a,b)=>a+b,0);inspect('lattice',F3.lat,new THREE.Vector3(0,0.3,1.0),`<div class="bx"><b id="loN">켜진 구슬 ${n}개 · 누른 횟수 ${F.loMoves||0}</b>빈 곳을 끌면 장치가 돌아가요 · 구슬을 누르면 이웃까지 바뀌어요</div><button data-a="loReset">처음부터</button>`)}
+
+const DOGTIPS=['그림자 셋을 한꺼번에 맞추는 건 머리가 핑 돌아요… 한 큐브로 그림자 여러 개를 채워 봐요!','저 덩어리 겉만 봐서는 아무것도 몰라요. 속을 잘라 봐야 해요.','빛 구슬은 누를 때마다 이웃까지 바뀌어요. 아래층부터 차근차근!','탈출 포드는 빛 구슬 장치랑 연결돼 있대요.'];
+function act(o){
+  switch(o){
+    case 'dog':msg(DOGTIPS[(Math.random()*DOGTIPS.length)|0],'🐶');F3.wag=1.2;break;
+    case 'sb':if(F.shadowDone){msg('그림자 상자는 이미 풀었어요.','🧊');break}
+      if(!F.sbRead){F.sbRead=1;open(`<h2>🧊 그림자 상자</h2><div class="paper" style="font-size:16px;text-align:start">“투명한 틀 안에 큐브를 쌓으면, 뒤판·왼쪽판·바닥판에 그림자가 생깁니다. 세 판의 <b>빨간 테두리</b>와 그림자가 꼭 맞아야 하고, 틀은 약해서 <b>될 수 있는 한 가장 적은 큐브</b>만 견딥니다.”</div>`);mc.querySelector('[data-close]').addEventListener('click',sbUI,{once:true});break}
+      sbUI();break;
+    case 'xs':if(!F.cardIn){if(useSel('card')){F.cardIn=1;done('scan');msg('출입 카드를 꽂자 스캐너가 켜졌어요!','🪪');scanUI()}else msg('스캐너 안에 울퉁불퉁한 덩어리가 들어 있어요. 출입 카드가 있어야 켜져요.','🩻');break}scanUI();break;
+    case 'safe':if(F.safeDone){msg('금고는 비어 있어요.','🤖');break}keypad('🤖 로봇 금고','<p class="small">“오늘 검사한 숫자 네 개를 순서대로.”</p>','5274',()=>{F.safeDone=1;done('safe');give('core');F3.sfDoor.rotation.y=-1.4;F3.sfDoor.position.set(.5,.55,.5);msg('금고가 열리고 푸르게 빛나는 에너지 코어가 나왔어요!','🔋')});break;
+    case 'lt':if(F.latticeDone){msg('빛 구슬이 모두 꺼져 있어요.','✨');break}
+      if(!F.coreDone){if(useSel('core')){F.coreDone=1;done('core');drawLO();msg('코어를 끼우자 빛 구슬 몇 개에 불이 들어왔어요. 모두 꺼야 포드가 움직여요!','🔋')}else{open(`<h2>✨ 빛 구슬 장치</h2><div class="paper" style="font-size:16px;text-align:start">“구슬 하나를 누르면 그 구슬과, 앞뒤·좌우·위아래로 <b>맞닿은</b> 구슬이 함께 켜지거나 꺼집니다. 모두 꺼지면 탈출 포드가 움직입니다.” 아래에 코어를 끼우는 홈이 비어 있어요.</div>`)}break}
+      loUI();break;
+    case 'pod':if(!F.latticeDone){msg('포드 해치가 굳게 닫혀 있어요. 빨간 불빛… 전원이 연결되지 않았나 봐요.','🚀');break}done('pod');win();break;
+  }
+}
+
+/* 렌더 */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(mode==='walk')setCam();else if(look){cam.position.lerp(look.p,Math.min(1,dt*6));cam.lookAt(look.t)}
+  if(F3.lat){F3.lat.rotation.y+=(latYaw-F3.lat.rotation.y)*Math.min(1,dt*10);F3.lat.rotation.x+=(latPitch-F3.lat.rotation.x)*Math.min(1,dt*10)}
+  if(F3.dog){F3.dog.position.y=Math.abs(Math.sin(now/600))*0.03;F3.wag=Math.max(0,(F3.wag||0)-dt);F3.tail.rotation.z=Math.sin(now/(F3.wag?60:300))*0.5}
+  renderer.render(scene,cam);requestAnimationFrame(loop)}
+
+function reset(){F={cubes:{}};inv=[];sel=null;penalty=0;hintLvl={};LO=LO_START.slice();latYaw=latPitch=0;xr.ax='Z';xr.i=3;$('hp').textContent='+0초';$('tm').textContent='00:00';
+  if(F3.lat){drawSB();scanOff();drawLO();F3.drawer.position.z=.6;F3.sfDoor.rotation.y=0;F3.sfDoor.position.set(0,.55,.36);F3.podL.material.color.setHex(0xff5a6a)}
+  yaw=Math.PI;pitch=-0.08;if(mode!=='walk')leave();drawInv();drawProg();msg('문이 잠겼어요! 화면을 끌어 둘러보고, 장치를 눌러 가까이 가 보세요.','🔬')}
+function win(){const s=elapsed();clearInterval(timer);timer=null;
+  let best=null;try{best=+localStorage.getItem(KEY+'-best')||null;if(!best||s<best)localStorage.setItem(KEY+'-best',s)}catch(e){}
+  try{parent!==window&&parent.postMessage({mongsil:'clear',ep:13,time:s},'*')}catch(e){}
+  const used=Object.values(hintLvl).reduce((a,b)=>a+b,0),rank=used===0&&penalty===0?'🏆 천재 발명가':used===0?'🥇 입체 탐정':used<=3?'🥈 꼬마 연구원':'🥉 실험실 견학생';
+  $('ovT').textContent='탈출 성공! 🚀';$('ovP').textContent=`슈웅! 탈출 포드가 실험실 지붕을 열고 밤하늘로 날아올랐어요. 기록 ${fmt(s)} (힌트 ${used}번, 벌점 ${penalty}초 포함) · 등급 ${rank}.`+(best&&best<s?` 최고 기록은 ${fmt(best)}이에요.`:' 새 최고 기록이에요!');
+  $('go').textContent='다시 하기';$('ov').hidden=false;mongsilCard(s,used);msg('탈출 성공!','🎉')}
+$('go').addEventListener('click',()=>{reset();$('ov').hidden=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,1000)});
+window.__m13={get yaw(){return yaw},set yaw(v){yaw=v},get pitch(){return pitch},set pitch(v){pitch=v},act,cam,get mode(){return mode},press,toggleCube,sbCheck,xr,drawScan,leave,get lit(){return LO.reduce((a,b)=>a+b,0)}};
+const fontsReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('30px Jua'),document.fonts.load('22px "Gowun Dodum"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+fontsReady.then(()=>{build();resize();reset();$('load').remove();requestAnimationFrame(loop)});
+}
+</script>
+</body>
+</html>
